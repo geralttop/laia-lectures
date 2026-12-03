@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как читать таблицу чисел, менять строки и столбцы местами и выполнять действия по позициям.">
+<title>Матрицы · Вопрос 1 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.3rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .formula .sep { padding-inline: .55rem; }
+  .example-grid, .pair-grid, .product-grid { display: grid; gap: .8rem; }
+  .example-grid, .pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .example-grid > div, .interactive-card { padding: .8rem; border: 1px solid var(--line); border-radius: .6rem; }
+  .example-grid strong { display: block; margin-bottom: .35rem; }
+  .interactive-card { margin: 1.1rem 0; background: #f4f8fd; }
+  .interactive-card figcaption { font-size: .92rem; color: var(--dim); margin: .75rem 0 0; }
+  .interactive-card output { display: block; margin-top: .3rem; font-weight: 650; color: var(--navy); }
+  .cell-grid { display: grid; width: fit-content; grid-template-columns: repeat(var(--columns), minmax(1.85rem, auto)); gap: .22rem; margin-top: .45rem; }
+  .cell-grid > * { display: grid; place-items: center; min-height: 2rem; min-width: 1.85rem; padding: .15rem; border: 1px solid #b7c8dd; border-radius: .25rem; background: white; }
+  .cell-grid button[aria-pressed="true"], .cell-grid .mapped { color: #fff; background: #20539a; font-weight: 700; }
+  .cell-grid .row-match { background: #dceafe; border-color: #4879b7; font-weight: 700; }
+  .cell-grid .column-match { background: #e2f6ed; border-color: #318568; font-weight: 700; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .product-grid > :last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 26rem) {
+    .example-grid { grid-template-columns: minmax(0, 1fr); }
+    .cell-grid { grid-template-columns: repeat(var(--columns), minmax(1.65rem, auto)); }
+    .cell-grid > * { min-width: 1.65rem; }
+  }
+  @media print { .interactive-card { display: none; } }
+
+  .matrix-pattern { display: inline-grid; grid-template-columns: repeat(3, 2.1rem); gap: .2rem; margin: .25rem 0; padding: 0 .4rem; border-inline: .09em solid currentColor; border-radius: .4rem; }
+  .matrix-pattern span { display: grid; place-items: center; min-height: 2rem; border: 1px solid var(--line); border-radius: .2rem; }
+  .matrix-pattern .diagonal, .pattern-legend .diagonal { background: #daebff; color: #164783; font-weight: 700; }
+  .matrix-pattern .forced-zero, .pattern-legend .forced-zero { background: repeating-linear-gradient(135deg, #f3f6fb 0 5px, #e6edf6 5px 7px); color: #465972; }
+  .pattern-legend { display: flex; flex-wrap: wrap; gap: .4rem .8rem; font-size: .93rem; }
+  .pattern-legend span { padding: .12rem .35rem; border: 1px solid var(--line); border-radius: .25rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 1 · ЛАиАГ</span>
+        <h1>Матрицы</h1>
+        <p class="intro">Как читать таблицу чисел, менять строки и столбцы местами и выполнять действия по позициям.</p>
+      </div>
+      <div class="opening"><strong>2 × 3</strong><span>Где находится элемент с индексами (2, 3)?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#read">Размер и элементы</a></li>
+      <li><a href="#kinds">Виды матриц</a></li>
+      <li><a href="#transpose">Транспонирование</a></li>
+      <li><a href="#arithmetic">Сложение и умножение на число</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="read">
+  <h2>Как читать таблицу чисел</h2>
+  <p>Представь, что в первый день продали 2 яблока, 1 грушу и 3 сливы, а во второй — 0 яблок, 4 груши и 1 сливу. Запишем дни по горизонтали, по одному дню в строке. У каждого вида фруктов будет свой вертикальный столбец.</p>
+  <div class="formula"><i>Q</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span></div>
+  <p>Такая прямоугольная таблица чисел называется <strong>матрицей</strong>. Размер <i>Q</i> равен <strong>2 × 3</strong>: две строки, три столбца. В обозначении <i>m</i> × <i>n</i> сначала всегда пишут число строк <i>m</i>, затем число столбцов <i>n</i>.</p>
+  <p>Элемент матрицы <i>Q</i> на пересечении строки с номером <i>i</i> и столбца с номером <i>j</i> обозначают <i>q</i><sub><i>ij</i></sub>. Например, <i>q</i><sub>23</sub> = 1. Сначала ищем строку 2, затем в ней столбец 3. Строки нумеруем сверху вниз, столбцы — слева направо, начиная с единицы.</p>
+  <p><strong>Равенство матриц.</strong> Сначала сравни размеры. Если они совпадают, сравни числа в каждой паре одинаковых позиций. Например, матрицы <i>Q</i> и её первая строка содержат одинаковые числа в первой строке, но размеры 2 × 3 и 1 × 3 различаются.</p>
+</section>
+<section id="kinds">
+  <h2>Как распознать вид матрицы</h2>
+  <ul class="steps">
+    <li><strong>Матрица-строка</strong> имеет размер 1 × <i>n</i>, <strong>матрица-столбец</strong> — <i>m</i> × 1. У <strong>квадратной матрицы</strong> число строк равно числу столбцов. Например, 2 × 2 — квадратная матрица порядка 2.</li>
+    <li><strong>Нулевая матрица</strong> состоит из нулей. Её обозначают <i>O</i>. Она может иметь любой размер.</li>
+  </ul>
+  <p>У квадратной матрицы удобно выделять <strong>главную диагональ</strong>. Она идёт от левого верхнего угла к правому нижнему через позиции (1, 1), (2, 2), (3, 3) и далее. Остальные позиции могут быть выше или ниже неё.</p>
+  <p class="pattern-legend"><span class="diagonal">Главная диагональ</span><span class="forced-zero">Заштрихованы места обязательных нулей</span></p>
+  <div class="example-grid" id="visual-matrix-types">
+    <div><strong>Диагональная</strong><div class="matrix-pattern" role="img" aria-label="Матрица 3 на 3. Строки: 2, 0, 0; 0, 0, 0; 0, 0, 4"><span class="diagonal">2</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="diagonal">0</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="diagonal">4</span></div><p>Вне диагонали обязательны нули. На диагонали могут стоять и нули, и ненулевые числа.</p></div>
+    <div><strong>Единичная <i>E</i><sub>3</sub></strong><div class="matrix-pattern" role="img" aria-label="Матрица 3 на 3. Строки: 1, 0, 0; 0, 1, 0; 0, 0, 1"><span class="diagonal">1</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="diagonal">1</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="diagonal">1</span></div><p>Вне диагонали нули, на диагонали единицы. Индекс 3 означает порядок.</p></div>
+    <div><strong>Верхняя треугольная</strong><div class="matrix-pattern" role="img" aria-label="Матрица 3 на 3. Строки: 2, 3, 4; 0, 1, 5; 0, 0, 6"><span class="diagonal">2</span><span class="">3</span><span class="">4</span><span class="forced-zero">0</span><span class="diagonal">1</span><span class="">5</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="diagonal">6</span></div><p>Обязательные нули ниже диагонали.</p></div>
+    <div><strong>Нижняя треугольная</strong><div class="matrix-pattern" role="img" aria-label="Матрица 3 на 3. Строки: 2, 0, 0; 3, 1, 0; 4, 5, 6"><span class="diagonal">2</span><span class="forced-zero">0</span><span class="forced-zero">0</span><span class="">3</span><span class="diagonal">1</span><span class="forced-zero">0</span><span class="">4</span><span class="">5</span><span class="diagonal">6</span></div><p>Обязательные нули выше диагонали.</p></div>
+  </div>
+  <p class="note">Одна матрица может относиться к нескольким видам. Например, единичная одновременно диагональная, верхняя треугольная и нижняя треугольная.</p>
+</section>
+<section id="transpose">
+  <h2>Строки становятся столбцами</h2>
+  <p>Транспонировать матрицу — значит сделать каждую её строку столбцом с тем же номером. Первую строку <i>Q</i> (2, 1, 3) запишем первым столбцом сверху вниз. Вторую строку (0, 4, 1) запишем вторым столбцом. Результат обозначают <i>Q</i><sup>Т</sup>.</p>
+  <div class="formula"><i>Q</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> <span class="sep">→</span> <i>Q</i><sup>Т</sup> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span></div>
+  <p>Размер меняется с 2 × 3 на 3 × 2. Например, число 3 было в позиции (1, 3). Оно попало в третий ряд первого нового столбца, то есть в позицию (3, 1). Повторное транспонирование снова меняет местами номера, поэтому (<i>Q</i><sup>Т</sup>)<sup>Т</sup> = <i>Q</i>.</p>
+  <figure class="interactive-card" id="transpose-demo" hidden>
+    <div class="pair-grid">
+      <div><strong><i>Q</i> · 2 × 3</strong><div id="original" class="cell-grid" aria-label="Исходная матрица"></div></div>
+      <div><strong><i>Q</i><sup>Т</sup> · 3 × 2</strong><div id="transposed" class="cell-grid" aria-label="Транспонированная матрица"></div></div>
+    </div>
+    <figcaption>Выбери число слева и проследи его позицию справа. <output id="transpose-status" aria-live="polite"></output></figcaption>
+  </figure>
+  <p>Теперь можно распознать ещё два вида квадратных матриц.</p>
+  <ul>
+    <li><strong>Симметрическая</strong> удовлетворяет <i>A</i><sup>Т</sup> = <i>A</i>. Позиции по разные стороны диагонали при отражении содержат одинаковые числа. Пример <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li><strong>Кососимметрическая</strong> удовлетворяет <i>A</i><sup>Т</sup> = −<i>A</i>. Зеркальные элементы отличаются знаком. На самой диагонали элемент отражается в себя, поэтому он должен быть равен своему отрицанию. Для вещественного числа это возможно только при нуле. Пример <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>.</li>
+  </ul>
+</section>
+<section id="arithmetic">
+  <h2>Сложение и умножение на число</h2>
+  <p>Матрицы одинакового размера складываем по позициям. Если <i>A</i> и <i>B</i> имеют размер <i>m</i> × <i>n</i>, элемент суммы в позиции (<i>i</i>, <i>j</i>) равен <i>a</i><sub><i>ij</i></sub> + <i>b</i><sub><i>ij</i></sub>. Размер суммы тот же. Если размеры разные, полное соответствие позиций отсутствует и сумма не определена.</p>
+  <p>Пусть <i>λ</i> — вещественное число (лямбда). Чтобы найти <i>λA</i>, умножаем на <i>λ</i> каждый элемент <i>A</i>. При вычитании <i>A</i> − <i>B</i> можно сначала сменить знак у каждого элемента <i>B</i>, затем сложить.</p>
+  <h3>Типовая задача</h3>
+  <p>Даны <i>A</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> и <i>B</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Найдём (3<i>A</i> − 2<i>B</i>)<sup>Т</sup>.</p>
+  <ol class="steps">
+    <li>Обе матрицы имеют размер 2 × 2, поэтому разность определена. Сначала умножаем каждое число в <i>A</i> на 3, каждое число в <i>B</i> на 2. Получаем 3<i>A</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>6</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>9</mn></mtd></mtr></mtable></math></span> и 2<i>B</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>8</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>В позиции (1, 2) вычитаем из −3 число 8 и получаем −11. В позиции (2, 1) получаем 0 − (−4) = 4. Так заполняем все позиции: 3<i>A</i> − 2<i>B</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>4</mn></mtd><mtd><mo>−</mo><mn>11</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>7</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Переписываем строку (4, −11) первым столбцом, строку (4, 7) вторым. Получаем <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>4</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>11</mn></mtd><mtd><mn>7</mn></mtd></mtr></mtable></math></span>.</li>
+  </ol>
+  <h3>Откуда берутся свойства</h3>
+  <p>В каждой позиции выполняются обычные действия над числами. Поэтому <i>A</i> + <i>B</i> = <i>B</i> + <i>A</i>, (<i>A</i> + <i>B</i>) + <i>C</i> = <i>A</i> + (<i>B</i> + <i>C</i>), <i>A</i> + <i>O</i> = <i>A</i> и <i>A</i> + (−<i>A</i>) = <i>O</i>. Все матрицы в этих суммах имеют одинаковые размеры.</p>
+  <p>Для чисел <i>λ</i> и <i>μ</i> по той же причине 1 · <i>A</i> = <i>A</i>, <i>λ</i>(<i>μA</i>) = (<i>λμ</i>)<i>A</i>, (<i>λ</i> + <i>μ</i>)<i>A</i> = <i>λA</i> + <i>μA</i> и <i>λ</i>(<i>A</i> + <i>B</i>) = <i>λA</i> + <i>λB</i>. Например, в позиции (<i>i</i>, <i>j</i>) последнее равенство превращается в <i>λ</i>(<i>a</i><sub><i>ij</i></sub> + <i>b</i><sub><i>ij</i></sub>) = <i>λa</i><sub><i>ij</i></sub> + <i>λb</i><sub><i>ij</i></sub>.</p>
+  <p>Перенос позиции при транспонировании совместим с этими операциями. Можно сложить элементы в позиции (<i>i</i>, <i>j</i>) и перенести сумму в (<i>j</i>, <i>i</i>), а можно сначала перенести оба слагаемых. Получаем (<i>A</i> + <i>B</i>)<sup>Т</sup> = <i>A</i><sup>Т</sup> + <i>B</i><sup>Т</sup>. Так же (<i>λA</i>)<sup>Т</sup> = <i>λA</i><sup>Т</sup>.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <p>Для № 1–3 и № 7–12 используй <i>A</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span> и <i>B</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>.</p>
+  <ol class="steps">
+    <li>Укажи размер <i>A</i>. Найди <i>a</i><sub>12</sub>, <i>a</i><sub>21</sub> и <i>a</i><sub>23</sub>. Существует ли элемент <i>a</i><sub>32</sub>?</li>
+    <li>Найди <i>A</i><sup>Т</sup>. Выпиши старую и новую позиции числа −2.</li>
+    <li>Проверь по размерам, определена ли сумма <i>A</i> + <i>A</i><sup>Т</sup>.</li>
+    <li>Назови все виды из лекции, к которым относится <i>E</i><sub>2</sub>.</li>
+    <li>Проверь, симметрична ли матрица <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span>. Обоснуй через позиции элементов.</li>
+    <li>Подбери <i>x</i>, чтобы <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mi>x</mi></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> была кососимметрической.</li>
+    <li>Вычисли <i>A</i> + <i>B</i>.</li>
+    <li>Вычисли −3<i>A</i>.</li>
+    <li>Вычисли <i>A</i> − 2<i>B</i>. Покажи расчёт элемента в позиции (2, 2).</li>
+    <li>Транспонируй результат № 9. Проверь один элемент вычислением напрямую из <i>A</i><sup>Т</sup> − 2<i>B</i><sup>Т</sup>.</li>
+    <li>Найди матрицу <i>X</i> из равенства <i>X</i> + <i>A</i> = 2<i>B</i>.</li>
+    <li>Можно ли подобрать вещественное <i>λ</i> так, чтобы <i>λA</i> = <i>B</i>? Достаточно сравнить одну удачно выбранную позицию.</li>
+  </ol>
+  <details><summary>Подсказки к № 6 и № 12</summary><p>№ 6. Сравни позиции (1, 2) и (2, 1). № 12. Что происходит с нулевым элементом <i>A</i>, когда его умножают на любое число?</p></details>
+  <details><summary>Ответы для сверки</summary>
+    <ol class="steps">
+      <li>2 × 3. Значения −1, 3 и −2 соответственно. Третьей строки нет.</li>
+      <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span>. Число −2 переходит из (2, 3) в (3, 2).</li>
+      <li>Нет. Размеры 2 × 3 и 3 × 2.</li>
+      <li>Квадратная, единичная, диагональная, верхняя и нижняя треугольная, симметрическая.</li>
+      <li>Да. Элементы в позициях (1, 2) и (2, 1) равны 3.</li>
+      <li><i>x</i> = 4.</li>
+      <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span>.</li><li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mo>−</mo><mn>6</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>9</mn></mtd><mtd><mo>−</mo><mn>12</mn></mtd><mtd><mn>6</mn></mtd></mtr></mtable></math></span>.</li>
+      <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>4</mn></mtd><mtd><mo>−</mo><mn>5</mn></mtd><mtd><mo>−</mo><mn>10</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>12</mn></mtd><mtd><mo>−</mo><mn>4</mn></mtd></mtr></mtable></math></span>. Элемент (2, 2) равен 4 − 2 · (−4) = 12.</li>
+      <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>4</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>5</mn></mtd><mtd><mn>12</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>10</mn></mtd><mtd><mo>−</mo><mn>4</mn></mtd></mtr></mtable></math></span>.</li><li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>10</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>3</mn></mtd><mtd><mo>−</mo><mn>12</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>.</li>
+      <li>Нет. В позиции (1, 3) слева <i>λ</i> · 0 = 0, справа 5.</li>
+    </ol>
+  </details>
+  <h3>Устная проверка</h3>
+  <ul><li>Объясни обозначение <i>a</i><sub><i>ij</i></sub> и правило транспонирования на матрице 2 × 3.</li><li>Сформулируй условия сложения. На одном элементе объясни, почему <i>λ</i>(<i>A</i> + <i>B</i>) = <i>λA</i> + <i>λB</i>.</li></ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 1.</p>
+    <p class="lesson-nav"><a href="02-umnozhenie-matrits.html">Вопрос 2. Умножение матриц</a></p>
+  </main>
+</div>
+<script>
+function makeCells(container, values, label, onSelect) {
+  container.style.setProperty('--columns', values[0].length);
+  return values.map((row, i) => row.map((value, j) => {
+    const cell = document.createElement(onSelect ? 'button' : 'span');
+    cell.textContent = displayNumber(value);
+    if (onSelect) {
+      cell.type = 'button';
+      cell.setAttribute('aria-label', label + ', позиция ' + (i + 1) + ', ' + (j + 1) + ', значение ' + displayNumber(value));
+      cell.setAttribute('aria-pressed', 'false');
+      cell.addEventListener('click', () => onSelect(i, j));
+    }
+    container.append(cell);
+    return cell;
+  }));
+}
+
+function displayNumber(value) {
+  return String(value).replace('-', '−');
+}
+
+const originalData = [[2, 1, 3], [0, 4, 1]];
+const transposeData = originalData[0].map((_, j) => originalData.map(row => row[j]));
+const status = document.querySelector('#transpose-status');
+
+function selectEntry(i, j) {
+  for (const [rowIndex, row] of original.entries()) {
+    for (const [columnIndex, button] of row.entries()) {
+      button.setAttribute('aria-pressed', String(i === rowIndex && j === columnIndex));
+    }
+  }
+  for (const [rowIndex, row] of transposed.entries()) {
+    for (const [columnIndex, cell] of row.entries()) {
+      cell.classList.toggle('mapped', j === rowIndex && i === columnIndex);
+    }
+  }
+  status.value = 'Число ' + originalData[i][j] + ' переходит из позиции (' + (i + 1) + ', ' + (j + 1) + ') в позицию (' + (j + 1) + ', ' + (i + 1) + ').';
+}
+
+const original = makeCells(document.querySelector('#original'), originalData, 'Q', selectEntry);
+const transposed = makeCells(document.querySelector('#transposed'), transposeData);
+selectEntry(0, 2);
+document.querySelector('#transpose-demo').hidden = false;
+</script>
+</body>
+</html>

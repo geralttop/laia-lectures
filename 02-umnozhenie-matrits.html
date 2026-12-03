@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как из двух таблиц получить третью и почему порядок множителей меняет результат.">
+<title>Умножение матриц · Вопрос 2 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4.3rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: 1fr; }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .formula .sep { padding-inline: .55rem; }
+  .example-grid, .pair-grid, .product-grid { display: grid; gap: .8rem; }
+  .example-grid, .pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .example-grid > div, .interactive-card { padding: .8rem; border: 1px solid var(--line); border-radius: .6rem; }
+  .example-grid strong { display: block; margin-bottom: .35rem; }
+  .interactive-card { margin: 1.1rem 0; background: #f4f8fd; }
+  .interactive-card figcaption { font-size: .92rem; color: var(--dim); margin: .75rem 0 0; }
+  .interactive-card output { display: block; margin-top: .3rem; font-weight: 650; color: var(--navy); }
+  .cell-grid { display: grid; width: fit-content; grid-template-columns: repeat(var(--columns), minmax(1.85rem, auto)); gap: .22rem; margin-top: .45rem; }
+  .cell-grid > * { display: grid; place-items: center; min-height: 2rem; min-width: 1.85rem; padding: .15rem; border: 1px solid #b7c8dd; border-radius: .25rem; background: white; }
+  .cell-grid button[aria-pressed="true"], .cell-grid .mapped { color: #fff; background: #20539a; font-weight: 700; }
+  .cell-grid .row-match { background: #dceafe; border-color: #4879b7; font-weight: 700; }
+  .cell-grid .column-match { background: #e2f6ed; border-color: #318568; font-weight: 700; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .product-grid > :last-child { grid-column: 1 / -1; }
+  }
+  @media print { .interactive-card { display: none; } }
+
+  .study-visual { margin: 1.15rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; }
+  .study-visual img { display: block; width: min(100%, 31rem); height: auto; margin-inline: auto; border-radius: .3rem; }
+  .study-visual figcaption, .study-visual p { margin: .55rem 0 0; color: var(--dim); font-size: .93rem; }
+  .study-visual figcaption strong { color: #16253b; }
+  .figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1.1rem 0; }
+  .figure-pair .study-visual { margin: 0; }
+  @media (max-width: 56rem) { .figure-pair { grid-template-columns: minmax(0, 1fr); } }
+  @media print {
+    .study-visual { break-inside: avoid; }
+    .figure-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 2 · ЛАиАГ</span>
+        <h1>Умножение матриц</h1>
+        <p class="intro">Как из двух таблиц получить третью и почему порядок множителей меняет результат.</p>
+      </div>
+      <div class="opening"><strong>2 × 3 · 3 × 2</strong><span>Какими будут размеры произведения?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#meaning">Пример с двумя таблицами</a></li>
+      <li><a href="#rule">Строка на столбец</a></li>
+      <li><a href="#properties">Свойства и порядок</a></li>
+      <li><a href="#powers">Степень матрицы</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="meaning">
+  <h2>Из таблицы продаж в таблицу итогов</h2>
+  <p>В первый день продали 2 яблока, 1 грушу и 3 сливы. Во второй — 0 яблок, 4 груши и 1 сливу. В матрице <i>A</i> храним эти количества: строки — дни, столбцы — фрукты в указанном порядке.</p>
+  <p>В матрице <i>B</i> каждому фрукту соответствует отдельная строка. Первый столбец хранит цену одной штуки в рублях, второй — её массу в условных единицах. Например, строка (5, 2) означает, что яблоко стоит 5 рублей и имеет массу 2 единицы.</p>
+  <div class="formula"><i>A</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span><span class="sep"></span> <i>B</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>5</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span></div>
+  <p>Чтобы узнать выручку за первый день, берём первую строку количеств (2, 1, 3) и первый столбец цен (5, 3, 4). Сопоставляем по одному фрукту: 2 · 5 рублей за яблоки, 1 · 3 за груши, 3 · 4 за сливы. В сумме выходит 25 рублей.</p>
+  <p>Для массы за тот же день оставляем ту же строку количеств, но берём второй столбец. Получаем 2 · 2 + 1 · 1 + 3 · 3 = 14 единиц. Точно так же считаем выручку и массу за второй день по второй строке. Это четыре элемента произведения <i>C</i> = <i>AB</i>.</p>
+  <div class="formula"><i>C</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>25</mn></mtd><mtd><mn>14</mn></mtd></mtr><mtr><mtd><mn>16</mn></mtd><mtd><mn>7</mn></mtd></mtr></mtable></math></span></div>
+  <p class="note">Каждая позиция в результате отвечает на свой вопрос: строка выбирает день, столбец — нужный итог. Общий индекс перебирает фрукты. Поэтому число столбцов первой матрицы должно совпадать с числом строк второй.</p>
+</section>
+<section id="rule">
+  <h2>Правило «строка на столбец»</h2>
+  <p>Пусть <i>A</i> размера <i>m</i> × <i>n</i>, а <i>B</i> размера <i>n</i> × <i>p</i>. В обоих местах <i>n</i> описывает длину списка, по которому множители сопоставляются. Результат имеет <i>m</i> строк и <i>p</i> столбцов.</p>
+  <p>Чтобы вычислить элемент <i>c</i><sub><i>ij</i></sub>, выбери строку <i>i</i> в <i>A</i> и столбец <i>j</i> в <i>B</i>. Умножь элементы попарно и сложи все произведения. Буква <i>k</i> в записи ниже пробегает номера пар от 1 до <i>n</i>. Знак Σ означает сумму.</p>
+  <div class="formula"><math display="block"><msub><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>a</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></math></div>
+  <figure class="interactive-card" id="product-demo" hidden>
+    <div class="product-grid">
+      <div><strong><i>A</i> · 2 × 3</strong><div id="left" class="cell-grid" aria-label="Первая матрица"></div></div>
+      <div><strong><i>B</i> · 3 × 2</strong><div id="right" class="cell-grid" aria-label="Вторая матрица"></div></div>
+      <div><strong><i>AB</i> · 2 × 2</strong><div id="result" class="cell-grid" aria-label="Матрица произведения"></div></div>
+    </div>
+    <figcaption>Выбери любую позицию в произведении. Подсветка покажет нужную строку и столбец. <output id="product-status" aria-live="polite"></output></figcaption>
+  </figure>
+  <h3>Типовая задача</h3>
+  <p>Вычислим <i>AB</i> для матриц <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> и <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. У первой размер 2 × 2, у второй 2 × 2, поэтому произведение определено и имеет размер 2 × 2.</p>
+  <ol class="steps">
+    <li>Первая строка первой матрицы равна (1, 2). Со столбцами (−1, 2) и (4, 1) она даёт <i>c</i><sub>11</sub> = 1 · (−1) + 2 · 2 = 3 и <i>c</i><sub>12</sub> = 1 · 4 + 2 · 1 = 6.</li>
+    <li>Со второй строкой (3, 0) получаем <i>c</i><sub>21</sub> = 3 · (−1) + 0 · 2 = −3 и <i>c</i><sub>22</sub> = 3 · 4 + 0 · 1 = 12.</li>
+    <li>Записываем элементы по их двум индексам. Получаем <i>AB</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>3</mn></mtd><mtd><mn>6</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>3</mn></mtd><mtd><mn>12</mn></mtd></mtr></mtable></math></span>. Если поменять порядок, уже первый элемент <i>BA</i> равен (−1) · 1 + 4 · 3 = 11. Значит, в этом примере <i>AB</i> ≠ <i>BA</i>.</li>
+  </ol>
+</section>
+<section id="properties">
+  <h2>Порядок важен, скобки можно менять</h2>
+  <p>Матрица может действовать на вектор-столбец. Например, столбец <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span> представляет точку (1, 2). Матрица <i>S</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> меняет координаты местами, а <i>D</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> удваивает первую координату. Это видно при умножении каждой строки на столбец.</p>
+  <ul>
+    <li><strong>Сначала <i>S</i>, затем <i>D</i>.</strong> (1, 2) → (2, 1) → (4, 1). Запись <i>D</i>(<i>Sv</i>) = (<i>DS</i>)<i>v</i>: ближе всего к столбцу <i>v</i> стоит первое действие.</li>
+    <li><strong>Сначала <i>D</i>, затем <i>S</i>.</strong> (1, 2) → (2, 2) → (2, 2). Запись <i>S</i>(<i>Dv</i>) = (<i>SD</i>)<i>v</i>. Получилась другая точка.</li>
+  </ul>
+<div class="figure-pair" id="visual-order">
+<figure class="study-visual">
+  <img width="1000" height="600" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAJYCAMAAADGwDwXAAAAkFBMVEX0+P3y9/zv9fru8vnp7vXl5vHc6e/W4urc3+nV3+zM3+jZ2ubK2ubPzd672dez0NmqxtG9ts2ls8exnsGlg7ORwrx9t66Mq9lorKCLnbiEkaJrmsJHmot5i6NwfpFBh58bgm0LemMIeGGHbJxaaX+IWJhnU4NAZp48T2g2SWMzabozRmB3QIlzOoUoYbYgW7OzItauAAAVw0lEQVR42u3d6VIi2RaA0WSysRQVtUpLS8IBI1BU3v/tmgRUwFSR4eTJZH0/btveLmPH6b2aZDRJJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSStlxf9jx+Ot2+vWFM5FKV703xN0df91Joe85E6l8XaS6W/PmJZWqZgq9M38VL6lcpRfsD43JF726A5HKWCu9If87vHJ/GP71ynlI5ayb3jWvjK/cW45DSsr7DNvh6MrdQ3FSWaulj7Z3Gg/jK3hJ5exv+nDc39fH5CSVstGN+duzbJLK2dUEettRSEm5n2EbPolecRRSUu5n2DwUJ5W80fvW+k0HIZWiIeesb1cieD/L7m60pxbvaA5NP4G+F8H7WeysQ9NGoVf30vvovarFAB300kKfPOSe+xtU7axD0+ahX1gM0EEvOfRep20xQAe97A/GWQzQQQfdzpoMdNDtrMlAB93OOjSBbmcdmkA3mkMT6KAbTaCDbjTQLQbooINuMUAHHXQ7azLQQbezDk2g21mHJtCN5tAEutEcmkAH3WigWwzQQQfdYoAOOuh21mSgg25nTQY66HbWoQl0ozk0gW40hybQQTeaQAfdaKBbDNBBB93Omgx00O2syUAH3c46NIFuZx2aQDeaQxPooBtNoINuNNAtBuigg24xQAcddDtrMtBBt7MOTaDbWYcm0I3m0AS60RyaQAfdaKBbDNBBB91igA466HbWZKCDbmdNBjrodtahCXSjOTSBbjSHJtBBN5pAB91ooFsM0EEH3c6aDHTQ7azJQAfdzjo0gW5nHZpAN5pDE+igG02gg2400C0G6KCDbjFABx10O2sy0EG3sw5NoNtZhybQjebQBLrRHJpAB91ooFsM0EEH3WKADjrodtZkoINuZ00GOuh21qEJdKM5NIFuNIcm0EE3mkAH3WigWwzQQQfdzpoMdNDtrMlAB93OOjSBbmcdmkA3mkMT6KAbTVFCPxwMBi87a1iMo/QHNUA3miKEXnsc+rycfL1/dpn+7WDw+PViVPePLi8fXwYvj5dnb/+NqEz9JNCNpqign6WuJ2twOXjtG+hng6nOqhk/CnSjKSLo0zfoS0IfXFYyfhboRlM80NM71oPD1aAPzqb//A7oRlNs0NMb4Ze3a+/Hy6P9s4Wgv1we7lR3jib36Cff3p9WD7rRFAv03cGHq+2FoJ/VJn/+ZSS9OvVw3GMFdKMpLugj1Uc/hv7e+Gq/Mf13+6AbTXFBf/z4QPky0CvTf/YMdKMpKujV9Mr7pbIC9MeZa//9weYfdwcddNCXuYv+mCwP/XAw/ah9Us/4eaAbDfQk/5e/zt8C/wT6/svcD5h+aA50oykO6EerQT8cOX+szV3JN0A3mmKCfrYS9KPxk+j1+bvsO6AbTaW5RR+/PO6yliRu0UFXSe+jVy9nXufuPjroihb6r6Ufda9fDjKeM/eou9EU4/Pog++fR3+ZeQJt0s74Re5Hc9/2PLrRVNBXxmVB3x39uZfDzLvtXhlnNEX9Wve5d58+fgr9cvYfnH2fq9e6G02RQZ+91l4VunevGU1FeD96BvTKS8at9CfQvR/daIoT+tn07XUW9MzH1z6B7hNmjKYCfGZc1mKk+B8bq/ws0I0Gehw36TufL8ZlxrNoC3ygLOhGU6yf656xGLWXhW+kfa476Crqb2o5zPg/E7+pBXT53WugG02gg2400C0G6KCDbjFABx10O2sy0EG3sw5NoNtZhybQjebQBLrRHJpAB91ooFsM0EEH3WKADjrodtZkoINuZx0a6KDbWYcm0I3m0AS60RyaQAfdaAIddKOBbjFABx10O2sy0EG3syYDfbmax1fd3kOve1wvOfTJL1qys6BvZQ/9Sb1WmaFP/U41Owv6VkLvtBu1vYuHfq9RXugzvz3RzoK+fXX2xn897vf/lhb63O9JtbOgb2/dfres0AeD2KWDDjroa3cen3TQQQ9UtdfvgG5nQS95w/vox+WEPhjELx100MO00+t3q6DbWdBLXa3bfyjr8+jTvp9BB32b76B3vrpw3/1JQ+i7cTXt/PlV+q6U3dY6Lw/05+c36fZZWwf9G+eluXR/fn6X7irUpfu2VVmn86jvo09Jt7Ogc17a59HfpNtZ0LfN+dWaXuReiBfMvEq3s6BvmfOL9TqP/bXuE+l2FvTtqtF/r7cN716LUzrooIO+BdJBBz3xmXHllw466KCv+zPjIpQOOuigr30x4pMOOuigr38xopMOOuigb2AxYpMOOuigb2IxIpMOOuigb2Qx4pIOOuigb2YxopIOOuigb2gxYpIOOuigb2oxIpIOOuigb2wx4pEOOuigb24xopEOOuigb3AxYpEOOuigb3IxIpEOOuigb3Qx4pAOOuigb3YxopAOOuigb3gxYpAOOuigb3oxIpAOOuigb3wx8pcOOuigb34xcpcOOuigB1iMvKWDDjroIRYjZ+mggw56kMXIVzrooIMeZjFylQ466KAHWow8pYMOOuihFiNH6aCDDnqwxchPOuiggx5uMXKTDjrooAdcjLykgw466CEXIyfpoIMOetDFyEc66KCDHnYxcpEOOuigB16MPKSDDjrooRcjB+mggw568MUILx100EEPvxjBpYMOOug5LEZo6aCDDnoeixFYOuigg57LYoSVDjrooOezGEGlgw466DktRkjpoIMOel6LEVA66KCDnttihJMOOuig57cYwaSDDjroOS5GKOmggw56nosRSDrooIOe62KEkQ466KDnuxhBpIMOOug5L0YI6aCDDnreixFAOuigg577YmxeOuigg57/YmxcOuiggx7BYmxaOuiggx7DYmxYOuiggx7FYmxWOuiggx7HYmxUOuiggx7JYmxSOuiggx5uMeonp/dPz0/3d6cnrXpI6aCDDnqwxWg/Pb/3FPI2HXTQQQ+1GCfPz19D35x00EEHPdBiNJ++hb4x6aCDDnqgxRjfoJ80a9VG6+Q+G/qmpIMOOuiBFuNu5HzyN5XWXRJQOuiggx5oMe5TwO0kl2fZQAcd9JC36KeVXKSDDjrogRbjdOT3PusZ9I1LBx100AMtRuvtAff703YjrHTQQQc91GKcTj+5dtoIKR100EEPthgnM6+MawaUDjrooId8rfvdu/W7gFfvoIMOetDFqLbapxPszXDSQQcd9OCLURvfW2+He+wddNBBD78YjQWgr1U66KCDHup59JPG7DNtrSSYdNBBBz3cC2buTlqN4XtaJu9LbyTBpIMOOuhBXxn3vNij7muWDjrooOcD/cvn0dctHXTQQQ+0GO37mdvzZhLwEyNBBx30YIvRbJ/epR8O+XR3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" alt="Из (1, 2) перестановка координат ведёт в (2, 1), затем удвоение первой координаты ведёт в (4, 1).">
+  <figcaption><strong>Сначала <i>S</i>, затем <i>D</i> · <i>DSv</i>.</strong> Стрелки показывают путь (1, 2) → (2, 1) → (4, 1).</figcaption>
+</figure>
+<figure class="study-visual">
+  <img width="1000" height="600" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAJYCAMAAADGwDwXAAAAkFBMVEX0+P3y9/zw9Prs8vjr7vbq6/To5vLh5+/V5OrZ3+fV3+zM3+ja2OfB19zRxt23yNm7t8y/rs24oMWtj7ubx8KNusKErLyEncFQnpGSi6qgfK92hJdEhp8RfWcIeGGYcaiVbKWPYp+KXJqEUpRebYJBbKxBU2t+So82SWMzabozRmB5Qop1PYdzOoUoYbYgW7NP1p99AAAWdElEQVR42u3daUPaCBtG4bCPlUWwuL7uiBS3///vXpKwJCFUcDo1hut8mFqNePeZ+5g9BAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEApGU5nDOOPj8KPz80EKB318UzuUfzxZSh620yA8nEe2t2JnJ+snAdQKg5C0S+XW+5HJgKUkXCDfdJafFA3EKCM9MIV+cl8y/3SPIByMpoJPq7EW+4d4wDKSWR4L/LdoTigrNTCM2yXzUm8BQ8gKO0Ztsn54pgcgFLSClfmU4figKD0Z9jiHXUApaUTez479A4gKPUZNvezAMEenGGbHhgEUApmOud9ujL++pPoP34UdmrFjWZo2EX0gwLcz6Kzhob/VPRqO7oKtqoYRCd6aUWfH3L/8htUddbQ8N+LfqkYRCd6yUUfj44Ug+hEL/vBOMUgOtGJrrOSEZ3oOisZ0Ymus4YGouusoYHoohkaiE500UB0ootGdMUgOtGJrhhEJzrRdVYyohNdZw0NRNdZQwPRRTM0EF00QwPRiS4a0RWD6EQnumIQnehE11nJiE50nZWM6ETXWUMD0UUzNBBdNEMD0YkuGohOdNGIrhhEJzrRdVYyohNdZyUjOtF11tBAdJ01NBBdNEMD0YkuGohOdNGIrhhEJzrRFYPoRCe6zkpGdKLrrKGB6DpraCC6aIYGootmaCA60UUjumIQnehEVwyiE53oOisZ0Ymus5IRneg6a2ggumiGBqKLZmggOtFFA9GJLhrRFYPoRCe6zkpGdKLrrGREJ7rOGhqIrrOGBqKLZmggOtFFA9GJLhrRFYPoRCe6YhCd6ETXWcmITnSdNTQQXWcNDUQXzdBAdNEMDUQnumhEVwyiE53oikF0ohNdZyUjOtF1VjKiE11nDQ1EF83QQHTRDA1EJ7poIDrRRSO6YhCd6ETXWcmITnSdlYzoRNdZQwPRddbQQHTRDA1EJ7poKKTovff397fWHyhG7gsRXTSiF0H02q+Zn6fzjw+Hp4/vIb9+X4zqYe/08dfb+9uvx9Ol2pXEKxFdNBRK9GHo9bwGp+8LPhB9tWDodjXnpYguGgokenKF/knR308rOa9FdNFQHNHDHev33r8TPf39LaKLhqKJHu6Svy22vU8fT3uHp1uJ/nbaa1VbvV+R6I/zT3fe/8IqnehEJ/rOBVhXcxvRh8Pa/PvfItOricNxvypEFw3FEv00ueW9vejZjfhW8m+HRBcNxRL9cf1A+WdErySPuw+JLhoKJXo13PJ+q/wL0R+T++jB4V/YSSc60Yn+mV30x+DzovdSR92DevS9RBcNhRK9l7MG3kX0w7fMCyQPzRFdNJRC9F7k+WNt9Zlf//2ZdKITneh/VfR4u/2xHmwWvXMdc3V1dXY2/IfoohH9u4keH3A/rQVbiD7nrEN00Yj+nUSvnqauc9+wj54R/fr6pEJ00Yj+lzn89FH3enw7a+aXxNpR9zXRr8+ILhrR/zLV94/Po7+tXzwXBK3H97xPr51Hj0X/GVRanZOr2PQh0UUjelC4K+PyRP8R7Yu/dXJvbs8TPaR2Fh+XaxFdNKIHX3it+zB99+njRtEzt6m+dzZd654UPajEpp8QXTSif8FO+umfEn397rWU6MFh9Lf/EV00on/l/eh5olfekqvs34u+fj96WvQgXqW3iC4a0YOve8JMnui596lsEH39CTO5oneILhrRg697ZlxeMUL5f7U++1oZ0U+iv/aILhrRg697CmxeMR5zzqJt/1JEFw2Fe657TjFqb1vfYJ73XHeb7qLhO7xTS2/7d1/JeyEH40TDHrz3mtNromHfRHfBjGhEL7/oLoEVjeglF73ScFOLaEQvuehuUxWN6Psl+tCDJ0QjetlF9ygp0YheZtE9HFI0oisG0YlOdMUgOtGJrrOSEZ3o+9XZn3/gipxPvxDRQfS/Eq12tTxTX+38PDu7upodBjw7+f1BwNwlq1e7n/MnOoj+V6INwyP8/yRufV+8bcTv3vcxf8lwlX59SHQQvXDREiv0tL7XZ5UtRV8uWdt9lU50EP1vRPuZuFUure/qlviPRF8uebbaOiA6iF6gaKGbV9WFvldnP/+p/vPz6qNL7Dcs2dn5llqig+h/Idph0tOT4fxtXv+J/d28l75hyUr4t6sK0UH0YkU7yd9G3/75Veklz3Z9vh3RQfRPcb1TtA171dGnt1o1p5cc7rrtTnQQ/XOiX19vH626YVv7bOvb4NNLdna9fZ7oIPonPV9XfWO0w3wxf3501H3TkvVo/U70/ePg6HI0noxHw3rJRZ+/0VJBRE+pfp0rf0QvV/TO1bYr5rUlPziIR/SyMpnOGbfLLHriPdWK4flK7PXPZFfIWaN7sb21j3/a+pJXOz6EnuilEf3yqFU7OJ9Mx43yip5698SgUKqnLmzZSvR4a/xsi02wnCWvdrxkhugl4fIg/vNoOj0vreiZ90kNCqR65vFzW4geX/S2zfo8b0lr9H1nPB2VVfT394KZHlxv5KN99Gp8Xvzs493s/CXto+87o9KK/v5ePNODLU3PHnWvb/3GMPlLOuq+71TH00uiF0D1355Hb8WXv6TPq13lnWrLXdJ5dMz20QflFP39vaCmB9uYnroy7jBy+ipzCWue6PlLujJu72mNp+Nq2UW//hYEm691P8ss2tkoev6SrnXfd2qj6aQTEL14oqe2tf+16O5e2/Md9Mvp9Og3A92Bmeg/isV3Ez0TP1LzMP44q+/P5RLzD5fkL/kjPlv3A79hbz0n+peKfpLwNFffXp68G0SPt9zJvJ+ih54PgtLe1PK9N90/fs7byfYPcfbMuH2mMvN8GBC9oKInnwIbbLoP9Wew9YPdPQV2jz0/Ccp8m+p3Po/+8Wo4/PKWK2nPdec50Yt5ZdzHb7DS2/7dV7xTC89L/eCJb3ytO5uI/kdoTVeM3b1WuLvX2ER0ou/B/ehsInrgmXHlf8IMm4hO9D14ZhybiE70PXgKrKERneh78Fx3QyM60ffhnVoMjehE11lDA9F11tBAdNEMDUQXzdBAdKKLRnTFIDrRia4YRCc60XVWMqITXWclIzrRddbQQHTRDA1EF83QQHSiiwaiE100oisG0YlOdJ2VjOhE38/ONga3Ty/PT/e3x/22oRGd6OXsbPfpdcmxoRGd6KXsbPvllehEJ3rZO3sz8/u536w2usdPRCc60cvZ2Wq4Qp+/c32lPzA0ohO9jJ1thlvs/Y3f1BjcPD0/P9z0a8vfDP2Lh+gzjeDhNclzENS7x7cPzy9P9xfd+dL386893Q7q8Wf6iW95iHceZi+Y3nWo92/CnxG/ytpPWZDzhUzcbviF8ADjxezPp0We2/BfEW3IdIPB7I+X5mrhbnKnZhD/Y47byVktWHwylTU7odUPBNG/XvS75obv6S8MfH2aF7m71Oti3bSL1d9u60nRI6sb+aJ3X7LHCFaHBy+qO4mejbtR9Ppt7HnQeF5u0ByHgSqJ33HLl37pbxY9nTU7IaITvSjRolo+3wy6jRzPE8V+6Was/L3oUctTos99yopeecoeDEwucVPZQfS1uJtEb9yFf2+n9I5yJHddVqK/PlU2iZ7Jmp0Q0YlelGiDZS/vBxnXm8/Rgbp6ox+W92G2xmpEVl60q832YL6ZHa4b7+bfcHzRbYeH9UKPXpuJNWjzdqn+YP61m7nokT0XzUqwED36qU/9RvM4sVeR/CkpEl9Yj7vcGk+L3gz/+xCb2l4s0l1txM9Fv+u36z+6Ud54MK35r6v+UvT1rNkJEZ3oxYhWSayGn7rrvwMGi/Ve2OPB+jm4PAXbS0WToh/nit5YmLZ46cFyX/liuRu/lejrcfNFvw83BR6aibMOF/NFLtaHFon+lP5nrURfz5qdENGJXpRo3dvVBm87K9FrfVnxi/lnmptFbx/fPb0kt9QTm+5PrZWOjZXowV1mjX673FaOhGptLfp63Ej0m0ZG9CjM8h8xX5NXnzKH4hLb5c/dTaKvZ81OaP4DX57ujpvMJfrXRmt2j+9e1q+YuV+uzGqRMcnP5JlWOX7N7pKvRF/YEoleTYiePRh3n9r1nsu3jejrcevPiRdKiZ440XAfZe2uth6yoj+0E78Twjwr0dezZieUWOK5S12if3m0RrQJf/dvRO+//kb0xbHr4/lLLEVPXoObI3r/X4geHG8U/bmd1Pkh2oEZbDgWuTjqvhB8o+j934qeOqYPon9RtMpzVqZdN91vIylmW+HNlOizXdR6tKdbX+wT36dEr9ynRL/9rOjrcYPK4OFlXfSb29XZvmC+0T77xz+vn3eoHHYHL8s9mvCXwUs1u+mezpq36b4YwGubu0T/qmi33fl6pv4yXw1++mDcw+LDflb0oLLYCo+OU1+kRA+Xfm6lDsY91Tb7vMPBuCXpg3GV5sPybNjiB+YeiouGdrd4rSj6fZA9GJfOuulgXOV1/RgAiP73or28Phx3l+fE+jmn12o5p9caeafX7qId0Vozvm5lbY0+63mt/7Ao/FL05vwEdur02l0Yqd0d3FzsfHotETdf9Nv5nTyLLfXGc/JowOp7Lo5a1R/RGj0ay8HdImHm9Foqa3ZC1uhEL4royb3I6i4XzOSuUjfuo78+1+f7zBdBUvSLaCW7Ej29q3+zveg5cTeJHi/aTXw1Xlev7bjMkzfTu/ur/Yz1rDkXzNhHJ/rXR0temHbfCj68BPZps+jRBeShZINc0ftzW46rSdG7i7N6eZfA7iZ6TtxNosefOQhWp83WLvi/TR8uzxc9J2t6Qo66E70Y0aqzbc77p5eX5/uLo8qGp8+s3dTyMr9lI2NapX8X3t/RbqyJ/hzfGnK8ukVkLnr1YfE7I3tTy0v4zJtufRfRc+JuEr0abojf1xK36tYzr9zsh3N5frgdNIPNoudkTU1oeeLeeXSiB54Z97UMNhyKS0Y7Th+pvPmqp3QQXWeJ/imq0cZ2m+hEJ3p5k/VTRxyITnSil1j0hybRiU70cos+O1LY8CgpohPd0EB0nTU0EF00QwPRRTM0EJ3oohFdMYhOdKIrBtGJTnSdlYzoRNdZyYhOdJ01NBBdNEMD0UUzNBCd6KKB6EQXjeiKQXSiE11nJSM60XVWMqITXWcNDUTXWUMD0UUzNBCd6KKB6EQXjeiKQXSiE10xiE50ouusZEQnus4aGoius4YGootmaCC6aIYGohNdNKIrBtGJTnTFIDrRia6zkhGd6DorGdGJrrOGBqKLZmggumiGBqITXTQQneiiEV0xiE50ouusZEQnus5KRnSi66yhgeg6a2ggumiGBqITXTQQneiiEV0xiE50oisG0YlOdJ2VjOhE11lDA9F11tBAdNEMDUQXzdBAdKKLRnTFIDrRia4YRCc60XVWMqITXWcNjehE11lDA9FFMzQQXTRDA9GJLhqITnTRiK4YRCc60XVWMqITXWclIzrRddbQQHSdNTQQXTRDA9GJLhqITnTRiK4YRCc60RWD6EQnus5KRnSi66yhgeg6a2ggumiGBqIT3dBAdKKLRnTFIDrRia4YRCc60XVWMqITXWcNjehE11lDA9FFMzQQXTRDA9GJLhrRiU50ohNdMYhOdKLrrGRE/084ODofTaYTootmaGX2fBpBdNEMrdSijy+HnUuii2Zo5eec6KIZGtGJTnTRiE50ootGdMUgOtGJrhhEJzrRdVYyohNdZw0Nf0b0H7swE/0H8H0hOtFBdJvuNt1tuotGdMUgOtGJrrOSEZ3oOisZ0Ymus4aG3zOaLjkgumiGRnSiE100EJ3oohFdMYhOdKLrrGREJ7rOSkZ0ouusoYHoOmtoILpohgaiE100EJ3oohFdMYhOdKIrBtGJTnSdlYzoRNdZQwPRddbQQHTRDA1EF83QQHSii0Z0xSA60YmuGEQnOtF1VjKiE11nJSM60XXW0EB00QwNRBfN0EB0oosGohNdNKIrBtGJTnSdlYzoRNdZyYhOdJ01NBBdZw0NRBfN0EB0oosGohNdNKIrBtGJTnTFIDrRia6zkhGd6DpraCC6zhoaiC6aoYHoohkaiE500YiuGEQnOtEVg+hEJ7rOSkZ0ouusZEQnus4aGogumqGB6KIZGohOdNFAdKKLRnTFIDrRia6zkhGd6DorGdGJrrOGBqLrrKGB6KIZGohOdNFAdKKLRnTFIDrRia4YRCc60XVWMqITXWcNDUTXWUMD0UUzNBBdNEMD0YkuGtEVg+hEJ7piEJ3oRNdZyYhOdJ2VjOhE11lDA9FFMzQQXTRDA9GJLhqITnTRiK4YRCc60XVWMqITXWclIzrRddbQQHSdNTQQXTRDA9GJLhqITnTRiK4YRCc60RWD6EQnus5KRnSi66yhgeg6a2ggumiGBqKLZmggOtFFI7piEJ3oRFcMohOd6DorGdGJrrOSEZ3oOmtoILpohgaii2ZoIDrRRQPRiS4a0RWD6EQnus5KRnSi66xkRCe6zhoaiK6zhgaii2ZoIDrRRQPRiS4a0RWD6EQnumIQnehE11nJiE50nTU0EF1nDQ1EF83QQHTRDA1EJ7poRFcMohOd6IpBdKITXWclIzrRddbQiE50nTU0EF00QwPRRTM0EJ3oooHoRBeN6IpBdKITXWclIzrRdVYyohNdZw3tD1Mfzwo97YQfHk5mH41bFCc60csXrRPpXQ+C2mj2waTDcKITvYzRBuEq/TIILsM/TwhOdKKXM1pk+NFR5HuF4EQnejmjRbvp4+g/DX4TnehljdYOd9PtoBOd6CWPNohFH7Kb6EQvcbT4HNvEmTWiE73M0S7jNfrIoTiiE7280YbTOef0JjrRyxotumRmFF4uM+3xm+hEL2e0RriDPjk4GLsAluhEL2+0aAd9EARHdtOJTvTSRjuZXwE7N95uOtGJXsJo8T0tjdVJNrvpRCe6aN/dXWBfIDpAdKIDRLePbp/OPrp9dKLrrGREJ7rOSkZ0ouusoYHoOmtoILpohgaiE100EJ3oohFdMYhOdKIrBtGJTnSdlYzoRNdZQwPRddbQQHTRDA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAKTg4Oh9NppNCJrscjSfj0bBetGTV3nmU7Lxd0P+pncl0eqTbSNgUv8d9EUWfTOeMi+bTySLZ5LyQ/1OroynRkRZ9fDnsXBZU9MujVu3gfDIdN4qVbDibWat6cDQqqE7n0xHRkVeMIop+eRD/eTSdFnPFGTTG01ERN9yn4w7R8V1EX1JMnaLfRUUcXH087bWJjm8n+qiwop9Px0UMdRkQHd9O9Op41txCUitisl54SIPo+Haiz/bRBwWMVWnNDsaNWwXccJ8pTnR8N9Fb4+m4WsDdifC833mrgIcNwo0MouObiV4bTSedoJiiT0e94m3+RBsZRMf3Er16WdTKRufRJ0eFO+EXJSI6vpXoxfU82k2fnV5rFXDDnej4XqKHng8KPLjCXZcymiZpqja+g+izNeZ0WOTBtYqWj+j4fqKHnp8UenC9om4h23THtxG9+J7P7hKbNIgOopfS88rovHNQj+9eK+jtNkTH5r26g6Lt/y4p1hXl1WnB70cnOoj+BzgYxs++OT8IiA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALbm/5ZrX9b102cZAAAAAElFTkSuQmCC" alt="Из (1, 2) удвоение первой координаты ведёт в (2, 2), затем перестановка оставляет точку на месте.">
+  <figcaption><strong>Сначала <i>D</i>, затем <i>S</i> · <i>SDv</i>.</strong> После первого шага получаем (2, 2). Перестановка двух равных координат оставляет точку на месте.</figcaption>
+</figure>
+</div>
+  <p>Есть ещё причина следить за порядком. Если <i>A</i> имеет размер 2 × 3, а <i>B</i> — 3 × 4, то <i>AB</i> существует и имеет размер 2 × 4. У <i>BA</i> встретились бы внутренние размеры 4 и 2, поэтому это произведение не определено.</p>
+  <h3>Свойства при подходящих размерах</h3>
+  <ul class="steps">
+    <li><strong>Сочетательность.</strong> (<i>AB</i>)<i>C</i> = <i>A</i>(<i>BC</i>). Слева сперва собираем промежуточные суммы по элементам <i>A</i> и <i>B</i>, справа — по элементам <i>B</i> и <i>C</i>. Если раскрыть все суммы, в обеих записях окажутся одни и те же тройные произведения <i>a</i><sub><i>ik</i></sub><i>b</i><sub><i>kℓ</i></sub><i>c</i><sub><i>ℓj</i></sub>, где <i>k</i> и <i>ℓ</i> пробегают общие размеры соседних матриц. Меняется только группировка.</li>
+    <li><strong>Распределительность.</strong> <i>A</i>(<i>B</i> + <i>C</i>) = <i>AB</i> + <i>AC</i> и (<i>A</i> + <i>B</i>)<i>C</i> = <i>AC</i> + <i>BC</i>. В каждой строке на столбец можно раскрыть скобки и сгруппировать слагаемые.</li>
+    <li><strong>Числовой множитель.</strong> <i>λ</i>(<i>AB</i>) = (<i>λA</i>)<i>B</i> = <i>A</i>(<i>λB</i>). В каждой сумме <i>λ</i> можно вынести за скобки.</li>
+    <li><strong>Единичная и нулевая матрицы.</strong> Для <i>A</i> размера <i>m</i> × <i>n</i> верно <i>E</i><sub><i>m</i></sub><i>A</i> = <i>A</i> и <i>AE</i><sub><i>n</i></sub> = <i>A</i>. Единица в каждой строке или столбце выбирает ровно нужный элемент. При умножении на подходящую нулевую матрицу все суммы равны нулю. Обратное заключение из <i>AB</i> = <i>O</i> неверно: <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> · <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>, хотя оба множителя ненулевые.</li>
+    <li><strong>Транспонирование.</strong> (<i>AB</i>)<sup>Т</sup> = <i>B</i><sup>Т</sup><i>A</i><sup>Т</sup>. Элемент (<i>j</i>, <i>i</i>) слева берётся из позиции (<i>i</i>, <i>j</i>) произведения <i>AB</i>. Справа мы перемножаем строку <i>j</i> матрицы <i>B</i><sup>Т</sup> и столбец <i>i</i> матрицы <i>A</i><sup>Т</sup>. Это те же пары чисел, только в каждом произведении двух чисел поменялся порядок.</li>
+  </ul>
+</section>
+<section id="powers">
+  <h2>Что значит возвести матрицу в степень</h2>
+  <p>Для квадратной матрицы <i>P</i> и натурального <i>n</i> степень <i>P</i><sup><i>n</i></sup> — произведение <i>n</i> одинаковых множителей <i>P</i>. В частности, <i>P</i><sup>1</sup> = <i>P</i>, <i>P</i><sup>2</sup> = <i>PP</i>, <i>P</i><sup>3</sup> = (<i>PP</i>)<i>P</i>. Для прямоугольной матрицы с разным числом строк и столбцов произведение <i>PP</i> не определено. Для квадратной дополнительно договариваются, что <i>P</i><sup>0</sup> — единичная того же порядка.</p>
+  <p>Пусть <i>P</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Строка (1, 2) на второй столбец (2, 1) даёт 1 · 2 + 2 · 1 = 4. Так получаем <i>P</i><sup>2</sup> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Например, верхний левый элемент равен 1 · 1 + 2 · 0 = 1.</p>
+  <p>Из сочетательности следует <i>P</i><sup><i>m</i></sup><i>P</i><sup><i>n</i></sup> = <i>P</i><sup><i>m</i>+<i>n</i></sup> и (<i>P</i><sup><i>m</i></sup>)<sup><i>n</i></sup> = <i>P</i><sup><i>mn</i></sup>: мы считаем количество одинаковых множителей. У разных матриц переставлять множители без основания нельзя. Например, (<i>AB</i>)² = <i>ABAB</i>, а <i>A</i>²<i>B</i>² = <i>AABB</i>. Если <i>AB</i> = <i>BA</i> и обе матрицы квадратные одного порядка, перестановка допустима.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <p>В № 3, 4, 7 и 8 используй <i>A</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> и <i>B</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>5</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span>. Перед каждым умножением запиши размеры.</p>
+  <ol class="steps">
+    <li><i>X</i> имеет размер 2 × 3, <i>Y</i> — 3 × 4. Существуют ли <i>XY</i> и <i>YX</i>? Укажи размер существующего произведения.</li>
+    <li>Умножь строку <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> на столбец <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Для матриц продаж вычисли второй столбец <i>AB</i>. Что означают эти два числа?</li>
+    <li>Вычисли <i>BA</i>. Каков размер результата?</li>
+    <li>Умножь столбец из № 2 на строку из № 2. Почему результат теперь имеет другой размер?</li>
+    <li>Приведи пример двух ненулевых матриц 2 × 2, у которых произведение нулевое. Проверь все позиции.</li>
+    <li>Проверь <i>E</i><sub>2</sub><i>A</i> = <i>A</i> и <i>AE</i><sub>3</sub> = <i>A</i>. Какая из двух единичных нужна слева и почему?</li>
+    <li>Найди (<i>AB</i>)<sup>Т</sup>, затем вычисли элемент (1, 2) матрицы <i>B</i><sup>Т</sup><i>A</i><sup>Т</sup> и сравни.</li>
+    <li>Для <i>P</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> вычисли <i>P</i><sup>2</sup> и <i>P</i><sup>3</sup>. Как меняется элемент (1, 2)?</li>
+    <li>Вычисли квадрат матрицы <i>S</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>. Объясни результат через перестановку двух координат.</li>
+    <li>Для <i>S</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> и <i>D</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> вычисли <i>DS</i> и <i>SD</i>. Проверь каждое действие на столбце <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Возьми <i>P</i> из № 9. Сравни (<i>PS</i>)² и <i>P</i>²<i>S</i>², где <i>S</i> — матрица из № 10.</li>
+  </ol>
+  <details><summary>Подсказки к № 5 и № 12</summary><p>№ 5. Внутренние размеры равны 1, поэтому в каждой позиции только одно произведение двух чисел. № 12. Слева сначала вычисли <i>PS</i>, затем умножь результат на себя. Справа используй <i>S</i>² = <i>E</i><sub>2</sub>.</p></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li><i>XY</i> определено, размер 2 × 4. <i>YX</i> не определено.</li>
+    <li>Матрица 1 × 1 с элементом −8.</li>
+    <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>14</mn></mtd></mtr><mtr><mtd><mn>7</mn></mtd></mtr></mtable></math></span>. Это массы за первый и второй дни соответственно.</li>
+    <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>10</mn></mtd><mtd><mn>13</mn></mtd><mtd><mn>17</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd><mtd><mn>7</mn></mtd><mtd><mn>10</mn></mtd></mtr><mtr><mtd><mn>8</mn></mtd><mtd><mn>16</mn></mtd><mtd><mn>15</mn></mtd></mtr></mtable></math></span>, размер 3 × 3.</li>
+    <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>8</mn></mtd><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>12</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>6</mn></mtd></mtr></mtable></math></span>. Внешние размеры теперь 3 × 3.</li>
+    <li>Например, <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> · <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>В обоих случаях получается <i>A</i>. Слева нужна <i>E</i><sub>2</sub>, поскольку у <i>A</i> две строки.</li>
+    <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>25</mn></mtd><mtd><mn>16</mn></mtd></mtr><mtr><mtd><mn>14</mn></mtd><mtd><mn>7</mn></mtd></mtr></mtable></math></span>. Элемент (1, 2) равен 16 в обеих записях.</li>
+    <li><i>P</i>² = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>, <i>P</i>³ = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>6</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Верхний правый элемент увеличивается на 2 при каждом умножении на <i>P</i>.</li>
+    <li><span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Две перестановки возвращают обе координаты на прежние места.</li>
+    <li><i>DS</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>, <i>SD</i> = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>. Итоговые координаты (4, 1) и (2, 2) соответственно.</li>
+    <li>(<i>PS</i>)² = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>5</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>, <i>P</i>²<i>S</i>² = <span class="matrix"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Матрицы различаются.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul><li>Для каких размеров определено <i>AB</i> и как найти его элемент (<i>i</i>, <i>j</i>)? Объясни роль общего индекса <i>k</i>.</li><li>Чем отличается перестановка множителей от перестановки скобок? Что означает натуральная степень матрицы?</li></ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 2.</p>
+    <p class="lesson-nav"><a href="01-matritsy.html">Вопрос 1. Матрицы</a></p>
+  </main>
+</div>
+<script>
+function makeCells(container, values, label, onSelect) {
+  container.style.setProperty('--columns', values[0].length);
+  return values.map((row, i) => row.map((value, j) => {
+    const cell = document.createElement(onSelect ? 'button' : 'span');
+    cell.textContent = displayNumber(value);
+    if (onSelect) {
+      cell.type = 'button';
+      cell.setAttribute('aria-label', label + ', позиция ' + (i + 1) + ', ' + (j + 1) + ', значение ' + displayNumber(value));
+      cell.setAttribute('aria-pressed', 'false');
+      cell.addEventListener('click', () => onSelect(i, j));
+    }
+    container.append(cell);
+    return cell;
+  }));
+}
+
+function displayNumber(value) {
+  return String(value).replace('-', '−');
+}
+
+const leftData = [[2, 1, 3], [0, 4, 1]];
+const rightData = [[5, 2], [3, 1], [4, 3]];
+const product = leftData.map(row => rightData[0].map((_, j) => row.reduce((sum, value, k) => sum + value * rightData[k][j], 0)));
+const status = document.querySelector('#product-status');
+
+function selectResult(i, j) {
+  for (const [rowIndex, row] of left.entries()) {
+    for (const cell of row) cell.classList.toggle('row-match', i === rowIndex);
+  }
+  for (const row of right) {
+    for (const [columnIndex, cell] of row.entries()) {
+      cell.classList.toggle('column-match', j === columnIndex);
+    }
+  }
+  for (const [rowIndex, row] of result.entries()) {
+    for (const [columnIndex, cell] of row.entries()) {
+      cell.setAttribute('aria-pressed', String(i === rowIndex && j === columnIndex));
+    }
+  }
+  const terms = leftData[i].map((value, k) => displayNumber(value) + ' × ' + displayNumber(rightData[k][j])).join(' + ');
+  status.value = 'Строка ' + (i + 1) + ', столбец ' + (j + 1) + '. ' + terms + ' = ' + displayNumber(product[i][j]) + '.';
+}
+
+const left = makeCells(document.querySelector('#left'), leftData);
+const right = makeCells(document.querySelector('#right'), rightData);
+const result = makeCells(document.querySelector('#result'), product, 'AB', selectResult);
+selectResult(0, 0);
+document.querySelector('#product-demo').hidden = false;
+</script>
+</body>
+</html>
