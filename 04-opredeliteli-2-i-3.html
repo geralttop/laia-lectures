@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как считать по диагоналям и видеть за знаком ориентацию стрелок.">
+<title>Определители 2-го и 3-го порядков · Вопрос 4 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.3vw, 3.6rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .determinant::before, .determinant::after { border-radius: 0; width: .28em; }
+  .formula .sep { padding-inline: .55rem; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .study-demo { margin: 1.1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .study-demo figcaption { margin-top: .5rem; font-size: .94rem; color: var(--dim); }
+  .study-demo figcaption output { display: block; color: #16253b; margin: .2rem 0; font-weight: 650; }
+  .study-demo label { display: block; }
+  .study-demo canvas { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .study-demo input, .study-demo select { font: inherit; color: inherit; accent-color: #20539a; }
+  .study-demo input { display: block; width: min(100%, 29rem); margin: .35rem 0; }
+  .study-demo select { padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: #fff; }
+  .step-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .step-buttons button[aria-pressed="true"] { background: #20539a; color: #fff; border-color: #20539a; }
+  .matrix-view { display: grid; grid-template-columns: repeat(var(--matrix-columns), 2.05rem); gap: .25rem; width: fit-content; margin: .7rem 0; }
+  .matrix-view span { display: grid; place-items: center; min-height: 1.9rem; border: 1px solid #b7c8dd; border-radius: .25rem; background: #fff; }
+  .matrix-view .copied { background: repeating-linear-gradient(135deg, #f3f6fb 0 5px, #dbe5f1 5px 7px); }
+  .matrix-view .selected { color: #113966; background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
+  .matrix-view .copied.selected { background: repeating-linear-gradient(135deg, #dbeaff 0 5px, #c2d8f4 5px 7px); }
+  @media print { .study-demo { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 4 · ЛАиАГ</span>
+        <h1>Определители 2-го и 3-го порядков</h1>
+        <p class="intro">Как считать по диагоналям и видеть за знаком ориентацию стрелок.</p>
+      </div>
+      <div class="opening"><strong><i>ad</i> − <i>bc</i></strong><span>Как число описывает площадь?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#second">Порядок 2 и площадь</a></li>
+      <li><a href="#third">Порядок 3 и Саррюс</a></li>
+      <li><a href="#properties">Свойства</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="second">
+  <h2>Как получить число из квадратной матрицы</h2>
+  <p><strong>Определитель</strong>, или детерминант, — число, которое вычисляют по квадратной матрице. Его обозначают det&nbsp;<i>A</i> или вертикальными чертами вокруг таблицы. У прямоугольной матрицы определитель не задан.</p>
+  <p>У матрицы <span class="matrix" role="img" aria-label="Матрица 2 на 2. Строки: a, b; c, d"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math></span> главная диагональ содержит <i>a</i> и <i>d</i>, побочная — <i>b</i> и <i>c</i>. Перемножаем числа на каждой диагонали и из первого произведения вычитаем второе.</p>
+  <div class="formula"><span class="matrix determinant" role="img" aria-label="Определитель 2 на 2. Строки: a, b; c, d"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math></span> = <i>ad</i> − <i>bc</i>.</div>
+  <p>Например, <span class="matrix determinant" role="img" aria-label="Определитель 2 на 2. Строки: 2, 1; 1, 3"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> = 2 · 3 − 1 · 1 = 5. Если поменять столбцы, получим 1 · 1 − 2 · 3 = −5. Геометрически столбцы задают две стрелки на плоскости, и с перестановкой меняется их порядок обхода.</p>
+  <h3>Площадь и знак</h3>
+  <p>Вектор здесь записываем столбцом: верхнее число — горизонтальная координата, нижнее — вертикальная. Модуль определителя равен площади параллелограмма, построенного на двух столбцах. Порядок столбцов задаёт ориентацию. Знак плюс соответствует повороту от первой стрелки ко второй против часовой стрелки на угол меньше 180°, знак минус — по часовой. При параллельных стрелках фигура сплющивается и площадь равна нулю.</p>
+  <figure class="study-demo" id="area-demo" hidden>
+    <canvas width="840" height="500" role="img" aria-label="Параллелограмм на столбцах матрицы"></canvas>
+    <label for="area-input">Первая координата второго столбца <i>t</i> = <output id="area-t" for="area-input">0</output></label>
+    <input id="area-input" type="range" min="-2" max="4" step="1" value="0">
+    <figcaption><output id="area-output" aria-live="polite"></output> Первый столбец фиксирован: (2, 1). У второго столбца координаты (<i>t</i>, 1). Предскажи, что будет при <i>t</i> = 2 и <i>t</i> = 3.</figcaption>
+  </figure>
+  <p>Почему выходит <i>ad</i> − <i>bc</i>? Пусть первый столбец <i>u</i> = (<i>a</i>, <i>c</i>) ненулевой. Повернём его на 90° против часовой стрелки, получим (−<i>c</i>, <i>a</i>). Чтобы получить единичную стрелку, делим её на длину <i>u</i>. Высота со знаком — расстояние до основания, измеренное вдоль этой стрелки. Оно положительное с её стороны и отрицательное с противоположной.</p>
+  <p>Чтобы вычислить такое расстояние, проецируем второй столбец (<i>b</i>, <i>d</i>) на единичное направление. Горизонтальный вклад равен <i>b</i> · (−<i>c</i>/|<i>u</i>|), вертикальный — <i>d</i> · (<i>a</i>/|<i>u</i>|). Складываем вклады и получаем высоту (−<i>bc</i> + <i>ad</i>)/|<i>u</i>|. Умножаем её на основание |<i>u</i>| и получаем <i>ad</i> − <i>bc</i>. Если <i>u</i> нулевой, и формула, и площадь дают 0.</p>
+</section>
+<section id="third">
+  <h2>Порядок 3 и правило Саррюса</h2>
+  <p>У определителя 3 × 3 шесть произведений. В каждом берём ровно одно число из каждой строки и каждого столбца. Правило Саррюса помогает собрать все шесть без пропусков.</p>
+  <ol class="steps">
+    <li>Справа от трёх столбцов припиши копии первого и второго. Получится таблица 3 × 5 для вычислений.</li>
+    <li>Возьми три диагонали вниз-вправо. Их произведения записывай со знаком плюс.</li>
+    <li>Возьми три диагонали вниз-влево. Их произведения вычитай. Если внутри произведения есть отрицательные числа, сначала посчитай знак самого произведения.</li>
+  </ol>
+  <h3>Типовая задача</h3>
+  <p>Найдём определитель <span class="matrix determinant" role="img" aria-label="Определитель 3 на 3. Строки: 1, 2, 1; 2, 3, 1; 1, 1, 2"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>.</p>
+  <p class="formula">Вниз-вправо: 1 · 3 · 2 + 2 · 1 · 1 + 1 · 2 · 1 = 10.<br>Вниз-влево: 1 · 3 · 1 + 1 · 1 · 1 + 2 · 2 · 2 = 12.<br>Результат: 10 − 12 = <strong>−2</strong>.</p>
+  <figure class="study-demo" id="sarrus-demo" hidden>
+    <div class="step-buttons" id="sarrus-buttons" role="group" aria-label="Диагонали правила Саррюса">
+      <button type="button">Плюс 1</button><button type="button">Плюс 2</button><button type="button">Плюс 3</button>
+      <button type="button">Минус 1</button><button type="button">Минус 2</button><button type="button">Минус 3</button>
+    </div>
+    <div class="matrix-view" id="sarrus-matrix" role="img"></div>
+    <figcaption><output id="sarrus-output" aria-live="polite"></output> Штриховка отмечает два дописанных столбца. Выбирай произведение и следи за тремя выделенными числами.</figcaption>
+  </figure>
+  <p class="note">Саррюс применяют только к размеру 3 × 3. В следующей лекции увидишь, как выбор по одному элементу в каждой строке обобщается на любой порядок.</p>
+</section>
+<section id="properties">
+  <h2>Свойства, которые сокращают вычисления</h2>
+  <ul>
+    <li>Транспонирование сохраняет определитель. Перестановка двух строк или двух столбцов меняет его знак.</li>
+    <li>Если умножить одну строку на <i>λ</i>, определитель умножится на <i>λ</i>. Например, у <span class="matrix" role="img" aria-label="Матрица 2 на 2. Строки: a, b; c, d"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math></span> удвоение первой строки даёт (2<i>a</i>)<i>d</i> − (2<i>b</i>)<i>c</i> = 2(<i>ad</i> − <i>bc</i>).</li>
+    <li>Прибавление кратной другой строки сохраняет значение. Для 2 × 2 можно проверить прямо: <i>a</i>(<i>d</i> + <i>λb</i>) − <i>b</i>(<i>c</i> + <i>λa</i>) = <i>ad</i> − <i>bc</i>, потому что добавленные слагаемые сокращаются.</li>
+    <li>Если строка нулевая или две строки пропорциональны, определитель равен нулю. Например, при пропорциональных строках после вычитания кратной строки появляется нулевая строка.</li>
+    <li>У треугольной матрицы определитель равен произведению элементов главной диагонали. У единичной матрицы — 1. Для двух квадратных матриц одинакового порядка det(<i>AB</i>) = det&nbsp;<i>A</i> · det&nbsp;<i>B</i>.</li>
+  </ul>
+  <p>В порядке 3 модуль определителя — объём параллелепипеда на трёх столбцах, знак задаёт ориентацию упорядоченной тройки. Нулевой результат означает, что такой параллелепипед сплющился.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель 2 на 2. Строки: 3, 2; 1, 4"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>.</li><li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель 2 на 2. Строки: 2, 3; 4, 1"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Как связана эта матрица с матрицей из № 1?</li>
+    <li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель 2 на 2. Строки: 2, 4; 3, 6"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>6</mn></mtd></mtr></mtable></math></span> формулой и объясни результат через столбцы.</li>
+    <li>Найди <i>x</i>, при котором <span class="matrix determinant" role="img" aria-label="Определитель 2 на 2. Строки: 2, 3; 2, x"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mi>x</mi></mtd></mtr></mtable></math></span> = 0.</li>
+    <li>Нарисуй параллелограмм на столбцах (2, 1) и (0, 3). Найди его площадь и знак определителя.</li>
+    <li>В № 5 поменяй порядок столбцов. Что произойдёт с определителем и площадью?</li>
+    <li>Вычисли по Саррюсу <span class="matrix determinant" role="img" aria-label="Определитель 3 на 3. Строки: 2, 1, 0; 1, 3, 2; 0, 1, 1"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Выпиши две отдельные суммы.</li>
+    <li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель 3 на 3. Строки: 1, 2, 3; 0, -2, 4; 0, 0, 5"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>5</mn></mtd></mtr></mtable></math></span> по диагонали.</li>
+    <li>Определи <span class="matrix determinant" role="img" aria-label="Определитель 3 на 3. Строки: 2, 1, 3; 2, 1, 3; 0, 4, 1"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> по свойству строк.</li>
+    <li>У матрицы из типовой задачи последовательно поменяли две строки, умножили вторую на −3 и прибавили утроенную первую к третьей. Найди итоговый определитель.</li>
+    <li>Пусть det&nbsp;<i>A</i> = −2. Найди det&nbsp;<i>A</i><sup>Т</sup> и det(<i>A</i>²).</li>
+    <li>Найди <span class="matrix determinant" role="img" aria-label="Определитель 3 на 3. Строки: 1, 1, 2; 2, 3, 1; 0, 1, 4"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> двумя способами: по Саррюсу и обнулением под диагональю с помощью прибавлений кратных строк.</li>
+  </ol>
+  <details><summary>Подсказки к № 7 и № 12</summary><p>№ 7. Среди произведений вниз-вправо выживает только главное диагональное. № 12. Сначала выполни <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 2<i>R</i><sub>1</sub>.</p></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>10.</li><li>−10. Столбцы поменялись местами.</li><li>0. Второй столбец вдвое больше первого.</li><li><i>x</i> = 3.</li>
+    <li>Площадь 6, определитель +6.</li><li>Определитель −6, площадь остаётся 6.</li><li>1: суммы 6 и 5.</li><li>−10.</li><li>0: первые две строки одинаковые.</li>
+    <li>−6: −2 → 2 → −6 → −6.</li><li>−2 и 4.</li><li>7. После <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 2<i>R</i><sub>1</sub> и <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>2</sub> диагональ 1, 1, 7.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul><li>Как найти определитель 2 × 2? Что означают его модуль и знак, если столбцы — координаты двух стрелок?</li><li>Покажи правило Саррюса на матрице 3 × 3 и сформулируй влияние всех трёх элементарных операций.</li></ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 4.</p>
+    <p class="lesson-nav"><a href="03-elementarnye-preobrazovaniya.html">Вопрос 3. Элементарные преобразования</a> <a href="05-opredelitel-obshchego-poryadka.html">Вопрос 5. Определитель общего порядка</a></p>
+  </main>
+</div>
+<script>
+const displayNumber = value => String(value).replace('-', '−');
+
+function showMatrix(target, rows, highlighted, copiedColumns = []) {
+  target.style.setProperty('--matrix-columns', rows[0].length);
+  const values = rows.flatMap((row, i) => row.map((value, j) => {
+    const cell = document.createElement('span');
+    cell.textContent = displayNumber(value);
+    cell.classList.toggle('copied', copiedColumns.includes(j));
+    cell.classList.toggle('selected', highlighted.some(([rowIndex,columnIndex]) => rowIndex === i && columnIndex === j));
+    return cell;
+  }));
+  target.replaceChildren(...values);
+  const names = highlighted.map(([i,j]) => '(' + (i + 1) + ', ' + (j + 1) + ')').join(', ');
+  target.setAttribute('aria-label', 'Строки. ' + rows.map((row, i) => (i + 1) + ': ' + row.map(displayNumber).join(', ')).join('. ') + '. Выделены позиции ' + names + '.');
+}
+
+function useStepButtons(container, draw) {
+  const buttons = [...container.querySelectorAll('button')];
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    draw(index);
+  }
+  buttons.forEach((button,index) => button.addEventListener('click', () => select(index)));
+  select(0);
+}
+
+const sarrus = document.querySelector('#sarrus-demo');
+const source = [[1, 2, 1], [2, 3, 1], [1, 1, 2]];
+const expanded = source.map(row => row.concat(row.slice(0,2)));
+const sarrusOutput = document.querySelector('#sarrus-output');
+useStepButtons(document.querySelector('#sarrus-buttons'), index => {
+  const positive = index < 3;
+  const firstColumn = positive ? index : index - 1;
+  const diagonal = [0,1,2].map(i => [i, firstColumn + (positive ? i : -i)]);
+  const factors = diagonal.map(([i,j]) => expanded[i][j]);
+  const value = factors.reduce((product, next) => product * next, 1);
+  showMatrix(document.querySelector('#sarrus-matrix'), expanded, diagonal, [3,4]);
+  sarrusOutput.value = (positive ? 'Прибавляем' : 'Вычитаем') + ' произведение ' + factors.map(displayNumber).join(' × ') + ' = ' + displayNumber(value) + '.';
+});
+sarrus.hidden = false;
+
+const area = document.querySelector('#area-demo');
+const canvas = area.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+
+if (ctx) {
+  const slider = document.querySelector('#area-input');
+  const tLabel = document.querySelector('#area-t');
+  const areaOutput = document.querySelector('#area-output');
+  const ink = '#465972';
+  const blue = '#205bb3';
+  const teal = '#087861';
+  const amber = '#93450f';
+  const map = ([x,y]) => [153 + x * 37, 170 - y * 37];
+  ctx.scale(2, 2);
+
+  function line(start, end, color, width = 1) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(...map(start));
+    ctx.lineTo(...map(end));
+    ctx.stroke();
+  }
+
+  function text(value, point, dx, dy, color = ink) {
+    const [x,y] = map(point);
+    ctx.fillStyle = color;
+    ctx.font = 'bold 15px system-ui';
+    ctx.fillText(value, x + dx, y + dy);
+  }
+
+  function arrow(point, color, name, dx, dy) {
+    line([0,0], point, color, 2.8);
+    const theta = Math.atan2(point[1], point[0]);
+    for (const offset of [-0.4,0.4]) {
+      const angle = theta + offset;
+      line(point, [point[0] - 0.28 * Math.cos(angle), point[1] - 0.28 * Math.sin(angle)], color, 2.5);
+    }
+    text(name, point, dx, dy, color);
+  }
+
+  function redraw() {
+    const t = Number(slider.value);
+    const u = [2,1];
+    const v = [t,1];
+    const end = [2+t,2];
+    const determinant = 2 - t;
+    const orientation = determinant > 0 ? 'Поворот против часовой стрелки.' : determinant < 0 ? 'Поворот по часовой стрелке.' : 'Стрелки совпали, площадь нулевая.';
+    tLabel.value = displayNumber(t);
+    const description = 'Определитель 2 − (' + displayNumber(t) + ') = ' + displayNumber(determinant) + '. Площадь ' + Math.abs(determinant) + '. ' + orientation;
+    areaOutput.value = description;
+    canvas.setAttribute('aria-label', description);
+
+    ctx.fillStyle = '#f4f8fd';
+    ctx.fillRect(0, 0, 420, 250);
+    for (let x=-2; x<=6; x+=1) {
+      line([x,-0.8],[x,3.2],'#d5dfec');
+      text(displayNumber(x),[x,-0.8],-6,18);
+    }
+    for (let y=1; y<=3; y+=1) {
+      line([-2.5,y],[6.3,y],'#d5dfec');
+      text(y,[-2.5,y],-12,5);
+    }
+    line([-2.5,0],[6.6,0],ink,1.5);
+    line([0,-0.8],[0,3.2],ink,1.5);
+    text('x',[6.6,0],4,-8);
+    text('y',[0,3.2],9,0);
+    if (determinant !== 0) {
+      ctx.beginPath();
+      ctx.moveTo(...map([0,0]));
+      for (const point of [u,end,v]) ctx.lineTo(...map(point));
+      ctx.closePath();
+      ctx.fillStyle = determinant > 0 ? '#dff2ec' : '#f9e9df';
+      ctx.fill();
+      line(u,end,ink,1.3);
+      line(v,end,ink,1.3);
+      arrow(u,blue,'u',7,19);
+      arrow(v,determinant > 0 ? teal : amber,'v',7,-9);
+    } else {
+      arrow(u,blue,'u = v',8,-9);
+    }
+  }
+
+  slider.addEventListener('input', redraw);
+  redraw();
+  area.hidden = false;
+}
+</script>
+</body>
+</html>
