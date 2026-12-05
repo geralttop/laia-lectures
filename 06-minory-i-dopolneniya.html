@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как вычёркивать строки и столбцы, выбирать знак дополнения и сокращать вычисление определителя.">
+<title>Миноры и алгебраические дополнения · Вопрос 6 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.3vw, 3.6rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .determinant::before, .determinant::after { border-radius: 0; width: .28em; }
+  .formula .sep { padding-inline: .55rem; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .study-demo { margin: 1.1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .study-demo figcaption { margin-top: .5rem; font-size: .94rem; color: var(--dim); }
+  .study-demo figcaption output { display: block; color: #16253b; margin: .2rem 0; font-weight: 650; }
+  .study-demo label { display: block; }
+  .study-demo canvas { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .study-demo input, .study-demo select { font: inherit; color: inherit; accent-color: #20539a; }
+  .study-demo input { display: block; width: min(100%, 29rem); margin: .35rem 0; }
+  .study-demo select { padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: #fff; }
+  .step-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .step-buttons button[aria-pressed="true"] { background: #20539a; color: #fff; border-color: #20539a; }
+  .matrix-view { display: grid; grid-template-columns: repeat(var(--matrix-columns), 2.05rem); gap: .25rem; width: fit-content; margin: .7rem 0; }
+  .matrix-view span { display: grid; place-items: center; min-height: 1.9rem; border: 1px solid #b7c8dd; border-radius: .25rem; background: #fff; }
+  .matrix-view .copied { background: repeating-linear-gradient(135deg, #f3f6fb 0 5px, #dbe5f1 5px 7px); }
+  .matrix-view .selected { color: #113966; background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
+  .matrix-view .copied.selected { background: repeating-linear-gradient(135deg, #dbeaff 0 5px, #c2d8f4 5px 7px); }
+  @media print { .study-demo { display: none; } }
+
+  .diagram { margin: 1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .diagram figcaption { margin-top: .65rem; color: var(--dim); font-size: .95rem; }
+  .diagram output { display: block; margin-top: .5rem; }
+  .diagram svg { width: min(100%, 25rem); height: auto; display: block; }
+  .diagram select { font: inherit; max-width: 100%; }
+  .diagram table { border-spacing: .2rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .diagram td, .diagram th { min-width: 1.7rem; height: 1.7rem; padding: .12rem .2rem; }
+  .diagram td { background: #eaf8f3; border: 1px solid #afcfc3; border-radius: .25rem; }
+  .diagram td.excluded { background: #e9edf4; border-color: #c8d4e2; text-decoration: line-through; }
+  .diagram td.picked { background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
+  .diagram td.crossed { background: #fff; border-color: #cad6e5; }
+  .pair { display: flex; gap: .7rem 1.4rem; flex-wrap: wrap; align-items: flex-start; }
+  .pair p { margin-top: 0; }
+  .line { display: inline-block; white-space: nowrap; }
+  main { min-width: 0; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 6 · ЛАиАГ</span>
+        <h1>Миноры и алгебраические дополнения</h1>
+        <p class="intro">Как вычёркивать строки и столбцы, выбирать знак дополнения и сокращать вычисление определителя.</p>
+      </div>
+      <div class="opening"><strong>M<sub>12</sub> = 6, C<sub>12</sub> = −6</strong><span>Почему после вычёркивания получается 6, а дополнение равно −6?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#minor">Как получить минор</a></li>
+      <li><a href="#cofactor">Как выбрать знак</a></li>
+      <li><a href="#methods">Как выбрать способ вычисления</a></li>
+      <li><a href="#practice">Задачи</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="minor">
+  <h2>Что останется после вычёркивания</h2>
+  <p>Возьмём квадратную матрицу <span class="matrix" role="img" aria-label="Матрица. Строки: 2, 0, 1; 3, -1, 4; 0, 5, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>. У записи <i>a</i><sub>12</sub> первый индекс показывает строку, второй — столбец. Здесь <i>a</i><sub>12</sub> = 0. Вычеркни строку 1 и столбец 2. Останутся строки 2 и 3, столбцы 1 и 3. Их порядок сохраняется.</p>
+  <div class="formula"><i>M</i><sub>12</sub> = <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 3, 4; 0, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span> = 3 · 2 − 4 · 0 = 6</div>
+  <p><strong>Минор элемента</strong> <i>M</i><sub>ij</sub> — определитель оставшейся матрицы размера (<i>n</i> − 1) × (<i>n</i> − 1). Сам элемент <i>a</i><sub>ij</sub> вычёркивается вместе со своей строкой и столбцом, поэтому его значение может быть нулём, а минор — ненулевым.</p>
+  <p><strong>Минор порядка <i>k</i></strong> — определитель, составленный из любых <i>k</i> выбранных строк и <i>k</i> выбранных столбцов в исходном порядке. Например, строки 1 и 3 и столбцы 1 и 2 дают минор <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 0; 0, 5"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>5</mn></mtd></mtr></mtable></math></span> = 10. Это определение пригодится в вопросе 7 для выбора сразу нескольких строк.</p>
+</section>
+<section id="cofactor">
+  <h2>Как из минора получается дополнение</h2>
+  <p>Алгебраическое дополнение <i>C</i><sub>ij</sub> (также пишут <i>A</i><sub>ij</sub>) равно (−1)<sup><i>i</i>+<i>j</i></sup><i>M</i><sub>ij</sub>. При чётном <i>i</i> + <i>j</i> берём плюс, при нечётном — минус. В каждой соседней клетке меняется один индекс на единицу, поэтому знаки чередуются. Плюс в (1, 1) следует из чётности 1 + 1.</p>
+  <figure class="diagram">
+    <p>Предскажи, какие четыре числа останутся, если перейти к позиции (2, 3). Затем выбери её в списке.</p>
+    <div class="pair">
+      <div id="minor-matrix"><table aria-label="Исходная матрица"><thead><tr><td class="crossed"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">1</th><td class="excluded">2</td><td class="picked">0</td><td class="excluded">1</td></tr><tr><th scope="row">2</th><td class="">3</td><td class="excluded">−1</td><td class="">4</td></tr><tr><th scope="row">3</th><td class="">0</td><td class="excluded">5</td><td class="">2</td></tr></tbody></table></div>
+      <div><table aria-label="Знаки дополнений"><thead><tr><td class="crossed"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">1</th><td class="">+</td><td class="">−</td><td class="">+</td></tr><tr><th scope="row">2</th><td class="">−</td><td class="">+</td><td class="">−</td></tr><tr><th scope="row">3</th><td class="">+</td><td class="">−</td><td class="">+</td></tr></tbody></table></div>
+    </div>
+    <div id="minor-control" hidden>
+      <label for="cell">Позиция элемента</label>
+      <select id="cell">
+        <option value="0,0">(1, 1)</option><option value="0,1" selected>(1, 2)</option><option value="0,2">(1, 3)</option>
+        <option value="1,0">(2, 1)</option><option value="1,1">(2, 2)</option><option value="1,2">(2, 3)</option>
+        <option value="2,0">(3, 1)</option><option value="2,1">(3, 2)</option><option value="2,2">(3, 3)</option>
+      </select>
+    </div>
+    <figcaption><output id="minor-result" aria-live="polite">Для (1, 2) остаются строки (3, 4) и (0, 2). M₁₂ = 6, C₁₂ = −6.</output>Выбранная клетка отмечена толстой рамкой, вычёркиваемые соседи зачёркнуты. Таблица знаков задаёт множитель (−1)<sup><i>i</i>+<i>j</i></sup>.</figcaption>
+  </figure>
+  <p>В позиции (1, 2) получаем <i>C</i><sub>12</sub> = −6. В позиции (1, 1) множитель равен +1, но <i>M</i><sub>11</sub> = (−1) · 2 − 4 · 5 = −22, так что <i>C</i><sub>11</sub> = −22. Шахматка задаёт действие над минором, а сам минор может иметь любой знак.</p>
+</section>
+<section id="methods">
+  <h2>Три способа вычислить определитель</h2>
+  <ol class="steps">
+    <li><strong>Формула малого порядка.</strong> Для 2 × 2 подойдёт <i>ad</i> − <i>bc</i>. Для 3 × 3 можно применить правило Саррюса из <a href="04-opredeliteli-2-i-3.html">вопроса 4</a>. Чем больше порядок, тем удобнее сокращать число действий.</li>
+    <li><strong>Разложение по строке или столбцу.</strong> Выбери одну строку и сложи произведения её элементов на их дополнения. Для столбца правило такое же. При <i>a</i><sub>ij</sub> = 0 всё произведение равно нулю. Доказательство будет в <a href="07-teorema-laplasa.html">вопросе 7</a>.</li>
+    <li><strong>Приведение к треугольному виду.</strong> Прибавление кратной другой строки сохраняет определитель. Обмен строк меняет знак. Умножение строки на число умножает определитель на это число. Записывай эти изменения отдельно, а в конце перемножь элементы диагонали.</li>
+  </ol>
+  <h3>Типовая задача. Два пути к одному ответу</h3>
+  <p>У матрицы из начала лекции в первой строке есть ноль. Нужно два дополнения: <i>C</i><sub>11</sub> = −22 и <i>C</i><sub>13</sub> = 3 · 5 − (−1) · 0 = 15. У (1, 3) знак плюс.</p>
+  <div class="formula">det <i>A</i> = 2 · (−22) + 0 · <i>C</i><sub>12</sub> + 1 · 15 = −29</div>
+  <p>Для сверки приведём ту же матрицу к треугольной. Запись <i>R</i><sub>2</sub> означает вторую строку. Из неё вычитаем 3/2 первой, получаем (0, −1, 5/2). Затем к третьей строке прибавляем пять новых вторых строк. Вторая координата зануляется: 5 + 5 · (−1) = 0. Последняя координата становится 2 + 5 · 5/2 = 29/2.</p>
+  <div class="formula"><span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 0, 1; 0, -1, 5/2; 0, 0, 29/2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mfrac><mn>5</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>29</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></span> = 2 · (−1) · 29/2 = −29</div>
+  <p>При большом числе нулей удобно разложение. Если нулей мало, их можно создать одним-двумя прибавлениями строк и уже затем разложить. Например, у <i>B</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 0, 2, 0, 0; 1, 3, 2, 0; 0, 0, 4, 0; 2, 0, 1, 5"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>5</mn></mtd></mtr></mtable></math></span> по четвёртому столбцу сразу остаётся 5 · <i>M</i><sub>44</sub>. В миноре размером 3 × 3 последняя строка содержит только 4 на диагонали, а оставшийся определитель 2 × 2 равен 0 · 3 − 2 · 1 = −2. Итого det <i>B</i> = 5 · 4 · (−2) = −40.</p>
+  <p class="note">Сначала определи, какие строки и столбцы остаются. Посчитай минор. Затем отдельно учти знак дополнения и отдельно умножь на выбранный элемент, если вычисляешь весь определитель.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Для матрицы <i>A</i> из лекции найди <i>M</i><sub>13</sub> и его порядок.</li>
+    <li>Найди <i>M</i><sub>23</sub> и <i>C</i><sub>23</sub> у <i>A</i>.</li>
+    <li>Найди <i>M</i><sub>31</sub> и <i>C</i><sub>31</sub> у <i>A</i>.</li>
+    <li>Выпиши знаки дополнений в четвёртой строке матрицы 4 × 4.</li>
+    <li>У <i>A</i> найди минор на строках 1, 2 и столбцах 1, 3.</li>
+    <li>Вычисли det <i>A</i> разложением по первому столбцу.</li>
+    <li>Вычисли det <i>A</i> разложением по третьей строке.</li>
+    <li>Вычисли det <i>B</i> разложением по первой строке.</li>
+    <li>У <i>B</i> найди <i>M</i><sub>14</sub> и <i>C</i><sub>14</sub>. Во что превращается их вклад в разложение по первой строке?</li>
+    <li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 1, 2, 3; 2, 4, 7; 1, 1, 0"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>, сначала вычтя удвоенную первую строку из второй.</li>
+    <li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 1, 4; 1, 1, 2; 3, 2, 7"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>7</mn></mtd></mtr></mtable></math></span> приведением к треугольному виду.</li>
+    <li>Придумай матрицу 2 × 2, у которой <i>a</i><sub>11</sub> = 0, а <i>M</i><sub>11</sub> = 7.</li>
+  </ol>
+  <details><summary>Подсказки к задачам</summary><ol class="steps">
+    <li>Оставь строки 2, 3 и столбцы 1, 2.</li>
+    <li>Сумма индексов равна 5.</li>
+    <li>В оставшейся первой строке стоят 0 и 1.</li>
+    <li>Начни с суммы 4 + 1.</li>
+    <li>Сохрани исходный порядок выбранных столбцов.</li>
+    <li>Достаточно найти <i>C</i><sub>11</sub> и <i>C</i><sub>21</sub>.</li>
+    <li>Остаются позиции (3, 2) и (3, 3).</li>
+    <li>Первый ненулевой элемент стоит в позиции (1, 2).</li>
+    <li>В миноре можно разложить по строке (0, 0, 4).</li>
+    <li>Во второй строке останется (0, 0, 1).</li>
+    <li>Можно начать с обмена строк 1 и 2. Из новой второй вычти две первые, из третьей — три первые.</li>
+    <li>После вычёркивания останется один элемент.</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>15, второго порядка.</li>
+    <li>10 и −10.</li>
+    <li>1 и 1.</li>
+    <li>−, +, −, +.</li>
+    <li>2 · 4 − 1 · 3 = 5.</li>
+    <li>2 · (−22) + 3 · 5 = −29.</li>
+    <li>5 · (−5) + 2 · (−2) = −29.</li>
+    <li>−2 · 20 = −40.</li>
+    <li>24 и −24. Вклад 0, поскольку <i>a</i><sub>14</sub> = 0.</li>
+    <li>1. Дополнение (2, 3) равно −(1 · 1 − 2 · 1) = 1.</li>
+    <li>1. После одного обмена диагональ треугольной матрицы 1, −1, 1.</li>
+    <li>Например, <span class="matrix" role="img" aria-label="Матрица. Строки: 0, 1; 2, 7"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>7</mn></mtd></mtr></mtable></math></span>.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>
+    <li>Чем минор элемента отличается от алгебраического дополнения? Может ли дополнение в позиции со знаком «+» оказаться отрицательным?</li>
+    <li>Когда выгодно разложение по строке или столбцу, а когда сначала стоит создать нули? Какие операции надо учитывать при пересчёте определителя?</li>
+  </ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 6.</p>
+    <p class="lesson-nav">
+      <a href="05-opredelitel-obshchego-poryadka.html">Вопрос 5. Определитель общего порядка</a>
+      <a href="07-teorema-laplasa.html">Вопрос 7. Теорема Лапласа</a>
+    </p>
+  </main>
+</div>
+<script>
+const matrix = [[2, 0, 1], [3, -1, 4], [0, 5, 2]];
+const select = document.getElementById('cell');
+const cells = Array.from(document.querySelectorAll('#minor-matrix tbody td'));
+const output = document.getElementById('minor-result');
+const showNumber = value => String(value).replace('-', '−');
+function showMinor() {
+  const [row, col] = select.value.split(',').map(Number);
+  cells.forEach((cell, k) => {
+    const i = Math.floor(k / 3), j = k % 3;
+    cell.className = i === row && j === col ? 'picked' : i === row || j === col ? 'excluded' : '';
+  });
+  const entries = matrix.filter((_, i) => i !== row).map(line => line.filter((_, j) => j !== col));
+  const [[a, b], [c, d]] = entries;
+  const minor = a * d - b * c;
+  const cofactor = (row + col) % 2 ? -minor : minor;
+  const position = ['₁', '₂', '₃'][row] + ['₁', '₂', '₃'][col];
+  output.textContent = `Для (${row + 1}, ${col + 1}) остаются строки (${showNumber(a)}, ${showNumber(b)}) и (${showNumber(c)}, ${showNumber(d)}). M${position} = ${showNumber(minor)}, C${position} = ${showNumber(cofactor)}.`;
+}
+select.addEventListener('change', showMinor);
+showMinor();
+document.getElementById('minor-control').hidden = false;
+</script></body>
+</html>

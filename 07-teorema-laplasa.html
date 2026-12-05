@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Разложение по одной или нескольким строкам, дополнительные миноры и доказательство через перестановки.">
+<title>Теорема Лапласа · Вопрос 7 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.3vw, 3.6rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .determinant::before, .determinant::after { border-radius: 0; width: .28em; }
+  .formula .sep { padding-inline: .55rem; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .study-demo { margin: 1.1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .study-demo figcaption { margin-top: .5rem; font-size: .94rem; color: var(--dim); }
+  .study-demo figcaption output { display: block; color: #16253b; margin: .2rem 0; font-weight: 650; }
+  .study-demo label { display: block; }
+  .study-demo canvas { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .study-demo input, .study-demo select { font: inherit; color: inherit; accent-color: #20539a; }
+  .study-demo input { display: block; width: min(100%, 29rem); margin: .35rem 0; }
+  .study-demo select { padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: #fff; }
+  .step-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .step-buttons button[aria-pressed="true"] { background: #20539a; color: #fff; border-color: #20539a; }
+  .matrix-view { display: grid; grid-template-columns: repeat(var(--matrix-columns), 2.05rem); gap: .25rem; width: fit-content; margin: .7rem 0; }
+  .matrix-view span { display: grid; place-items: center; min-height: 1.9rem; border: 1px solid #b7c8dd; border-radius: .25rem; background: #fff; }
+  .matrix-view .copied { background: repeating-linear-gradient(135deg, #f3f6fb 0 5px, #dbe5f1 5px 7px); }
+  .matrix-view .selected { color: #113966; background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
+  .matrix-view .copied.selected { background: repeating-linear-gradient(135deg, #dbeaff 0 5px, #c2d8f4 5px 7px); }
+  @media print { .study-demo { display: none; } }
+
+  .diagram { margin: 1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .diagram figcaption { margin-top: .65rem; color: var(--dim); font-size: .95rem; }
+  .diagram output { display: block; margin-top: .5rem; }
+  .diagram svg { width: min(100%, 25rem); height: auto; display: block; }
+  .diagram select { font: inherit; max-width: 100%; }
+  .diagram table { border-spacing: .2rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .diagram td, .diagram th { min-width: 1.7rem; height: 1.7rem; padding: .12rem .2rem; }
+  .diagram td { background: #eaf8f3; border: 1px solid #afcfc3; border-radius: .25rem; }
+  .diagram td.excluded { background: #e9edf4; border-color: #c8d4e2; text-decoration: line-through; }
+  .diagram td.picked { background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
+  .diagram td.crossed { background: #fff; border-color: #cad6e5; }
+  .pair { display: flex; gap: .7rem 1.4rem; flex-wrap: wrap; align-items: flex-start; }
+  .pair p { margin-top: 0; }
+  .line { display: inline-block; white-space: nowrap; }
+  main { min-width: 0; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 7 · ЛАиАГ</span>
+        <h1>Теорема Лапласа</h1>
+        <p class="intro">Разложение по одной или нескольким строкам, дополнительные миноры и доказательство через перестановки.</p>
+      </div>
+      <div class="opening"><strong>det <i>D</i> = 9 − 20 + 8</strong><span>Какие пары клеток дают эти три слагаемых?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#one-line">Разложение по строке и столбцу</a></li>
+      <li><a href="#general">Теорема для нескольких строк</a></li>
+      <li><a href="#why">Доказательство и происхождение знака</a></li>
+      <li><a href="#example">Типовая задача 4 × 4</a></li>
+      <li><a href="#practice">Задачи</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="one-line">
+  <h2>Как свести определитель 4 × 4 к двум меньшим</h2>
+  <p>Возьмём <i>D</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 0, 0; 2, 1, 0, 3; 0, 3, 4, 0; 1, 2, 1, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. В четвёртом столбце всего два ненулевых числа, 3 и 1. В любом произведении из определения определителя выбирается ровно одна клетка четвёртого столбца. Поэтому можно собрать все ненулевые произведения в две группы и посчитать каждую одним минором.</p>
+  <div class="formula">det <i>D</i> = 3<i>C</i><sub>24</sub> + 1<i>C</i><sub>44</sub> = 3 · 3 + 1 · (−12) = −3</div>
+  <p>У позиции (2, 4) знак плюс. После вычёркивания строки 2 и столбца 4 остаётся определитель <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 1, 2, 0; 0, 3, 4; 1, 2, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>. Из третьей строки можно вычесть первую, и по диагонали получится 1 · 3 · 1 = 3. У (4, 4) знак тоже плюс, а минор <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 1, 2, 0; 2, 1, 0; 0, 3, 4"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> равен 4(1 − 4) = −12.</p>
+  <p><strong>Частный случай теоремы Лапласа.</strong> Для квадратной матрицы <i>A</i> порядка <i>n</i> при фиксированной строке <i>i</i> имеем det <i>A</i> = ∑<sub><i>j</i>=1</sub><sup><i>n</i></sup> <i>a</i><sub>ij</sub><i>C</i><sub>ij</sub>. При фиксированном столбце <i>j</i> сумма идёт по строкам <i>i</i>. Каждое произведение берёт элемент и дополнение из одной позиции.</p>
+</section>
+<section id="general">
+  <h2>Что меняется, если выбрать две строки</h2>
+  <p>Зафиксируй строки 1 и 3. Каждое произведение определителя использует в них какие-то два разных столбца. Объедини произведения, использующие одну пару. Для пары столбцов 1 и 2 существует два порядка выбора на этих строках: 1 затем 2 или 2 затем 1. Их разность уже знакома по определителю 2 × 2.</p>
+  <p>Обозначим выбранное множество строк через <i>I</i>, выбранное множество столбцов через <i>J</i>. В обоих по <i>k</i> индексов, <span class="line">1 ≤ <i>k</i> &lt; <i>n</i></span>. Запись <i>A</i>[<i>I</i>, <i>J</i>] означает матрицу из этих строк и столбцов в исходном порядке. Оставшиеся индексы обозначим <i>I</i><sup>c</sup>, <i>J</i><sup>c</sup>. Они образуют дополнительный минор порядка <i>n</i> − <i>k</i>.</p>
+  <p><strong>Теорема Лапласа.</strong> Если <i>I</i> фиксировано, определитель равен сумме по всем наборам <i>J</i> из <i>k</i> столбцов. В каждом слагаемом берём произведение двух миноров со знаком.</p>
+  <div class="formula">det <i>A</i> = ∑<sub><i>J</i>, |<i>J</i>|=<i>k</i></sub> (−1)<sup>∑<sub><i>i</i>∈<i>I</i></sub><i>i</i> + ∑<sub><i>j</i>∈<i>J</i></sub><i>j</i></sup> det <i>A</i>[<i>I</i>, <i>J</i>] · det <i>A</i>[<i>I</i><sup>c</sup>, <i>J</i><sup>c</sup>]</div>
+  <p>Можно зафиксировать столбцы <i>J</i> и суммировать по всем наборам строк <i>I</i>. При <i>k</i> = 1 первый минор состоит из одного элемента, а оставшийся определитель со знаком превращается в обычное дополнение из вопроса 6.</p>
+</section>
+<section id="why">
+  <h2>Откуда берутся два определителя и знак</h2>
+  <ol class="steps">
+    <li><strong>Разбей произведения по наборам столбцов.</strong> В формуле из вопроса 5 каждое произведение выбирает по одной клетке в каждой строке и каждом столбце. Поэтому произведение однозначно задаёт набор <i>J</i> из столбцов, использованных строками <i>I</i>. У остальных строк остаются ровно столбцы <i>J</i><sup>c</sup>.</li>
+    <li><strong>Сдвинь выбранные индексы в начало.</strong> Если выбранные строки идут под номерами <i>i</i><sub>1</sub> &lt; … &lt; <i>i</i><sub><i>k</i></sub>, переносим их на места 1, …, <i>k</i> соседними обменами, сохраняя взаимный порядок. Строка с номером <i>i</i><sub><i>r</i></sub> проходит <i>i</i><sub><i>r</i></sub> − <i>r</i> позиций. Для столбца <i>j</i><sub><i>r</i></sub> число обменов равно <i>j</i><sub><i>r</i></sub> − <i>r</i>. Каждый обмен меняет знак произведения при соответствующем переносе его клеток.</li>
+    <li><strong>Посчитай только чётность.</strong> Общее число обменов равно ∑<i>i</i> + ∑<i>j</i> − 2(1 + … + <i>k</i>). Последнее слагаемое чётное, поэтому знак возврата к исходному порядку равен (−1)<sup>∑<i>i</i> + ∑<i>j</i></sup>. Например, для строк 1, 3 и столбцов 1, 2 нужен один обмен строк 2 и 3, что даёт минус. Сумма индексов 7 тоже нечётная.</li>
+    <li><strong>Раздели варианты выбора на два независимых блока.</strong> После переносов для этой группы первые <i>k</i> строк выбирают только первые <i>k</i> столбцов, остальные строки — только оставшиеся столбцы. Между блоками инверсий нет, поскольку все номера первого блока меньше всех номеров второго. Поэтому знак каждой перестановки раскладывается в произведение двух знаков. Суммирование по независимым выборам в обоих блоках даёт произведение двух определителей. Возвращаем знак из шага 3 и суммируем по всем <i>J</i>.</li>
+  </ol>
+  <p>Версия с фиксированными столбцами следует применением того же результата к транспонированной матрице, поскольку транспонирование сохраняет определитель.</p>
+  <p class="note">При разложении по нескольким строкам сначала фиксируй строки, затем перебирай наборы столбцов того же размера. Знак считается по сумме номеров всех выбранных строк и столбцов.</p>
+</section>
+<section id="example">
+  <h2>Разложим ту же матрицу по строкам 1 и 3</h2>
+  <p>Всего у четырёх столбцов шесть пар. На выбранных строках четвёртый столбец нулевой, поэтому три пары с ним сразу дают нулевой минор. Остаются (1, 2), (1, 3) и (2, 3).</p>
+  <figure class="diagram">
+    <p>Перед раскрытием пары выпиши, какие строки и столбцы останутся в дополнительном миноре.</p>
+    <details open>
+      <summary>Столбцы 1 и 2</summary>
+      <table aria-label="Минор по строкам 1 и 3 и столбцам 1 и 2 и его дополнение"><thead><tr><td class="crossed"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row">1</th><td class="picked">1</td><td class="picked">2</td><td class="crossed">0</td><td class="crossed">0</td></tr><tr><th scope="row">2</th><td class="crossed">2</td><td class="crossed">1</td><td class="">0</td><td class="">3</td></tr><tr><th scope="row">3</th><td class="picked">0</td><td class="picked">3</td><td class="crossed">4</td><td class="crossed">0</td></tr><tr><th scope="row">4</th><td class="crossed">1</td><td class="crossed">2</td><td class="">1</td><td class="">1</td></tr></tbody></table>
+      <p>Минор 3, дополнительный минор −3, знак −. Вклад в сумму 9.</p>
+    </details><details>
+      <summary>Столбцы 1 и 3</summary>
+      <table aria-label="Минор по строкам 1 и 3 и столбцам 1 и 3 и его дополнение"><thead><tr><td class="crossed"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row">1</th><td class="picked">1</td><td class="crossed">2</td><td class="picked">0</td><td class="crossed">0</td></tr><tr><th scope="row">2</th><td class="crossed">2</td><td class="">1</td><td class="crossed">0</td><td class="">3</td></tr><tr><th scope="row">3</th><td class="picked">0</td><td class="crossed">3</td><td class="picked">4</td><td class="crossed">0</td></tr><tr><th scope="row">4</th><td class="crossed">1</td><td class="">2</td><td class="crossed">1</td><td class="">1</td></tr></tbody></table>
+      <p>Минор 4, дополнительный минор −5, знак +. Вклад в сумму −20.</p>
+    </details><details>
+      <summary>Столбцы 2 и 3</summary>
+      <table aria-label="Минор по строкам 1 и 3 и столбцам 2 и 3 и его дополнение"><thead><tr><td class="crossed"></td><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row">1</th><td class="crossed">1</td><td class="picked">2</td><td class="picked">0</td><td class="crossed">0</td></tr><tr><th scope="row">2</th><td class="">2</td><td class="crossed">1</td><td class="crossed">0</td><td class="">3</td></tr><tr><th scope="row">3</th><td class="crossed">0</td><td class="picked">3</td><td class="picked">4</td><td class="crossed">0</td></tr><tr><th scope="row">4</th><td class="">1</td><td class="crossed">2</td><td class="crossed">1</td><td class="">1</td></tr></tbody></table>
+      <p>Минор 8, дополнительный минор −1, знак −. Вклад в сумму 8.</p>
+    </details>
+    <figcaption>Ячейки с толстой рамкой образуют выбранный минор. Зелёные ячейки с тонкой рамкой образуют дополнительный минор. Белые ячейки лежат вне обоих.</figcaption>
+  </figure>
+  <p>Для пары (1, 2) минор равен 1 · 3 − 2 · 0 = 3, дополнительный минор составлен из строк 2 и 4 и столбцов 3 и 4: 0 · 1 − 3 · 1 = −3. Сумма индексов 1 + 3 + 1 + 2 = 7, значит вклад равен (−1) · 3 · (−3) = 9.</p>
+  <div class="formula">det <i>D</i> = (−1) · 3 · (−3) + (+1) · 4 · (−5) + (−1) · 8 · (−1) = −3</div>
+  <p>Первый способ по одному столбцу здесь короче. Разложение по нескольким строкам особенно удобно, если в выбранных строках много общих нулевых столбцов и почти все большие миноры сразу исчезают.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Перечисли все пары столбцов матрицы <i>D</i> в возрастающем порядке внутри пары.</li>
+    <li>При <i>I</i> = {1, 3} и <i>J</i> = {2, 3} выпиши индексы дополнительного минора и знак.</li>
+    <li>Вычисли оба минора при <i>I</i> = {1, 3}, <i>J</i> = {1, 3} у <i>D</i>.</li>
+    <li>Объясни, почему пара (2, 4) даёт нулевой вклад при разложении <i>D</i> по строкам 1 и 3.</li>
+    <li>Разложи det <i>D</i> по первой строке.</li>
+    <li>Разложи det <i>D</i> по третьему столбцу.</li>
+    <li>Разложи det <i>D</i> по строкам 1 и 2. Выпиши только ненулевые вклады.</li>
+    <li>Разложи det <i>D</i> по строкам 3 и 4. Выпиши только ненулевые вклады.</li>
+    <li>Разложи det <i>D</i> по столбцам 1 и 4. Перебирай пары строк.</li>
+    <li>Разложи по первым двум строкам <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 1, 0, 0; 1, 2, 0, 0; 3, 0, 1, 2; 0, 1, 1, 4"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>У матрицы порядка 5 выбраны строки (2, 5) и столбцы (1, 4). Найди число соседних обменов для переноса выбранных строк и столбцов в начало, затем знак.</li>
+    <li>Почему в доказательстве после переноса выбранных строк и столбцов между двумя блоками нет инверсий?</li>
+  </ol>
+  <details><summary>Подсказки к задачам</summary><ol class="steps">
+    <li>У первого номера может быть три значения.</li>
+    <li>В каждом дополнении два индекса.</li>
+    <li>В дополнительном миноре используй столбцы 2, 4.</li>
+    <li>Посмотри на столбец 4 внутри выбранного минора.</li>
+    <li>Достаточно дополнений <i>C</i><sub>11</sub> и <i>C</i><sub>12</sub>.</li>
+    <li>Сохрани знак позиции (4, 3).</li>
+    <li>Проверь пары (1, 2), (1, 4), (2, 4).</li>
+    <li>Проверь пары (1, 3), (2, 3), (3, 4).</li>
+    <li>У пары (2, 3) выбранный минор равен нулю. Проверь пары (1, 2), (1, 4) и (2, 4).</li>
+    <li>Найдётся лишь одна пара столбцов, в которой нет нулевого столбца минора.</li>
+    <li>Вычти 1 из первого номера, 2 из второго. Применяй правило отдельно к строкам и столбцам.</li>
+    <li>Сравни номера столбцов первого и второго блоков.</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4).</li>
+    <li>Строки (2, 4), столбцы (1, 4), знак минус.</li>
+    <li>4 и −5.</li>
+    <li>В выбранном миноре второй столбец нулевой.</li>
+    <li>1 · (−11) + 2 · 4 = −3.</li>
+    <li>4 · (−3) + 1 · 9 = −3.</li>
+    <li>−12 − 15 + 24 = −3.</li>
+    <li>24 − 15 − 12 = −3.</li>
+    <li>−15 + 4 + 8 = −3 для пар (1, 2), (1, 4), (2, 4) соответственно.</li>
+    <li>(2 · 2 − 1 · 1)(1 · 4 − 2 · 1) = 6.</li>
+    <li>Строки требуют (2 − 1) + (5 − 2) = 4 обмена, столбцы (1 − 1) + (4 − 2) = 2, знак плюс.</li>
+    <li>Строки первого блока предшествуют всем строкам второго, а выбранные ими номера столбцов меньше любого номера второго блока. У пары из разных блоков порядок сохраняется.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>
+    <li>Сформулируй теорему Лапласа по <i>k</i> строкам. Что фиксируется и по каким наборам берётся сумма?</li>
+    <li>Выведи знак через число соседних обменов и объясни, почему после переносов внутри группы появляются два независимых определителя.</li>
+  </ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 7.</p>
+    <p class="lesson-nav">
+      <a href="06-minory-i-dopolneniya.html">Вопрос 6. Миноры и алгебраические дополнения</a>
+      <a href="08-obratnaya-matritsa.html">Вопрос 8. Обратная матрица</a>
+    </p>
+  </main>
+</div>
+</body>
+</html>

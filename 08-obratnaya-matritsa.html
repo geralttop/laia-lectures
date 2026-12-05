@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Что отменяет обратная матрица, когда она существует и как вычислить её двумя способами.">
+<title>Обратная матрица · Вопрос 8 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.3vw, 3.6rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .determinant::before, .determinant::after { border-radius: 0; width: .28em; }
+  .formula .sep { padding-inline: .55rem; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .study-demo { margin: 1.1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .study-demo figcaption { margin-top: .5rem; font-size: .94rem; color: var(--dim); }
+  .study-demo figcaption output { display: block; color: #16253b; margin: .2rem 0; font-weight: 650; }
+  .study-demo label { display: block; }
+  .study-demo canvas { display: block; width: min(100%, 29rem); height: auto; margin-inline: auto; }
+  .study-demo input, .study-demo select { font: inherit; color: inherit; accent-color: #20539a; }
+  .study-demo input { display: block; width: min(100%, 29rem); margin: .35rem 0; }
+  .study-demo select { padding: .25rem .45rem; border: 1px solid #9eb2cc; border-radius: .35rem; background: #fff; }
+  .step-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .step-buttons button[aria-pressed="true"] { background: #20539a; color: #fff; border-color: #20539a; }
+  .matrix-view { display: grid; grid-template-columns: repeat(var(--matrix-columns), 2.05rem); gap: .25rem; width: fit-content; margin: .7rem 0; }
+  .matrix-view span { display: grid; place-items: center; min-height: 1.9rem; border: 1px solid #b7c8dd; border-radius: .25rem; background: #fff; }
+  .matrix-view .copied { background: repeating-linear-gradient(135deg, #f3f6fb 0 5px, #dbe5f1 5px 7px); }
+  .matrix-view .selected { color: #113966; background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
+  .matrix-view .copied.selected { background: repeating-linear-gradient(135deg, #dbeaff 0 5px, #c2d8f4 5px 7px); }
+  @media print { .study-demo { display: none; } }
+
+  .diagram { margin: 1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .diagram figcaption { margin-top: .65rem; color: var(--dim); font-size: .95rem; }
+  .diagram output { display: block; margin-top: .5rem; }
+  .diagram svg { width: min(100%, 25rem); height: auto; display: block; }
+  .diagram select { font: inherit; max-width: 100%; }
+  .diagram table { border-spacing: .2rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .diagram td, .diagram th { min-width: 1.7rem; height: 1.7rem; padding: .12rem .2rem; }
+  .diagram td { background: #eaf8f3; border: 1px solid #afcfc3; border-radius: .25rem; }
+  .diagram td.excluded { background: #e9edf4; border-color: #c8d4e2; text-decoration: line-through; }
+  .diagram td.picked { background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
+  .diagram td.crossed { background: #fff; border-color: #cad6e5; }
+  .pair { display: flex; gap: .7rem 1.4rem; flex-wrap: wrap; align-items: flex-start; }
+  .pair p { margin-top: 0; }
+  .line { display: inline-block; white-space: nowrap; }
+  main { min-width: 0; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 8 · ЛАиАГ</span>
+        <h1>Обратная матрица</h1>
+        <p class="intro">Что отменяет обратная матрица, когда она существует и как вычислить её двумя способами.</p>
+      </div>
+      <div class="opening"><strong><i>A</i><sup>−1</sup>(<i>A</i><b>v</b>) = <b>v</b></strong><span>Как восстановить вектор, если известно, что с ним сделала матрица?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#meaning">Что значит обратить матрицу</a></li>
+      <li><a href="#criterion">Когда существует и почему</a></li>
+      <li><a href="#adjugate">Метод алгебраических дополнений</a></li>
+      <li><a href="#gauss">Метод Гаусса — Жордана</a></li>
+      <li><a href="#practice">Задачи</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="meaning">
+  <h2>Матрица переместила вектор. Как вернуть его?</h2>
+  <p>Будем записывать координаты вектора столбцом. Возьмём матрицу <i>A</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, 1; 3, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span> и вектор <b>v</b> = <span class="matrix" role="img" aria-label="Матрица. Строки: 1; 0"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable></math></span>. Координаты результата берутся скалярным умножением строк на столбец: 2 · 1 + 1 · 0 = 2 и 3 · 1 + 2 · 0 = 3. Получаем <i>A</i><b>v</b> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2; 3"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable></math></span>.</p>
+  <p>Проверим обратный ход с матрицей <span class="matrix" role="img" aria-label="Матрица. Строки: 2, -1; -3, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>. Первая координата становится 2 · 2 − 1 · 3 = 1, вторая −3 · 2 + 2 · 3 = 0. Мы вернулись к исходному вектору. Чтобы действие возвращало <em>любой</em> вектор, произведение должно быть единичной матрицей.</p>
+  <figure class="diagram">
+    <p>Предскажи координаты <i>A</i><b>v</b> для <b>v</b> = (0, 1). Какой столбец матрицы получится?</p>
+    <div id="vector-control" hidden>
+      <label for="vector">Исходный вектор</label>
+      <select id="vector"><option value="1,0">(1, 0)</option><option value="0,1">(0, 1)</option><option value="1,-1">(1, −1)</option></select>
+    </div>
+    <svg viewBox="0 0 300 216" role="img" aria-labelledby="vector-title vector-description">
+      <title id="vector-title">Действие матрицы на вектор</title>
+      <desc id="vector-description">Синий сплошной отрезок показывает исходный и восстановленный вектор. Бирюзовый пунктир показывает вектор после действия матрицы.</desc>
+      <defs><pattern id="vector-grid" x="120" y="138" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 H 0 V 30" fill="none" stroke="#b7c8dd"/></pattern></defs>
+      <rect x="30" y="18" width="240" height="180" fill="url(#vector-grid)"/>
+      <path d="M30 138 H273 M120 198 V15" fill="none" stroke="#465972" stroke-width="1.5"/>
+      <g fill="#344b67" font-size="12"><text x="278" y="142">x</text><text x="128" y="21">y</text><text x="106" y="155">0</text><text x="146" y="156">1</text><text x="102" y="112">1</text></g>
+      <line id="original-vector" x1="120" y1="138" x2="150" y2="138" stroke="#20539a" stroke-width="4"/>
+      <line id="mapped-vector" x1="120" y1="138" x2="180" y2="48" stroke="#00685a" stroke-width="4" stroke-dasharray="7 4"/>
+      <circle id="original-tip" cx="150" cy="138" r="4" fill="#20539a"/>
+      <circle id="mapped-tip" cx="180" cy="48" r="4" fill="#00685a"/>
+    </svg>
+    <figcaption><output id="vector-result" aria-live="polite">(1, 0) → (2, 3) → (1, 0).</output>Сплошной отрезок показывает исходный и восстановленный вектор. Пунктир показывает промежуточный результат. Клетка соответствует одной координатной единице.</figcaption>
+  </figure>
+  <p><strong>Определение.</strong> Для квадратной матрицы <i>A</i> порядка <i>n</i> обратная матрица <i>A</i><sup>−1</sup> имеет тот же размер и удовлетворяет <span class="line"><i>A</i><i>A</i><sup>−1</sup> = <i>A</i><sup>−1</sup><i>A</i> = <i>E</i><sub><i>n</i></sub></span>. Здесь <i>E</i><sub><i>n</i></sub> — единичная матрица с единицами на главной диагонали и нулями вне неё. Два порядка произведения задают отмену действия в обоих направлениях.</p>
+  <p>Если две матрицы <i>X</i> и <i>Y</i> обе обратны к <i>A</i>, то <i>X</i> = <i>X</i>(<i>A</i><i>Y</i>) = (<i>X</i><i>A</i>)<i>Y</i> = <i>Y</i>. Так из ассоциативности умножения следует единственность.</p>
+</section>
+<section id="criterion">
+  <h2>Почему всё решает определитель</h2>
+  <p><strong>Теорема.</strong> Квадратная <i>A</i> обратима тогда и только тогда, когда det <i>A</i> ≠ 0.</p>
+  <p>На плоскости можно увидеть смысл условия. Матрица со строками (1, 2) и (2, 4) переводит пару (<i>x</i>, <i>y</i>) в (<i>x</i> + 2<i>y</i>, 2(<i>x</i> + 2<i>y</i>)). Все точки образа лежат на прямой, у которой вторая координата вдвое больше первой. Например, разные векторы (2, 0) и (0, 1) дают один и тот же результат (2, 4). Вернуть оба исходных вектора по одной точке невозможно. Определитель равен 1 · 4 − 2 · 2 = 0. Общий случай докажем через свойства определителя.</p>
+  <h3>Почему обратимость требует ненулевого определителя</h3>
+  <p>Если обратная есть, то по свойству произведения det(<i>A</i><i>A</i><sup>−1</sup>) = det <i>A</i> · det <i>A</i><sup>−1</sup>. Левая часть равна det <i>E</i><sub><i>n</i></sub> = 1. Поэтому det <i>A</i> ≠ 0.</p>
+  <h3>Почему ненулевого определителя достаточно</h3>
+  <ol class="steps">
+    <li>Составим матрицу <i>C</i> из всех алгебраических дополнений <i>C</i><sub>ij</sub> и транспонируем её, то есть обменяем строки со столбцами. Получается <strong>присоединённая матрица</strong> adj <i>A</i> = <i>C</i><sup>T</sup>. У неё в позиции (<i>j</i>, <i>k</i>) стоит <i>C</i><sub>kj</sub>.</li>
+    <li>Элемент (<i>i</i>, <i>k</i>) произведения <i>A</i> · adj <i>A</i> равен ∑<sub><i>j</i></sub> <i>a</i><sub>ij</sub><i>C</i><sub>kj</sub>. При <i>i</i> = <i>k</i> это разложение det <i>A</i> по строке <i>i</i>.</li>
+    <li>При <i>i</i> ≠ <i>k</i> это тоже разложение, но по строке <i>k</i> матрицы, в которой строку <i>k</i> заменили копией строки <i>i</i>. Дополнения <i>C</i><sub>kj</sub> остаются теми же, потому что при их вычислении строку <i>k</i> вычёркивают. Определитель с двумя одинаковыми строками равен нулю.</li>
+    <li>Итак, <i>A</i> · adj <i>A</i> = (det <i>A</i>)<i>E</i><sub><i>n</i></sub>. Для adj <i>A</i> · <i>A</i> доказательство то же по столбцам. Теперь при det <i>A</i> ≠ 0 поделим обе формулы на det <i>A</i>.</li>
+  </ol>
+  <div class="formula"><i>A</i><sup>−1</sup> = (1 / det <i>A</i>) adj <i>A</i> = (1 / det <i>A</i>) <i>C</i><sup>T</sup></div>
+  <p>У матрицы 1 × 1 с ненулевым элементом <i>a</i> обратная содержит единственный элемент 1/<i>a</i>. Для общей формулы можно принять, что определитель пустой матрицы равен 1.</p>
+</section>
+<section id="adjugate">
+  <h2>Типовая задача. Найдём обратную к матрице 3 × 3</h2>
+  <p>Пусть <i>T</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 0; 0, 1, 1; 0, 0, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>. Она верхнетреугольная, поэтому det <i>T</i> = 1 · 1 · 2 = 2. Обратная существует. Теперь вычислим матрицу дополнений.</p>
+  <p>Например, <i>C</i><sub>21</sub> = −(2 · 2 − 0 · 0) = −4. У <i>C</i><sub>13</sub> знак плюс, а после вычёркивания остаётся <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 0, 1; 0, 0"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> = 0. Самый важный перенос удобно увидеть на паре: число −4 из позиции (2, 1) становится элементом (1, 2) присоединённой матрицы.</p>
+  <div class="formula"><i>C</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, 0, 0; -4, 2, 0; 2, -1, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> → <i>C</i><sup>T</sup> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, -4, 2; 0, 2, -1; 0, 0, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>4</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> → <i>T</i><sup>−1</sup> = <span class="matrix" role="img" aria-label="Матрица. Строки: 1, -2, 1; 0, 1, -1/2; 0, 0, 1/2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></span></div>
+  <p>Делим каждый элемент транспонированной матрицы на 2. Для проверки, например, элемент (1, 3) в <i>TT</i><sup>−1</sup> равен 1 · 1 + 2 · (−1/2) + 0 · (1/2) = 0. При полной проверке произведение должно дать всю единичную матрицу.</p>
+  <p>Для 2 × 2 первые две операции сводятся к простой формуле. Если <i>ad</i> − <i>bc</i> ≠ 0, поменяй местами диагональные элементы <i>a</i>, <i>d</i> и поменяй знаки у <i>b</i>, <i>c</i>. Затем раздели всю матрицу на определитель.</p>
+  <div class="formula"><span class="matrix" role="img" aria-label="Матрица. Строки: a, b; c, d"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math></span><sup>−1</sup> = (1 / (<i>ad</i> − <i>bc</i>)) <span class="matrix" role="img" aria-label="Матрица. Строки: d, −b; −c, a"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mi>d</mi></mtd><mtd><mi>−b</mi></mtd></mtr><mtr><mtd><mi>−c</mi></mtd><mtd><mi>a</mi></mtd></mtr></mtable></math></span></div>
+</section>
+<section id="gauss">
+  <h2>Почему работает схема [<i>T</i> | <i>E</i><sub>3</sub>]</h2>
+  <p>Запиши две матрицы рядом, отделив вертикальной чертой. Делай элементарные преобразования строк одновременно в обоих блоках. Слева хотим получить единичную матрицу. Для этого делаем единицы на ведущих позициях и нули под ними и над ними.</p>
+  <figure class="diagram">
+    <details open><summary>Начало. Слева <i>T</i>, справа <i>E</i><sub>3</sub></summary><div class="formula"><span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 0, |, 1, 0, 0; 0, 1, 1, |, 0, 1, 0; 0, 0, 2, |, 0, 0, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span></div></details>
+    <details><summary>Шаг 1. Подели третью строку на 2</summary><div class="formula"><span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 0, |, 1, 0, 0; 0, 1, 1, |, 0, 1, 0; 0, 0, 1, |, 0, 0, 1/2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></span></div><p>Появилась единица на третьей диагональной позиции.</p></details>
+    <details><summary>Шаг 2. Вычти третью строку из второй</summary><div class="formula"><span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 0, |, 1, 0, 0; 0, 1, 0, |, 0, 1, -1/2; 0, 0, 1, |, 0, 0, 1/2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></span></div><p>Над третьей ведущей единицей теперь ноль.</p></details>
+    <details><summary>Шаг 3. Вычти удвоенную вторую строку из первой</summary><div class="formula"><span class="matrix" role="img" aria-label="Матрица. Строки: 1, 0, 0, |, 1, -2, 1; 0, 1, 0, |, 0, 1, -1/2; 0, 0, 1, |, 0, 0, 1/2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mi>|</mi></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></span></div><p>Выполнив то же справа, получаем нужный элемент (1, 3): 0 − 2 · (−1/2) = 1.</p></details>
+    <figcaption>Перед раскрытием каждого шага попробуй пересчитать изменяемую строку по обе стороны вертикальной черты.</figcaption>
+  </figure>
+  <p>Преобразование строк можно записать как умножение слева на матрицу. Например, чтобы прибавить вторую строку к первой, слева умножают на <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 1; 0, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>: её первая строка задаёт коэффициенты 1 и 1 для двух старых строк, вторая сохраняет вторую строку. Пусть <i>F</i> — произведение матриц всех проведённых операций. После операций слева будет <i>FT</i>, а справа <i>FE</i><sub>3</sub> = <i>F</i>. Как только слева получается <i>E</i><sub>3</sub>, имеем <i>FT</i> = <i>E</i><sub>3</sub>. Умножаем это равенство справа на уже существующую по критерию <i>T</i><sup>−1</sup> и получаем <i>F</i> = <i>T</i><sup>−1</sup>. Если при последовательном поиске ведущих элементов в квадратном левом блоке их не хватает, единичную матрицу получить нельзя и исходная матрица необратима.</p>
+  <p class="note">Для 2 × 2 используй короткую формулу. Для малого порядка с удобными минорами подойдёт присоединённая матрица. Метод Гаусса — Жордана позволяет обойтись преобразованиями строк, когда матрица больше. Проверяй ответ умножением.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Вычисли обратную к <span class="matrix" role="img" aria-label="Матрица. Строки: 3, 1; 2, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> по формуле 2 × 2.</li>
+    <li>Определи, обратима ли <span class="matrix" role="img" aria-label="Матрица. Строки: 3, 6; 1, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>3</mn></mtd><mtd><mn>6</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Найди обратную к <span class="matrix" role="img" aria-label="Матрица. Строки: 2, 0; 0, -3"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Для <i>A</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, 1; 3, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span> и <i>B</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, -1; -3, 2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span> вычисли <i>AB</i> и <i>BA</i>.</li>
+    <li>Найди <i>A</i><sup>−1</sup><b>v</b> для <i>A</i> из начала лекции и <b>v</b> = <span class="matrix" role="img" aria-label="Матрица. Строки: 4; 5"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>5</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Для матрицы <i>T</i> из лекции вычисли с нуля <i>C</i><sub>31</sub> и <i>C</i><sub>32</sub>. В какие клетки <i>T</i><sup>−1</sup> попадут эти числа после деления на det <i>T</i>?</li>
+    <li>Найди обратную к <span class="matrix" role="img" aria-label="Матрица. Строки: 0, 2; 1, 3"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> методом Гаусса — Жордана.</li>
+    <li>Найди обратную к <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 1, 0; 0, 1, 2; 0, 0, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> методом Гаусса — Жордана.</li>
+    <li>Найди все <i>t</i>, при которых <span class="matrix" role="img" aria-label="Матрица. Строки: t, 2; 2, t"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mi>t</mi></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mi>t</mi></mtd></mtr></mtable></math></span> обратима.</li>
+    <li>Если у квадратной <i>A</i> определитель равен −5, чему равен det <i>A</i><sup>−1</sup>?</li>
+    <li>Докажи формулу (<i>AB</i>)<sup>−1</sup> = <i>B</i><sup>−1</sup><i>A</i><sup>−1</sup> для обратимых квадратных матриц одного порядка.</li>
+    <li>Для <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 3; 2, 6"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>6</mn></mtd></mtr></mtable></math></span> найди два разных вектора с одинаковым образом.</li>
+  </ol>
+  <details><summary>Подсказки к задачам</summary><ol class="steps">
+    <li>Определитель равен 3 · 1 − 2 · 1.</li>
+    <li>Сравни строки.</li>
+    <li>Умножение двух диагональных матриц перемножает их диагональные элементы попарно.</li>
+    <li>Проверь каждую клетку правилом «строка на столбец».</li>
+    <li>Умножь уже найденную обратную матрицу на столбец.</li>
+    <li>Строка 3 матрицы дополнений становится столбцом 3.</li>
+    <li>Сначала поменяй строки местами сразу в обоих блоках.</li>
+    <li>Сначала обнули двойку над ведущей единицей третьей строки.</li>
+    <li>Разложи det = <i>t</i><sup>2</sup> − 4 на множители.</li>
+    <li>Возьми определитель произведения <i>AA</i><sup>−1</sup>.</li>
+    <li>Проверь произведение в каждом порядке и используй ассоциативность.</li>
+    <li>Образ (3, 0) уже можно найти. Сравни его с образом (0, 1).</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li><span class="matrix" role="img" aria-label="Матрица. Строки: 1, -1; -2, 3"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Определитель равен 0. Обратной нет.</li>
+    <li><span class="matrix" role="img" aria-label="Матрица. Строки: 1/2, 0; 0, -1/3"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr></mtable></math></span>.</li>
+    <li>Оба произведения равны <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 0; 0, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>.</li>
+    <li><span class="matrix" role="img" aria-label="Матрица. Строки: 3; -2"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span>. Умножение на <i>A</i> возвращает (4, 5).</li>
+    <li>Дополнения 2 и −1. После деления 1 стоит в (1, 3), а −1/2 в (2, 3).</li>
+    <li><span class="matrix" role="img" aria-label="Матрица. Строки: -3/2, 1; 1/2, 0"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mo>−</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>.</li>
+    <li><span class="matrix" role="img" aria-label="Матрица. Строки: 1, -1, 2; 0, 1, -2; 0, 0, 1"><math aria-hidden="true"><mtable columnspacing=".6em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Все вещественные <i>t</i>, кроме −2 и 2.</li>
+    <li>−1/5.</li>
+    <li>С одной стороны (<i>AB</i>)(<i>B</i><sup>−1</sup><i>A</i><sup>−1</sup>) = <i>AE</i><i>A</i><sup>−1</sup> = <i>E</i>. С другой (<i>B</i><sup>−1</sup><i>A</i><sup>−1</sup>)(<i>AB</i>) = <i>B</i><sup>−1</sup><i>EB</i> = <i>E</i>.</li>
+    <li>Подходят (3, 0) и (0, 1). Оба переходят в (3, 6).</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>
+    <li>Сформулируй критерий существования обратной матрицы. Почему det <i>A</i> ≠ 0 необходим и как формула с присоединённой матрицей доказывает достаточность?</li>
+    <li>Почему в формуле нужна транспонированная матрица дополнений? Почему при методе Гаусса — Жордана справа получается обратная?</li>
+  </ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 8.</p>
+    <p class="lesson-nav">
+      <a href="07-teorema-laplasa.html">Вопрос 7. Теорема Лапласа</a>
+    </p>
+  </main>
+</div>
+<script>
+const vectorSelect = document.getElementById('vector');
+const output = document.getElementById('vector-result');
+function moveTip(name, x, y) {
+  const tipX = 120 + 30 * x;
+  const tipY = 138 - 30 * y;
+  const segment = document.getElementById(name + '-vector');
+  const tip = document.getElementById(name + '-tip');
+  segment.setAttribute('x2', tipX);
+  segment.setAttribute('y2', tipY);
+  tip.setAttribute('cx', tipX);
+  tip.setAttribute('cy', tipY);
+}
+function showVector() {
+  const [x, y] = vectorSelect.value.split(',').map(Number);
+  const a = 2 * x + y, b = 3 * x + 2 * y;
+  moveTip('original', x, y);
+  moveTip('mapped', a, b);
+  output.textContent = `(${x}, ${y}) → (${a}, ${b}) → (${2 * a - b}, ${-3 * a + 2 * b}).`.replaceAll('-', '−');
+}
+vectorSelect.addEventListener('change', showVector);
+showVector();
+document.getElementById('vector-control').hidden = false;
+</script></body>
+</html>
