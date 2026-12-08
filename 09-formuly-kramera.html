@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как записать систему в матричной форме, когда можно применить формулы Крамера и откуда берётся замена столбца.">
+<title>Системы линейных уравнений. Формулы Крамера · Вопрос 9 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.3vw, 3.6rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .determinant::before, .determinant::after { border-radius: 0; width: .28em; }
+  .formula .sep { padding-inline: .55rem; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .diagram { margin: 1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .diagram figcaption { margin-top: .65rem; color: var(--dim); font-size: .95rem; }
+  .diagram svg { width: min(100%, 25rem); height: auto; display: block; }
+  main { min-width: 0; }
+
+  .diagram svg { margin-inline: auto; }
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .7rem; }
+  .cases > div { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
+  .cases h3 { margin-top: .6rem; }
+  .matrix-mark { background-color: #d8ecff; color: #174a96; }
+  .system { display: inline-grid; padding: .1rem .55rem; border-left: .12rem solid #174a96; vertical-align: middle; }
+  .diagram .formula { margin-block: .5rem; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+  .flow span { padding: .3rem .5rem; border: 1px solid var(--line); border-radius: .3rem; background: #fff; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 9 · ЛАиАГ</span>
+        <h1>Системы линейных уравнений. Формулы Крамера</h1>
+        <p class="intro">Как записать систему в матричной форме, когда можно применить формулы Крамера и откуда берётся замена столбца.</p>
+      </div>
+      <div class="opening"><strong>(3, 1)</strong><span>Как найти точку пересечения двух прямых через определители?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#system">Что такое СЛАУ</a></li>
+      <li><a href="#rule">Правило Крамера</a></li>
+      <li><a href="#proof">Почему замена работает</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="system">
+  <h2>Какие <i>x</i> и <i>y</i> подходят сразу двум уравнениям?</h2>
+  <p>Возьмём систему <span class="system"><span>2<i>x</i> + <i>y</i> = 7</span><span><i>x</i> − <i>y</i> = 2</span></span>. Решение — пара, которая подходит сразу в обе строки. Например, (3, 1) даёт 2 · 3 + 1 = 7 и 3 − 1 = 2.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 280 185" role="img" aria-labelledby="cramer-lines-title">
+      <title id="cramer-lines-title">Прямые 2x + y = 7 и x − y = 2 пересекаются в точке (3, 1).</title>
+      <defs><clipPath id="cramer-lines-clip"><rect x="22" y="20" width="246" height="154"/></clipPath></defs>
+      <g stroke="#d5dfec" stroke-width="1"><path d="M42 20v154"/><path d="M84 20v154"/><path d="M126 20v154"/><path d="M168 20v154"/><path d="M210 20v154"/><path d="M252 20v154"/><path d="M22 154h246"/><path d="M22 124h246"/><path d="M22 94h246"/><path d="M22 64h246"/><path d="M22 34h246"/></g>
+      <path d="M22 154H268 M42 174V18" stroke="#465972" fill="none"/>
+      <g fill="#465972" font-size="12"><text x="84" y="170" text-anchor="middle">1</text><text x="126" y="170" text-anchor="middle">2</text><text x="168" y="170" text-anchor="middle">3</text><text x="210" y="170" text-anchor="middle">4</text><text x="252" y="170" text-anchor="middle">5</text><text x="34" y="128" text-anchor="end">1</text><text x="34" y="98" text-anchor="end">2</text><text x="34" y="68" text-anchor="end">3</text><text x="34" y="38" text-anchor="end">4</text><text x="269" y="151">x</text><text x="49" y="21">y</text></g>
+      <g clip-path="url(#cramer-lines-clip)"><line x1="42" y1="-56" x2="252" y2="244" stroke="#205bb3" stroke-width="3" /><line x1="42" y1="214" x2="252" y2="64" stroke="#087861" stroke-width="3" stroke-dasharray="6 4"/><circle cx="168" cy="124" r="5" fill="#10243f"/><text x="176" y="116" font-size="13" fill="#10243f">(3, 1)</text></g>
+    </svg>
+    <figcaption>Сплошная прямая соответствует первому уравнению, пунктир — второму. Каждая её точка удовлетворяет своему уравнению. Общая точка (3, 1) удовлетворяет обоим.</figcaption>
+  </figure>
+  <p><strong>Линейное уравнение</strong> — равенство, где неизвестные умножаются на числа и складываются. Например, <i>x</i>² и <i>xy</i> линейность нарушают. В системе из <i>m</i> уравнений с <i>n</i> неизвестными коэффициент <i>a</i><sub>ij</sub> стоит при неизвестной <i>x</i><sub>j</sub> в уравнении <i>i</i>. Свободный член <i>b</i><sub>i</sub> стоит справа.</p>
+  <p>Соберём коэффициенты в матрицу <i>A</i> размера <i>m</i> × <i>n</i>, неизвестные в столбец <b>x</b> размера <i>n</i> × 1, правую часть в столбец <b>b</b> размера <i>m</i> × 1. Умножение «строка на столбец» возвращает левые части системы.</p>
+  <div class="formula"><i>A</i><b>x</b> = <b>b</b> &nbsp; → &nbsp; <span class="matrix " role="img" aria-label="Матрица. Строки: 2, 1; 1, -1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span> <span class="matrix " role="img" aria-label="Матрица. Строки: x; y"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mi>x</mi></mtd></mtr><mtr><mtd><mi>y</mi></mtd></mtr></mtable></math></span> = <span class="matrix " role="img" aria-label="Матрица. Строки: 7; 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span></div>
+  <p>Система <strong>совместна</strong>, если у неё есть хотя бы одно решение. Систему с нулевой правой частью называют <strong>однородной</strong>. У неё всегда есть нулевое решение.</p>
+</section>
+<section id="rule">
+  <h2>Как посчитать неизвестные определителями</h2>
+  <ol class="steps">
+    <li>Проверь, что уравнений столько же, сколько неизвестных. Тогда <i>A</i> квадратная и у неё можно вычислить определитель Δ = det <i>A</i>.</li>
+    <li>Если Δ ≠ 0, у системы есть ровно одно решение. Для <i>x</i><sub>j</sub> замени в <i>A</i> её <i>j</i>-й <strong>столбец</strong> на правую часть <b>b</b>. Определитель полученной матрицы обозначим Δ<sub>j</sub>.</li>
+    <li>Вычисли <i>x</i><sub>j</sub> = Δ<sub>j</sub>/Δ. Для следующей неизвестной снова бери исходную матрицу <i>A</i>.</li>
+  </ol>
+  <h3>Разбор системы с рисунка</h3>
+  <div class="formula">Δ = <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 1; 1, -1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span> = 2 · (−1) − 1 · 1 = −3</div>
+  <figure class="diagram">
+    <p>Прежде чем раскрыть шаг, покажи пальцем столбец, который будет заменён.</p>
+    <details><summary>Найти <i>x</i>. Заменяем столбец коэффициентов при <i>x</i></summary>
+      <div class="formula">Δ<sub>1</sub> = <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 7, 1; 2, -1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd class=matrix-mark><mn>7</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd class=matrix-mark><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span> = 7 · (−1) − 1 · 2 = −9</div>
+      <p><i>x</i> = (−9)/(−3) = 3.</p>
+    </details>
+    <details><summary>Найти <i>y</i>. Заменяем столбец коэффициентов при <i>y</i></summary>
+      <div class="formula">Δ<sub>2</sub> = <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 7; 1, 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd class=matrix-mark><mn>7</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd class=matrix-mark><mn>2</mn></mtd></mtr></mtable></math></span> = 2 · 2 − 7 · 1 = −3</div>
+      <p><i>y</i> = (−3)/(−3) = 1.</p>
+    </details>
+    <figcaption>Замена в одном определителе касается ровно одного столбца. Первое число правой части остаётся в первой строке, второе — во второй.</figcaption>
+  </figure>
+  <p>Проверка подстановкой в оба уравнения даёт (7, 2) в правой части. Если Δ = 0, делить на него нельзя. Например, у <i>x</i> + <i>y</i> = 2 и 2<i>x</i> + 2<i>y</i> = 4 бесконечно много решений, а замена 4 на 5 делает систему несовместной. В обоих случаях Δ = 0.</p>
+</section>
+<section id="proof">
+  <h2>Почему в числителе остаётся именно нужная неизвестная</h2>
+  <ol class="steps">
+    <li>Если назвать столбцы матрицы <b>a</b><sub>1</sub>, …, <b>a</b><sub><i>n</i></sub>, уравнение <i>A</i><b>x</b> = <b>b</b> можно прочитать по столбцам. Оно означает, что <b>b</b> = <i>x</i><sub>1</sub><b>a</b><sub>1</sub> + … + <i>x</i><sub><i>n</i></sub><b>a</b><sub><i>n</i></sub>. Коэффициенты при этих столбцах — искомые числа.</li>
+    <li>Подставь эту сумму в заменённый столбец определителя Δ<sub>j</sub>. По линейности по одному столбцу сумма раскладывается на отдельные определители. Каждый множитель <i>x</i><sub>k</sub> можно вынести из заменённого столбца.</li>
+    <li>Если в позицию <i>j</i> попадает <b>a</b><sub>k</sub> с <i>k</i> ≠ <i>j</i>, этот же столбец уже есть в позиции <i>k</i>. Определитель с двумя одинаковыми столбцами равен 0. Остаётся только <i>x</i><sub>j</sub> · det <i>A</i>.</li>
+    <li>Итак, Δ<sub>j</sub> = <i>x</i><sub>j</sub>Δ. При Δ ≠ 0 делим на Δ. Существование и единственность даёт вопрос 8: у <i>A</i> есть обратная, значит <b>x</b> = <i>A</i><sup>−1</sup><b>b</b> удовлетворяет системе, а любое решение обязано быть этим столбцом.</li>
+  </ol>
+  <p class="note">Для маленькой квадратной системы с ненулевым определителем проверь Δ, замени один столбец на правую часть и возьми отношение двух определителей. В большой системе обычно короче метод Гаусса.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Запиши в виде <i>A</i><b>x</b> = <b>b</b> уравнения <i>x</i> − 2<i>z</i> = 5 и 3<i>y</i> + <i>z</i> = −1. Укажи размеры.</li>
+    <li>Проверь, является ли (1, 2) решением уравнений <i>x</i> + 2<i>y</i> = 5 и 3<i>x</i> − <i>y</i> = 2.</li>
+    <li>Реши по Крамеру <i>x</i> + <i>y</i> = 5, 2<i>x</i> − <i>y</i> = 1.</li>
+    <li>Реши по Крамеру 3<i>x</i> + 2<i>y</i> = 4, <i>x</i> − <i>y</i> = 3.</li>
+    <li>Реши по Крамеру 2<i>x</i> − <i>y</i> = 0, <i>x</i> + <i>y</i> = 6.</li>
+    <li>Проверь условие Крамера для <i>x</i> + <i>y</i> = 2, 2<i>x</i> + 2<i>y</i> = 5. Сколько решений?</li>
+    <li>Замени 5 в предыдущем задании на 4. Опиши все решения.</li>
+    <li>Для <i>t</i><i>x</i> + <i>y</i> = 4, <i>x</i> + <i>t</i><i>y</i> = 2 найди все значения <i>t</i>, при которых работают формулы Крамера.</li>
+    <li>В предыдущей системе найди решение при <i>t</i> = 2.</li>
+    <li>Реши по Крамеру <i>x</i> + <i>y</i> = 5, 2<i>y</i> + <i>z</i> = 7, <i>z</i> = 1.</li>
+    <li>При Δ = −4, Δ₁ = 8 и Δ₂ = 0 найди <i>x</i> и <i>y</i>. Сколько решений?</li>
+    <li>При каких <i>k</i> система <i>x</i> + <i>y</i> = 3, 2<i>x</i> + 2<i>y</i> = <i>k</i> имеет решение? Сравни с условием применения Крамера.</li>
+  </ol>
+  <details><summary>Подсказки по номерам</summary><ol class="steps">
+    <li>Впиши 0 для отсутствующей неизвестной.</li>
+    <li>Подставь в оба уравнения.</li>
+    <li>Вычисли сначала Δ.</li>
+    <li>При вычислении Δ₂ оставь первый столбец исходным.</li>
+    <li>Ноль в правой части остаётся на первой позиции.</li>
+    <li>Удвой первое равенство и сравни со вторым.</li>
+    <li>Выбери любое <i>y</i> и вырази <i>x</i>.</li>
+    <li>Вычисли определитель с параметром.</li>
+    <li>Сначала подставь число во все коэффициенты.</li>
+    <li>В исходной матрице много нулей.</li>
+    <li>Условие проверяется на Δ.</li>
+    <li>Сравни правую часть второго уравнения с удвоенной правой частью первого.</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li><i>A</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 0, -2; 0, 3, 1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>, <b>x</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: x; y; z"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mi>x</mi></mtd></mtr><mtr><mtd><mi>y</mi></mtd></mtr><mtr><mtd><mi>z</mi></mtd></mtr></mtable></math></span>, <b>b</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: 5; -1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span>. Размеры 2 × 3, 3 × 1 и 2 × 1.</li>
+    <li>Первое верно, второе даёт 1 вместо 2. Пара не является решением системы.</li>
+    <li>Δ = −3, Δ₁ = −6, Δ₂ = −9. Решение (2, 3).</li>
+    <li>Δ = −5, Δ₁ = −10, Δ₂ = 5. Решение (2, −1).</li>
+    <li>Δ = 3, Δ₁ = 6, Δ₂ = 12. Решение (2, 4).</li>
+    <li>Δ = 0, формулы неприменимы. Решений нет, потому что 2<i>x</i> + 2<i>y</i> равно и 4, и 5 одновременно быть не может.</li>
+    <li>(2 − <i>t</i>, <i>t</i>) при любом вещественном <i>t</i>.</li>
+    <li>Δ = <i>t</i>² − 1, поэтому <i>t</i> ≠ ±1.</li>
+    <li>(2, 0).</li>
+    <li>Δ = 2, Δ₁ = 4, Δ₂ = 6, Δ₃ = 2. Решение (2, 3, 1).</li>
+    <li>Единственное решение (−2, 0).</li>
+    <li>Только при <i>k</i> = 6, и тогда решений бесконечно много. Δ = 0 для всех <i>k</i>.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>
+    <li>Дай определения решения и совместности системы. Как получить <i>A</i>, <b>x</b> и <b>b</b> из исходных уравнений?</li>
+    <li>Сформулируй условие и формулы Крамера. Почему в доказательстве все лишние слагаемые зануляются?</li>
+  </ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 9.</p>
+    <p class="lesson-nav">
+      <a href="08-obratnaya-matritsa.html">Вопрос 8. Обратная матрица</a>
+      <a href="10-slau-cherez-obratnuyu-matritsu.html">Вопрос 10. Решение СЛАУ через обратную матрицу</a>
+      <a href="samostoyatelnaya-matritsy-i-opredeliteli.html">Самостоятельная по вопросам 1–8</a>
+    </p>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Самостоятельная · Матрицы и определители</title>
+<style>
+  :root { color-scheme: light; font: 17px/1.6 system-ui, sans-serif; color: #16253b; background: #f3f6fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow-wrap: break-word; }
+  .wrap { width: min(48rem, 100% - 2.4rem); margin-inline: auto; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid #205bb3; outline-offset: 4px; }
+  header { background: #10243f; color: #fff; padding: 1.2rem 0 2rem; }
+  header a { color: #dbeaff; }
+  header a:focus-visible { outline-color: #aef6df; }
+  h1 { font: 700 clamp(1.8rem, 5.6vw, 3.5rem)/1.12 Georgia, serif; margin: .35rem 0 .7rem; }
+  h2 { font: 700 1.65rem/1.2 Georgia, serif; margin: 0 0 1rem; }
+  .placement { margin: 1.2rem 0 0; color: #aef6df; font-size: .93rem; font-weight: 650; }
+  .generated { margin: 0; color: #dce8f7; font-size: .95rem; }
+  main { padding-block: 1.6rem 2.5rem; }
+  section { background: #fff; border: 1px solid #d5dfec; border-radius: .85rem; padding: clamp(1rem, 4vw, 2rem); }
+  p { margin: .65rem 0; }
+  ol { padding-left: 1.65rem; margin: 1.05rem 0 0; }
+  li + li { margin-top: .65rem; }
+  li::marker { font-weight: 700; color: #174a96; }
+  .tasks li { padding-block: .12rem; }
+  math { font-size: 1.16em; vertical-align: middle; margin-block: .18em; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .34em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .determinant::before, .determinant::after { width: .27em; border-radius: 0; }
+  details { margin-top: 1.45rem; border: 1px solid #d5dfec; border-radius: .55rem; padding: .7rem .85rem; }
+  summary { color: #174a96; cursor: pointer; font-weight: 650; }
+  nav { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; margin-block: 1.15rem 0; }
+  @media print {
+    :root { color: #000; background: #fff; font-size: 11pt; }
+    header { color: #000; background: #fff; padding: 0; }
+    header a, nav, details { display: none !important; }
+    .placement, .generated { color: #000; margin: 0; }
+    .wrap { width: 100%; }
+    main { padding: .7rem 0 0; }
+    section { padding: 0; border: 0; }
+    h1 { font-size: 23pt; }
+    h2 { font-size: 16pt; margin-bottom: .4rem; }
+    ol { margin-top: .5rem; }
+    li + li { margin-top: .33rem; }
+    .tasks li { padding-block: 0; break-inside: avoid; }
+    math { font-size: 1em; margin-block: 0; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="index.html">Все лекции по ЛАиАГ</a>
+  <p class="placement">Самостоятельная работа · после вопроса 8</p>
+  <h1>Матрицы и определители</h1>
+  <p class="generated">Сгенерировано ИИ.</p>
+</div></header>
+<main class="wrap">
+  <section aria-labelledby="tasks">
+    <h2 id="tasks">10 заданий для тетради</h2>
+    <p>Реши задания без конспекта. Записывай ход вычислений, включая знаки, операции со строками и условия существования обратной матрицы. Открой ответы, когда закончишь.</p>
+    <ol class="tasks">
+      <li>Даны <i>A</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, -1; 0, 3, 4"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> и <i>B</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, -1, 0; 1, 2, 5"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd></mtr></mtable></math></span>. Вычисли (2<i>A</i> − <i>B</i>)<sup>T</sup> и укажи размер результата.</li>
+      <li>Даны <i>A</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 0; -1, 1, 3"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> и <i>B</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, 1; 0, -1; 1, 2"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>. Укажи размеры <i>AB</i> и <i>BA</i> и вычисли оба произведения.</li>
+      <li>Приведи <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 1; 2, 5, 4; -1, 0, 4"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> к верхнетреугольному виду, прибавляя к строкам кратные других строк. Запиши каждое преобразование.</li>
+      <li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 3, 2; -1, 4"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> по формуле порядка 2 и <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 1, 3; 1, 0, -1; 4, 2, 1"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> по правилу Саррюса.</li>
+      <li>Вычисли <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 0, 2, 1, 0; 1, 1, 0, 2; 2, 4, 5, 1; 0, 2, 1, 3"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> приведением к треугольному виду. Укажи, как обмен строк повлиял на ответ.</li>
+      <li>У матрицы 4 × 4 определитель равен −3. По очереди поменяли местами первые две строки, умножили третью на 2 и прибавили к четвёртой утроенную первую. Чему равен определитель после каждого шага? Объясни, почему последнее действие сохраняет определитель.</li>
+      <li>Для матрицы <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 3, 2; 2, 0, 1; 4, -1, 3"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> найди минор элемента <i>M</i><sub>23</sub> и алгебраическое дополнение <i>C</i><sub>23</sub>. Затем вычисли минор второго порядка на строках 1 и 3 и столбцах 2 и 3.</li>
+      <li>Разложи <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 2, 1, 0, 0; 1, 2, 0, 4; 0, 0, 3, 0; 2, -1, 1, 1"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> по теореме Лапласа, зафиксировав строки 1 и 3. Укажи пары столбцов с ненулевым вкладом и знак каждого слагаемого в формуле.</li>
+      <li>При каких вещественных <i>t</i> у матрицы <span class="matrix" role="img" aria-label="Матрица. Строки: t, 2; 1, 1"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mi>t</mi></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> существует обратная? Найди обратную при <i>t</i> = 3.</li>
+      <li>Найди обратную к <i>A</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 0, 1, 1; 1, 1, 0; 0, 0, 2"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span> методом Гаусса — Жордана. Покажи преобразования расширенной матрицы и проверь ответ умножением.</li>
+    </ol>
+    <details>
+      <summary>Ответы для сверки</summary>
+      <ol>
+        <li><span class="matrix" role="img" aria-label="Матрица. Строки: 0, -1; 5, 4; -2, 3"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>5</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span>, размер 3 × 2. Перед транспонированием получается матрица 2 × 3.</li>
+        <li><i>AB</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 2, -1; 1, 4"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>, размер 2 × 2. <i>BA</i> = <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 5, 3; 1, -1, -3; -1, 4, 6"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>6</mn></mtd></mtr></mtable></math></span>, размер 3 × 3.</li>
+        <li>Один вариант: из второй строки вычти удвоенную первую, к третьей прибавь первую, затем из третьей вычти удвоенную новую вторую. Получится <span class="matrix" role="img" aria-label="Матрица. Строки: 1, 2, 1; 0, 1, 2; 0, 0, 1"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>.</li>
+        <li>14 и 5. В определителе 3 × 3 сумма прямых произведений равна 2, сумма обратных равна −3. Разность 2 − (−3) = 5.</li>
+        <li>−24. После обмена первых двух строк и прибавлений кратных строк на диагонали стоят 1, 2, 4 и 3. Их произведение 24. Один обмен меняет знак.</li>
+        <li>3, затем 6 и снова 6. По линейности по четвёртой строке добавочное слагаемое содержит две пропорциональные строки, поэтому оно равно нулю.</li>
+        <li>−13, 13 и 11. Для первого минора вычеркни строку 2 и столбец 3. Знак дополнения равен (−1)<sup>2+3</sup> = −1.</li>
+        <li>Пара (1, 3) даёт знак +, миноры 6 и 6, вклад 36. Пара (2, 3) даёт знак −, миноры 3 и −7, вклад 21. Сумма 57.</li>
+        <li>При <i>t</i> ≠ 2, поскольку определитель равен <i>t</i> − 2. При <i>t</i> = 3 обратная равна <span class="matrix" role="img" aria-label="Матрица. Строки: 1, -2; -1, 3"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span>.</li>
+        <li><i>A</i><sup>−1</sup> = <span class="matrix" role="img" aria-label="Матрица. Строки: -1, 1, 1/2; 1, 0, -1/2; 0, 0, 1/2"><math aria-hidden="true"><mtable columnspacing=".55em" rowspacing=".22em"><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></span>. Поменяй первые две строки, подели третью на 2, вычти третью из второй и затем новую вторую из первой. <i>AA</i><sup>−1</sup> = <i>E</i><sub>3</sub>.</li>
+      </ol>
+    </details>
+  </section>
+  <nav aria-label="Соседние лекции">
+    <a href="08-obratnaya-matritsa.html">Вопрос 8. Обратная матрица</a>
+    <a href="09-formuly-kramera.html">Вопрос 9. Формулы Крамера</a>
+  </nav>
+</main>
+</body>
+</html>

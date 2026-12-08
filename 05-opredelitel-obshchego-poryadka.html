@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Как выбирают элементы и знаки, откуда следуют свойства и как вычислять определитель 4 × 4.">
+<meta name="description" content="От знакомой формулы ad − bc до вычисления определителя 4 × 4. С выбором клеток, примерами на знаки и пошаговым обнулением.">
 <title>Определитель общего порядка · Вопрос 5 ЛАиАГ</title>
 <style>
   :root {
@@ -106,7 +106,15 @@
   .matrix-view .copied { background: repeating-linear-gradient(135deg, #f3f6fb 0 5px, #dbe5f1 5px 7px); }
   .matrix-view .selected { color: #113966; background: #d8ecff; border: 2px solid #20539a; font-weight: 750; }
   .matrix-view .copied.selected { background: repeating-linear-gradient(135deg, #dbeaff 0 5px, #c2d8f4 5px 7px); }
-  @media print { .study-demo { display: none; } }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .65rem; }
+  .choices > div { padding: .15rem .7rem .55rem; border: 1px solid var(--line); border-radius: .45rem; background: white; }
+  .choices > div > :last-child { margin-bottom: 0; }
+  .study-demo .matrix-view { margin-inline: auto; }
+  .study-demo .formula { margin-block: .55rem; }
+  .rule-demo { padding: .55rem .8rem; border-left: .18rem solid #20539a; background: #f3f7fc; margin-block: .7rem; }
+  .progress-note { margin-top: .55rem; color: var(--dim); font-size: .92rem; }
+  main { min-width: 0; }
+  @media print { .skip-print { display: none; } }
 </style>
 </head>
 <body>
@@ -117,9 +125,9 @@
       <div>
         <span class="eyebrow">Вопрос 5 · ЛАиАГ</span>
         <h1>Определитель общего порядка</h1>
-        <p class="intro">Как выбирают элементы и знаки, откуда следуют свойства и как вычислять определитель 4 × 4.</p>
+        <p class="intro">От знакомой формулы ad − bc до вычисления определителя 4 × 4. С выбором клеток, примерами на знаки и пошаговым обнулением.</p>
       </div>
-      <div class="opening"><strong>4! = 24</strong><span>Почему у определителя 4 × 4 столько слагаемых?</span></div>
+      <div class="opening"><strong><i>ad</i> − <i>bc</i></strong><span>Как это правило работает у матриц большего размера?</span></div>
     </div>
   </div>
 </header>
@@ -127,67 +135,146 @@
   <nav aria-label="Оглавление">
     <strong>В этой лекции</strong>
     <ul>
-      <li><a href="#definition">Формула определителя</a></li>
-      <li><a href="#sign">Перестановки и знаки</a></li>
-      <li><a href="#properties">Вывод свойств</a></li>
+      <li><a href="#definition">Как выбирают клетки</a></li>
+      <li><a href="#sign">Как найти знак</a></li>
+      <li><a href="#properties">Что делают операции со строками</a></li>
       <li><a href="#method">Вычисление 4 × 4</a></li>
       <li><a href="#practice">Задачи для тетради</a></li>
     </ul>
   </nav>
   <main>
 <section id="definition">
-  <h2>Как выбрать по одному элементу из каждого столбца</h2>
-  <p>Рассмотрим матрицу 4 × 4. Допустим, в первой строке выбираем столбец 3, во второй — 1, в третьей — 4, в четвёртой — 2. Получаем произведение <i>a</i><sub>13</sub><i>a</i><sub>21</sub><i>a</i><sub>34</sub><i>a</i><sub>42</sub>. Ни один столбец не повторяется. Последовательность (3, 1, 4, 2) называется <strong>перестановкой</strong> чисел 1, 2, 3, 4.</p>
-  <p>В общем случае для матрицы <i>A</i> размера <i>n</i> × <i>n</i> обозначим перестановку через <i>σ</i> (сигма). Число <i>σ</i>(<i>i</i>) — номер столбца, выбранного в строке <i>i</i>. Для каждой перестановки берём своё произведение и знак. Для первой строки есть <i>n</i> вариантов, для второй остаётся <i>n</i> − 1 и так далее. Поэтому в определении <i>n</i>! слагаемых, то есть <i>n</i> · (<i>n</i> − 1) · … · 1.</p>
-  <p class="formula">det&nbsp;<i>A</i> = Σ<sub><i>σ</i></sub> sgn(<i>σ</i>) · <i>a</i><sub>1,<i>σ</i>(1)</sub> · <i>a</i><sub>2,<i>σ</i>(2)</sub> · … · <i>a</i><sub><i>n</i>,<i>σ</i>(<i>n</i>)</sub>.</p>
-  <p>Суммируем по всем перестановкам столбцов. Обозначение sgn(<i>σ</i>) — знак перестановки, который сейчас определим. При <i>n</i> = 1 единственное слагаемое — сам элемент <i>a</i><sub>11</sub>.</p>
+  <h2>Почему у <i>ad</i> − <i>bc</i> ровно два произведения?</h2>
+  <p>У определителя есть одно число на выходе. Для матрицы <span class="matrix " role="img" aria-label="Строки: 2, 3; 1, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> оно равно 2 · 4 − 3 · 1 = 5. Посмотри, какие клетки мы перемножили.</p>
+  <figure class="study-demo">
+    <div class="choices">
+      <div>
+        <p><strong>Берём 2 из первой строки</strong></p>
+        <div class="matrix-view" style="--matrix-columns: 2" role="img" aria-label="Выбраны 2 в первой строке и 4 во второй, столбцы 1 и 2."><span class="selected">2</span><span>3</span><span>1</span><span class="selected">4</span></div>
+        <p>Столбец 1 занят. Во второй строке остаётся столбец 2, где стоит 4. Произведение 2 · 4.</p>
+      </div>
+      <div>
+        <p><strong>Берём 3 из первой строки</strong></p>
+        <div class="matrix-view" style="--matrix-columns: 2" role="img" aria-label="Выбраны 3 в первой строке и 1 во второй, столбцы 2 и 1."><span>2</span><span class="selected">3</span><span class="selected">1</span><span>4</span></div>
+        <p>Столбец 2 занят. Во второй строке остаётся столбец 1, где стоит 1. Произведение 3 · 1.</p>
+      </div>
+    </div>
+    <figcaption>В каждом варианте берём по одной клетке из каждой строки, а столбцы у выбранных клеток разные. Перед первым произведением ставим плюс, перед вторым минус. Сейчас разберём, как выбирать знак у матрицы любого порядка.</figcaption>
+  </figure>
+  <h3>Как записать выбор для матрицы 4 × 4</h3>
+  <p>Идём сверху вниз. В первой строке берём клетку из столбца 3, во второй — из столбца 1, в третьей — из столбца 4, в четвёртой — из столбца 2. Записываем только номера выбранных столбцов в этом порядке: <strong>(3, 1, 4, 2)</strong>.</p>
+  <figure class="study-demo">
+    <div class="matrix-view" style="--matrix-columns: 4" role="img" aria-label="Строки с выбранными клетками: в первой столбец 3, во второй столбец 1, в третьей столбец 4, в четвёртой столбец 2."><span>0</span><span>1</span><span class="selected">2</span><span>0</span><span class="selected">1</span><span>1</span><span>0</span><span>0</span><span>2</span><span>3</span><span>5</span><span class="selected">1</span><span>1</span><span class="selected">2</span><span>5</span><span>4</span></div>
+    <figcaption>На рисунке выбираем 2, 1, 1 и 2. Порядок столбцов записывается как (3, 1, 4, 2), а произведение чисел из клеток равно 2 · 1 · 1 · 2 = 4.</figcaption>
+  </figure>
+  <p>Список из всех номеров, каждый из которых встречается ровно один раз, называется <strong>перестановкой</strong>. Список (3, 1, 1, 2) не подходит: столбец 1 взят дважды, а 4 пропущен. Ноль в выбранной клетке допустим, но всё такое произведение сразу равно нулю.</p>
+  <p>В первой строке есть 4 варианта, во второй остаётся 3, затем 2 и 1. Поэтому всего 4 · 3 · 2 · 1 = 24 выбора. Для матрицы <i>n</i> × <i>n</i> их <i>n</i> · (<i>n</i> − 1) · … · 1. Это число записывают как <i>n</i>! и называют факториалом.</p>
 </section>
 <section id="sign">
-  <h2>Откуда берётся знак слагаемого</h2>
-  <p><strong>Инверсия</strong> — пара позиций, в которой больший номер столбца записан раньше меньшего. В перестановке (3, 1, 4, 2) это три пары значений: (3, 1), (3, 2) и (4, 2). При чётном числе инверсий знак плюс, при нечётном — минус. Здесь три инверсии, значит знак минус.</p>
-  <p>Почему при перестановке двух позиций меняется чётность? Обмен соседних элементов меняет порядок только этой пары, то есть добавляет или убирает одну инверсию. Два элемента на расстоянии <i>d</i> позиций можно поменять, протащив первый через <i>d</i> соседних обменов, а второй обратно через <i>d</i> − 1. Суммарно это 2<i>d</i> − 1 обменов, нечётное число.</p>
-  <figure class="study-demo" id="perm-demo" hidden>
-    <label for="perm-choice">Столбцы по порядку строк</label>
-    <select id="perm-choice"></select>
-    <div class="matrix-view" id="perm-matrix" role="img"></div>
-    <figcaption><output id="perm-inversions" aria-live="polite"></output><output id="perm-product"></output> Выделены четыре числа из разных строк и столбцов. Выбери перестановку (1, 2, 3, 4) и сравни её с (3, 1, 4, 2).</figcaption>
+  <h2>Как выбрать плюс или минус</h2>
+  <p>Смотри на <strong>номера столбцов</strong> в списке (3, 1, 4, 2). Если больший номер стоит раньше меньшего, такая пара называется <strong>инверсией</strong>. Чтобы ничего не пропустить, для каждого числа ищи меньшие числа только <em>справа</em> от него.</p>
+  <figure class="study-demo">
+    <ol class="steps">
+      <li>Справа от <strong>3</strong> стоят 1, 4 и 2. Меньше тройки два числа: 1 и 2. Записываем пары (3, 1) и (3, 2).</li>
+      <li>Справа от <strong>1</strong> стоят 4 и 2. Меньших чисел нет.</li>
+      <li>Справа от <strong>4</strong> стоит 2. Добавляем пару (4, 2).</li>
+      <li>Справа от последнего числа ничего нет. Итого <strong>3 инверсии</strong>.</li>
+    </ol>
+    <figcaption>Чётное число инверсий даёт плюс. Нечётное даёт минус. Три инверсии дают минус, поэтому слагаемое для выбранных клеток равно <strong>−4</strong>.</figcaption>
   </figure>
-  <p>На матрице <span class="matrix" role="img" aria-label="Матрица 4 на 4. Строки: 0, 1, 2, 0; 1, 1, 0, 0; 2, 3, 5, 1; 1, 2, 5, 4"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> выбранное произведение для (3, 1, 4, 2) равно 2 · 1 · 1 · 2 = 4. Со знаком получаем −4. Это только одно из 24 слагаемых. При порядке 2 есть всего две перестановки: (1, 2) даёт плюс, (2, 1) минус. Получаем уже знакомое <i>ad</i> − <i>bc</i>.</p>
+  <p>Число −4 — одно из 24 слагаемых. Чтобы получить определитель, нужно сложить слагаемые со всех допустимых выборов. У матрицы 2 × 2 первый выбор (1, 2) даёт плюс, второй (2, 1) даёт минус. Получается знакомое <i>ad</i> − <i>bc</i>.</p>
+  <figure class="study-demo skip-print" id="perm-demo" hidden>
+    <p>Попробуй предсказать знак для (2, 1, 3, 4). Потом выбери этот список и сверь пары и выделенные клетки.</p>
+    <label for="perm-choice">Номера столбцов по порядку строк</label>
+    <select id="perm-choice"></select>
+    <button type="button" id="perm-reset">Вернуть (3, 1, 4, 2)</button>
+    <div class="matrix-view" id="perm-matrix" role="img"></div>
+    <figcaption aria-live="polite"><output id="perm-inversions"></output><output id="perm-product"></output></figcaption>
+  </figure>
+  <p class="note">Определитель вычисляется так: перебираем допустимые выборы клеток, для каждого перемножаем числа и ставим знак по инверсиям, затем складываем все получившиеся слагаемые.</p>
+  <details><summary>Вычислим целиком один определитель 3 × 3</summary>
+    <p>Пусть строки матрицы такие: (2, 1, 0), (1, 3, 0), (0, 2, 4). В третьем столбце единственный ненулевой элемент 4 стоит в третьей строке. Значит, чтобы произведение было ненулевым, его список должен заканчиваться тройкой.</p>
+    <ul>
+      <li>(1, 2, 3) даёт плюс. Слагаемое равно 2 · 3 · 4 = 24.</li>
+      <li>(2, 1, 3) даёт минус из-за пары (2, 1). Слагаемое равно −(1 · 1 · 4) = −4.</li>
+    </ul>
+    <p>В четырёх остальных списках столбец 3 берётся в первой или второй строке и даёт множитель 0. Поэтому определитель равен 24 − 4 = 20.</p>
+  </details>
+  <details id="formula"><summary>Как записать то же самое формулой для экзамена</summary>
+    <p>Пусть <i>a</i><sub>ij</sub> — число в строке <i>i</i> и столбце <i>j</i>. Обозначим перестановку через <i>σ</i> (сигма). Тогда <i>σ</i>(<i>i</i>) — столбец, выбранный в строке <i>i</i>, а sgn(<i>σ</i>) — знак плюса или минуса, определённый числом инверсий.</p>
+    <p class="formula">det&nbsp;<i>A</i> = Σ<sub><i>σ</i></sub> sgn(<i>σ</i>) · <i>a</i><sub>1,<i>σ</i>(1)</sub> · <i>a</i><sub>2,<i>σ</i>(2)</sub> · … · <i>a</i><sub><i>n</i>,<i>σ</i>(<i>n</i>)</sub>.</p>
+    <p>Знак суммы означает, что берём все перестановки номеров столбцов. У матрицы 1 × 1 есть только одна клетка, поэтому её определитель — число в этой клетке.</p>
+  </details>
 </section>
 <section id="properties">
-  <h2>Как свойства следуют из определения</h2>
-  <ul class="steps">
-    <li><strong>Множитель строки и сложение в одной строке.</strong> В каждом произведении ровно один элемент этой строки. Если её умножили на <i>λ</i>, весь определитель умножается на <i>λ</i>. Если строка представлена как сумма двух строк, раскладываем этот один множитель и получаем сумму двух определителей с соответствующими строками.</li>
-    <li><strong>Перестановка строк.</strong> При обмене двух строк каждый выбор столбцов переходит в выбор с двумя переставленными позициями. Числа в самом произведении те же, а чётность перестановки противоположна. Поэтому весь определитель меняет знак.</li>
-    <li><strong>Две одинаковые строки.</strong> Их обмен оставляет матрицу прежней и меняет знак определителя, поэтому det&nbsp;<i>A</i> = −det&nbsp;<i>A</i> и det&nbsp;<i>A</i> = 0. У пропорциональных строк можно вынести общий множитель из одной строки. Нулевая строка тоже даёт ноль: она входит в каждое произведение.</li>
-    <li><strong>Прибавление кратной строки.</strong> Если к строке прибавили <i>λ</i> раз другую, разложи определитель по сумме в изменённой строке. Первая часть даёт исходный определитель. Во второй после выноса <i>λ</i> окажутся две одинаковые строки, значит эта часть нулевая.</li>
-    <li><strong>Транспонирование.</strong> Выбор по одной клетке из каждой строки и столбца после транспонирования даёт то же произведение. Вместо соответствия «строка → столбец» читаем обратное «столбец → строка». Если при <i>i</i> &lt; <i>j</i> исходные столбцы идут в порядке <i>σ</i>(<i>i</i>) &gt; <i>σ</i>(<i>j</i>), в обратном списке на меньшей позиции <i>σ</i>(<i>j</i>) стоит большее значение <i>j</i>, а на большей позиции <i>σ</i>(<i>i</i>) — меньшее значение <i>i</i>. Так каждой инверсии соответствует одна обратная инверсия. Знаки совпадают, поэтому det&nbsp;<i>A</i><sup>Т</sup> = det&nbsp;<i>A</i>. Следовательно, свойства строк действуют и для столбцов.</li>
-    <li><strong>Верхняя треугольная матрица.</strong> Если в какой-то строке <i>i</i> выбран столбец с номером меньше <i>i</i>, получаем ноль. Чтобы слагаемое выжило, в каждой строке номер столбца должен быть не меньше номера строки. Суммы всех номеров строк и столбцов одинаковы, поэтому ни один номер столбца не может быть строго больше номера строки. Остаётся главная диагональ со знаком плюс. Для нижней треугольной всё симметрично.</li>
-  </ul>
+  <h2>Что происходит при каждой операции со строками</h2>
+  <p>Для вычисления большого определителя достаточно уверенно различать три операции. Во всех мини-примерах начинаем заново с одной и той же матрицы <span class="matrix " role="img" aria-label="Строки: 2, 3; 1, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>, у которой определитель равен 5. Запись <i>R</i><sub>1</sub> обозначает первую строку, <i>R</i><sub>2</sub> — вторую.</p>
+  <div class="rule-demo">
+    <h3>Поменять строки местами → поменять знак</h3>
+    <p>После обмена получаем <span class="matrix determinant" role="img" aria-label="Строки: 1, 4; 2, 3"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> = 1 · 3 − 4 · 2 = −5.</p>
+  </div>
+  <div class="rule-demo">
+    <h3>Умножить одну строку на <i>λ</i> → умножить определитель на <i>λ</i></h3>
+    <p>Удвоим только первую строку: <span class="matrix determinant" role="img" aria-label="Строки: 4, 6; 1, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>4</mn></mtd><mtd><mn>6</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> = 4 · 4 − 6 · 1 = 10. Каждое слагаемое содержит один элемент удвоенной строки, поэтому получает множитель 2.</p>
+    <p>Если матрица 3 × 3 и умножили каждую из трёх строк на <i>λ</i>, множитель равен <i>λ</i> · <i>λ</i> · <i>λ</i> = <i>λ</i>³. Для матрицы <i>n</i> × <i>n</i> получаем det(<i>λA</i>) = <i>λ</i><sup><i>n</i></sup> det <i>A</i>.</p>
+  </div>
+  <div class="rule-demo">
+    <h3>Прибавить к строке кратную другой → определитель сохранится</h3>
+    <p>Выполним <i>R</i><sub>1</sub> ← <i>R</i><sub>1</sub> + 2<i>R</i><sub>2</sub>. Новая первая строка (2 + 2 · 1, 3 + 2 · 4) = (4, 11), а вторая остаётся (1, 4). Получаем <span class="matrix determinant" role="img" aria-label="Строки: 4, 11; 1, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>4</mn></mtd><mtd><mn>11</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span> = 4 · 4 − 11 · 1 = 5.</p>
+    <p>Умножение на 2 здесь служит для вычисления того, <em>что прибавляем</em>. Меняется первая строка. Определитель сохраняет именно операция прибавления.</p>
+  </div>
+  <h3>Когда определитель сразу равен нулю</h3>
+  <p>Если строка нулевая, в каждом произведении есть нулевой множитель. Если две строки пропорциональны, одну можно получить из другой умножением всех её элементов на одно число. Например, (3, −6, 0) = 3 · (1, −2, 0). Вычти из второй строки утроенную первую. Она обнулится, а прибавление кратной строки сохраняет определитель. Значит, исходный определитель тоже был нулём.</p>
+  <details><summary>Почему правила работают для любого порядка</summary>
+    <ol class="steps">
+      <li><strong>Обмен строк.</strong> У каждого произведения те же числа, а номера выбранных столбцов меняются местами между двумя позициями. Обмен соседей меняет порядок одной пары и переворачивает знак. Обмен двух позиций на расстоянии <i>d</i> можно выполнить за <i>d</i> + (<i>d</i> − 1) соседних обменов. Это нечётное число, поэтому знак тоже переворачивается.</li>
+      <li><strong>Две одинаковые строки.</strong> Их обмен сохраняет саму матрицу и меняет знак определителя. Единственное число, равное своему отрицанию, — 0.</li>
+      <li><strong>Сумма в одной строке.</strong> В каждом произведении берём из неё один элемент. Если он стал суммой двух чисел, раскрытие скобок даёт две части. Сгруппировав эти части, получим два определителя, в которых изменённая строка взята по отдельности из каждого слагаемого. При прибавлении <i>λ</i> другой строки первый определитель — исходный, второй содержит две пропорциональные строки. Вынесение <i>λ</i> превращает их в две одинаковые строки, так что вторая часть равна нулю.</li>
+    </ol>
+  </details>
+  <details><summary>Транспонирование и определитель произведения</summary>
+    <p><strong>det <i>A</i><sup>T</sup> = det <i>A</i>.</strong> При транспонировании каждая выбранная клетка (<i>i</i>, <i>j</i>) становится клеткой (<i>j</i>, <i>i</i>). Числа в произведении сохраняются. Инверсия — это две выбранные клетки, у которых строка первой меньше, а столбец больше. При смене строк и столбцов те же две клетки снова образуют инверсию, только первой уже считается другая клетка. Значит, знак сохраняется. Поэтому правила для строк действуют и для столбцов.</p>
+    <p><strong>det(<i>AB</i>) = det <i>A</i> · det <i>B</i></strong> для квадратных матриц одного порядка. Каждый столбец <i>AB</i> есть сумма столбцов <i>A</i> с коэффициентами из соответствующего столбца <i>B</i>. Раскроем определитель по этим суммам. Если один столбец <i>A</i> выбрали дважды, слагаемое нулевое. Остальные слагаемые содержат det <i>A</i> с нужным знаком перестановки. Если вынести det <i>A</i>, оставшаяся сумма произведений коэффициентов со знаками даст det <i>B</i>.</p>
+  </details>
+</section>
+<section id="method">
+  <h2>Как посчитать 4 × 4 через треугольный вид</h2>
+  <p>В верхней треугольной матрице все клетки под главной диагональю нулевые. Чтобы понять, почему определитель равен произведению диагонали, начни с последней строки.</p>
   <figure class="study-demo">
-    <div class="matrix-view" style="--matrix-columns: 4" role="img" aria-label="Верхняя треугольная матрица. Диагональ: 1, 1, 3, 3. Ниже диагонали нули.">
+    <div class="matrix-view" style="--matrix-columns: 4" role="img" aria-label="Диагональ 1, 1, 3, 3. Все клетки ниже диагонали нулевые.">
       <span class="selected">1</span><span>1</span><span>0</span><span>0</span>
       <span class="copied">0</span><span class="selected">1</span><span>2</span><span>0</span>
       <span class="copied">0</span><span class="copied">0</span><span class="selected">3</span><span>1</span>
       <span class="copied">0</span><span class="copied">0</span><span class="copied">0</span><span class="selected">3</span>
     </div>
-    <figcaption>Начни снизу. У четвёртой строки единственный ненулевой выбор — столбец 4. Тогда в третьей строке остаётся столбец 3, во второй — 2, в первой — 1. Так получается выделенная диагональ. Заштрихованы нули ниже неё.</figcaption>
+    <figcaption>В последней строке можно взять только столбец 4, если хотим избежать нуля. В третьей строке столбец 4 уже занят, поэтому остаётся 3. Затем остаются 2 и 1. Выбраны столбцы (1, 2, 3, 4) в порядке строк, инверсий нет. Получаем 1 · 1 · 3 · 3 = 9.</figcaption>
   </figure>
-  <details><summary>Почему det(AB) = det A · det B</summary>
-    <p>Пусть <i>A</i> и <i>B</i> — квадратные одного порядка, а <i>A</i><sub><i>k</i></sub> — <i>k</i>-й столбец <i>A</i>. По правилу умножения <i>j</i>-й столбец <i>AB</i> равен сумме столбцов <i>A</i><sub><i>k</i></sub> с коэффициентами <i>b</i><sub><i>kj</i></sub>. Раскрываем определитель по этой сумме в каждом столбце. В каждом слагаемом остаётся ровно один столбец <i>A</i> на позицию.</p>
-    <p>Если какой-то столбец <i>A</i> выбран дважды, соответствующий определитель нулевой. В остальных слагаемых собраны все столбцы <i>A</i> в некотором порядке. Их определитель равен det&nbsp;<i>A</i> со знаком соответствующей перестановки. Выносим det&nbsp;<i>A</i>. В оставшейся сумме по одному коэффициенту <i>b</i><sub><i>kj</i></sub> из каждой строки и столбца с нужными знаками. Это определитель <i>B</i>, записанный по столбцам.</p>
-  </details>
-</section>
-<section id="method">
-  <h2>Как посчитать 4 × 4 без 24 слагаемых</h2>
-  <p>Возьмём <span class="matrix" role="img" aria-label="Матрица 4 на 4. Строки: 0, 1, 2, 0; 1, 1, 0, 0; 2, 3, 5, 1; 1, 2, 5, 4"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>. Приведём её к треугольному виду, записывая отдельно, что происходит с определителем. По возможности используем прибавления кратных строк: они сохраняют число.</p>
-  <ol class="steps">
-    <li>Меняем первые две строки, чтобы получить ведущую единицу. Это единственная операция, которая изменит знак.</li>
-    <li>Из третьей строки вычитаем удвоенную первую, а из четвёртой — первую без множителя. Затем вычитаем вторую строку из третьей и четвёртой. Получаем <span class="matrix" role="img" aria-label="Матрица 4 на 4. Строки: 1, 1, 0, 0; 0, 1, 2, 0; 0, 0, 3, 1; 0, 0, 3, 4"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>.</li>
-    <li>Из четвёртой вычитаем третью. Результат <span class="matrix" role="img" aria-label="Матрица 4 на 4. Строки: 1, 1, 0, 0; 0, 1, 2, 0; 0, 0, 3, 1; 0, 0, 0, 3"><math><mtable columnspacing=".65em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span>. Его определитель равен 1 · 1 · 3 · 3 = 9.</li>
-    <li>Возвращаемся к исходной матрице. Мы один раз поменяли строки местами и ни разу не умножали строку на число отдельно. Поэтому исходный определитель равен <strong>−9</strong>.</li>
-  </ol>
-  <p class="note">Когда цель — определитель, записывай каждую перестановку строк. Если умножал целую строку на <i>λ</i>, учти этот множитель при переходе от итогового определителя к исходному. Это другая операция, чем прибавление кратной строки.</p>
+  <p>То же рассуждение работает при любом размере: снизу вверх избегать клеток ниже диагонали можно только на самой диагонали. Если на диагонали есть ноль, обнуляется и этот выбор. Для нижней треугольной матрицы рассуждай сверху вниз.</p>
+  <h3>Типовая задача. Получим эту диагональ из исходной матрицы</h3>
+  <p>Обозначим исходную матрицу через <i>A</i>. Цель — обнулить клетки <em>под</em> диагональю. Записывай отдельно операции, которые меняют определитель.</p>
+  <div class="study-demo">
+    <p class="formula">Исходная матрица <i>A</i> = <span class="matrix " role="img" aria-label="Строки: 0, 1, 2, 0; 1, 1, 0, 0; 2, 3, 5, 1; 1, 2, 5, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span>.</p>
+    <details open><summary>Шаг 1. Поменяй местами первую и вторую строки</summary>
+      <p>Наверху в первом столбце теперь единица. Она поможет убрать числа под ней.</p>
+      <p class="formula"><span class="matrix " role="img" aria-label="Строки: 1, 1, 0, 0; 0, 1, 2, 0; 2, 3, 5, 1; 1, 2, 5, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd style=background-color:#d8ecff><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span></p>
+      <p class="progress-note">Определитель полученной матрицы равен −det <i>A</i>.</p>
+    </details>
+    <details><summary>Шаг 2. Обнули низ первого столбца</summary>
+      <p>Из третьей строки вычти удвоенную первую: 2 − 2 · 1 = 0. Из четвёртой вычти первую: 1 − 1 = 0. Вычитай по всем столбцам.</p>
+      <p class="formula"><span class="matrix " role="img" aria-label="Строки: 1, 1, 0, 0; 0, 1, 2, 0; 0, 1, 5, 1; 0, 1, 5, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd style=background-color:#d8ecff><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd style=background-color:#d8ecff><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>5</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span></p>
+      <p class="progress-note">Знак, появившийся на шаге 1, сохраняется. Здесь были только прибавления кратных строк.</p>
+    </details>
+    <details><summary>Шаг 3. Обнули низ второго столбца</summary>
+      <p>Во второй строке во втором столбце стоит 1. Вычти вторую строку из третьей и четвёртой. Например, третий элемент третьей строки становится 5 − 2 = 3.</p>
+      <p class="formula"><span class="matrix " role="img" aria-label="Строки: 1, 1, 0, 0; 0, 1, 2, 0; 0, 0, 3, 1; 0, 0, 3, 4"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd style=background-color:#d8ecff><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd style=background-color:#d8ecff><mn>0</mn></mtd><mtd><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable></math></span></p>
+    </details>
+    <details><summary>Шаг 4. Обнули клетку в четвёртой строке третьего столбца</summary>
+      <p>Вычти третью строку из четвёртой. Получаем 3 − 3 = 0 в третьем столбце и 4 − 1 = 3 в последнем.</p>
+      <p class="formula"><i>T</i> = <span class="matrix " role="img" aria-label="Строки: 1, 1, 0, 0; 0, 1, 2, 0; 0, 0, 3, 1; 0, 0, 0, 3"><math aria-hidden="true"><mtable columnspacing=".58em" rowspacing=".2em"><mtr><mtd style=background-color:#d8ecff><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd style=background-color:#d8ecff><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd style=background-color:#d8ecff><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd style=background-color:#d8ecff><mn>3</mn></mtd></mtr></mtable></math></span></p>
+    </details>
+  </div>
+  <p>У верхней треугольной матрицы <i>T</i> определитель 9. Единственный обмен строк изменил знак, так что det <i>T</i> = −det <i>A</i>. Следовательно, <strong>det <i>A</i> = −9</strong>.</p>
+  <p class="note">При вычислении через треугольный вид удобно прибавлять кратные строки и записывать обмены отдельно. Если умножил целую строку на ненулевое <i>λ</i>, для восстановления предыдущего определителя раздели на <i>λ</i>.</p>
 </section>
 <section id="practice">
   <h2>Задачи для тетради</h2>
@@ -203,7 +290,22 @@
     <li>У квадратных матриц одного порядка det(<i>AB</i>) = 18 и det&nbsp;<i>A</i> = −3. Найди det&nbsp;<i>B</i>.</li>
     <li>Всегда ли det(<i>A</i> + <i>B</i>) = det&nbsp;<i>A</i> + det&nbsp;<i>B</i>? Проверь на двух единичных матрицах размера 2 × 2 и объясни, почему это не противоречит правилу суммы в одной строке.</li>
   </ol>
-  <details><summary>Подсказки к № 3 и № 10</summary><p>№ 3. Переставлены только первые два столбца в списке выбора. № 10. После обмена первых двух строк обнули первый столбец в третьей строке, затем второй столбец в четвёртой.</p></details>
+  <details><summary>Подсказки по номерам</summary>
+    <ol class="steps">
+      <li>Для каждого числа ищи меньшие числа справа от него.</li>
+      <li>Первый номер относится к первой строке, второй — ко второй. Знак вычисли по инверсиям.</li>
+      <li>Выпиши четыре числа из типовой задачи. У (2, 1, 3, 4) одна инверсия.</li>
+      <li>Перемножь четыре числа на главной диагонали.</li>
+      <li>Начни выбор клеток с четвёртой строки и исключай занятые столбцы.</li>
+      <li>Каждый обмен меняет знак, правило действует и для столбцов.</li>
+      <li>Для одной строки множитель 4, а у всей матрицы четыре строки получают этот множитель.</li>
+      <li>Прибавление сохраняет число. Обмен меняет знак. Умножение строки умножает определитель.</li>
+      <li>Сравни первые две строки покомпонентно.</li>
+      <li>После обмена первых двух строк обнули первый столбец в третьей строке, затем второй столбец в четвёртой.</li>
+      <li>Подставь известные числа в формулу для определителя произведения.</li>
+      <li>Сначала найди сумму двух единичных матриц, затем её определитель.</li>
+    </ol>
+  </details>
   <details><summary>Ответы для сверки</summary><ol class="steps">
     <li>(2, 1), (4, 3) дают плюс. (4, 1), (4, 2), (4, 3) дают минус.</li>
     <li>−<i>a</i><sub>12</sub><i>a</i><sub>24</sub><i>a</i><sub>31</sub><i>a</i><sub>43</sub>.</li><li>−20.</li>
@@ -223,28 +325,17 @@
 <script>
 const displayNumber = value => String(value).replace('-', '−');
 
-function showMatrix(target, rows, highlighted, copiedColumns = []) {
+function showMatrix(target, rows, highlighted) {
   target.style.setProperty('--matrix-columns', rows[0].length);
   const values = rows.flatMap((row, i) => row.map((value, j) => {
     const cell = document.createElement('span');
     cell.textContent = displayNumber(value);
-    cell.classList.toggle('copied', copiedColumns.includes(j));
-    cell.classList.toggle('selected', highlighted.some(([rowIndex,columnIndex]) => rowIndex === i && columnIndex === j));
+    cell.classList.toggle('selected', highlighted[i][1] === j);
     return cell;
   }));
   target.replaceChildren(...values);
   const names = highlighted.map(([i,j]) => '(' + (i + 1) + ', ' + (j + 1) + ')').join(', ');
   target.setAttribute('aria-label', 'Строки. ' + rows.map((row, i) => (i + 1) + ': ' + row.map(displayNumber).join(', ')).join('. ') + '. Выделены позиции ' + names + '.');
-}
-
-function useStepButtons(container, draw) {
-  const buttons = [...container.querySelectorAll('button')];
-  function select(index) {
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    draw(index);
-  }
-  buttons.forEach((button,index) => button.addEventListener('click', () => select(index)));
-  select(0);
 }
 
 const source = [[0, 1, 2, 0], [1, 1, 0, 0], [2, 3, 5, 1], [1, 2, 5, 4]];
@@ -277,9 +368,14 @@ function selectPermutation() {
   document.querySelector('#perm-product').value = factors.map(displayNumber).join(' × ') + ' = ' + displayNumber(product) + '. Слагаемое с учётом знака: ' + displayNumber(sign * product) + '.';
 }
 
-choice.value = '3,1,4,2';
+function resetPermutation() {
+  choice.value = '3,1,4,2';
+  selectPermutation();
+}
+
 choice.addEventListener('change', selectPermutation);
-selectPermutation();
+document.querySelector('#perm-reset').addEventListener('click', resetPermutation);
+resetPermutation();
 demo.hidden = false;
 </script>
 </body>

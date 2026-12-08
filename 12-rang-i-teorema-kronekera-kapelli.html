@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Что измеряет ранг, как вычислить его двумя способами и как сравнение рангов решает вопрос о совместности.">
+<title>Ранг матрицы. Теорема Кронекера–Капелли · Вопрос 12 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.3vw, 3.6rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .determinant::before, .determinant::after { border-radius: 0; width: .28em; }
+  .formula .sep { padding-inline: .55rem; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .diagram { margin: 1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .diagram figcaption { margin-top: .65rem; color: var(--dim); font-size: .95rem; }
+  .diagram svg { width: min(100%, 25rem); height: auto; display: block; }
+  main { min-width: 0; }
+
+  .diagram svg { margin-inline: auto; }
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .7rem; }
+  .cases > div { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
+  .cases h3 { margin-top: .6rem; }
+  .matrix-mark { background-color: #d8ecff; color: #174a96; }
+  .system { display: inline-grid; padding: .1rem .55rem; border-left: .12rem solid #174a96; vertical-align: middle; }
+  .diagram .formula { margin-block: .5rem; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+  .flow span { padding: .3rem .5rem; border: 1px solid var(--line); border-radius: .3rem; background: #fff; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 12 · ЛАиАГ</span>
+        <h1>Ранг матрицы. Теорема Кронекера–Капелли</h1>
+        <p class="intro">Что измеряет ранг, как вычислить его двумя способами и как сравнение рангов решает вопрос о совместности.</p>
+      </div>
+      <div class="opening"><strong>rang <i>A</i> = rang [<i>A</i> | <b>b</b>]</strong><span>Как заранее узнать, совместна ли система?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#rank">Что измеряет ранг</a></li>
+      <li><a href="#criterion">Теорема Кронекера–Капелли</a></li>
+      <li><a href="#parameter">Типовая задача с параметрами</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="rank">
+  <h2>Сколько уравнений действительно задают разные условия?</h2>
+  <p>Сравни <i>x</i> + <i>y</i> = 3 и 2<i>x</i> + 2<i>y</i> = 6. Второе повторяет первое после удвоения. Убрав повтор методом Гаусса, увидим одну ненулевую строку. Ранг матрицы коэффициентов равен 1.</p>
+  <p><strong>Ранг матрицы</strong> — наибольший порядок её ненулевого минора. Минор порядка <i>k</i> получается, когда выбирают <i>k</i> строк и <i>k</i> столбцов в исходном порядке и вычисляют определитель этой квадратной части. У нулевой матрицы ранг 0. Для матрицы <i>m</i> × <i>n</i> ранг лежит от 0 до min(<i>m</i>, <i>n</i>).</p>
+  <h3>Два способа для одной матрицы</h3>
+  <p>Пусть <i>M</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 2, 0; 2, 4, 0; 1, 0, 3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span>.</p>
+  <ol class="steps">
+    <li><strong>По минорам.</strong> Строки 2 и 1 пропорциональны, поэтому единственный минор 3-го порядка равен нулю. На строках 1 и 3 и столбцах 1 и 3 минор равен <span class="matrix determinant" role="img" aria-label="Определитель. Строки: 1, 0; 1, 3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> = 3. Значит, наибольший ненулевой порядок равен 2.</li>
+    <li><strong>По Гауссу.</strong> Из второй строки вычти удвоенную первую. Из третьей вычти первую, затем перенеси нулевую строку вниз. Получишь <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 2, 0; 0, -2, 3; 0, 0, 0"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd class=matrix-mark><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd class=matrix-mark><mo>−</mo><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span>. Две ведущие позиции дают ранг 2.</li>
+  </ol>
+  <details><summary>Почему можно считать ведущие позиции</summary>
+    <ol class="steps">
+      <li>Элементарные операции над строками сохраняют ранг. При перестановке или умножении на ненулевое число миноры переходят в миноры того же порядка с возможным изменением знака или ненулевого множителя. При прибавлении кратной строки изменившийся минор раскладывается по линейности на сумму прежних миноров того же порядка с коэффициентами. Если добавляемая строка уже входит в минор, дополнительное слагаемое нулевое из-за повторяющейся строки.</li>
+      <li>Если все миноры некоторого порядка были нулевыми, они останутся нулевыми. Обратная операция даёт утверждение в другую сторону. Поэтому максимальный порядок ненулевого минора сохраняется.</li>
+      <li>В ступенчатой матрице с <i>r</i> ненулевыми строками любой минор порядка больше <i>r</i> захватывает нулевую строку. Возьми первые <i>r</i> строк и <i>r</i> столбцов с ведущими элементами. Получится верхнетреугольная матрица с ненулевой диагональю, поэтому её определитель ненулевой. Значит, ранг равен <i>r</i>.</li>
+    </ol>
+  </details>
+</section>
+<section id="criterion">
+  <h2>Когда правая часть создаёт противоречие</h2>
+  <p>Пусть <i>A</i> — матрица коэффициентов системы с <i>n</i> неизвестными, <b>b</b> — столбец правых частей. Обозначим через <i>r</i> ранг <i>A</i>, через <i>r′</i> ранг [<i>A</i> | <b>b</b>]. В расширенную матрицу добавляется ровно один столбец.</p>
+  <p><strong>Теорема Кронекера–Капелли.</strong> Система совместна тогда и только тогда, когда <i>r</i> = <i>r′</i>. При общем ранге <i>n</i> решение единственное. При общем ранге <i>r</i> &lt; <i>n</i> есть <i>n</i> − <i>r</i> свободных переменных и бесконечно много решений над вещественными числами.</p>
+  <ol class="steps">
+    <li><strong>Приведи расширенную матрицу к ступенчатому виду.</strong> Те же операции действуют на левый блок отдельно. Поэтому ранги исходных матриц равны рангам преобразованных.</li>
+    <li><strong>Сравни ведущие элементы.</strong> Слева их <i>r</i>. Если появилась строка вида (0, …, 0 | <i>c</i>) с <i>c</i> ≠ 0, правый столбец добавляет одну ведущую позицию. Получаем <i>r′</i> = <i>r</i> + 1 и невозможное уравнение 0 = <i>c</i>.</li>
+    <li><strong>Если нового ведущего элемента справа нет,</strong> оставшиеся строки дают 0 = 0. Выбирай значения свободных неизвестных и находи ведущие снизу вверх. Так решение существует, а число параметров равно числу столбцов неизвестных без ведущих элементов.</li>
+  </ol>
+  <figure class="diagram">
+    <p>Во всех трёх случаях сплошная линия — <i>x</i> + <i>y</i> = 3. Сравни, что меняется во втором уравнении и на рисунке.</p>
+    <div class="cases"><div><h3>Одно решение</h3>
+  <svg viewBox="0 0 280 185" role="img" aria-labelledby="rank-one-title">
+      <title id="rank-one-title">Пунктир — x − y = 1. Прямые пересекаются в одной точке (2, 1).</title>
+      <defs><clipPath id="rank-one-clip"><rect x="22" y="20" width="246" height="154"/></clipPath></defs>
+      <g stroke="#d5dfec" stroke-width="1"><path d="M42 20v154"/><path d="M84 20v154"/><path d="M126 20v154"/><path d="M168 20v154"/><path d="M210 20v154"/><path d="M252 20v154"/><path d="M22 154h246"/><path d="M22 124h246"/><path d="M22 94h246"/><path d="M22 64h246"/><path d="M22 34h246"/></g>
+      <path d="M22 154H268 M42 174V18" stroke="#465972" fill="none"/>
+      <g fill="#465972" font-size="12"><text x="84" y="170" text-anchor="middle">1</text><text x="126" y="170" text-anchor="middle">2</text><text x="168" y="170" text-anchor="middle">3</text><text x="210" y="170" text-anchor="middle">4</text><text x="252" y="170" text-anchor="middle">5</text><text x="34" y="128" text-anchor="end">1</text><text x="34" y="98" text-anchor="end">2</text><text x="34" y="68" text-anchor="end">3</text><text x="34" y="38" text-anchor="end">4</text><text x="269" y="151">x</text><text x="49" y="21">y</text></g>
+      <g clip-path="url(#rank-one-clip)"><line x1="42" y1="64" x2="252" y2="214" stroke="#205bb3" stroke-width="3" /><line x1="42" y1="184" x2="252" y2="34" stroke="#087861" stroke-width="3" stroke-dasharray="6 4"/><circle cx="126" cy="124" r="5" fill="#10243f"/><text x="134" y="116" font-size="13" fill="#10243f">(2, 1)</text></g>
+    </svg>
+  <p>Пунктир — x − y = 1. Прямые пересекаются в одной точке (2, 1).</p><p><strong>r = r′ = 2 = n</strong></p></div><div><h3>Бесконечно много</h3>
+  <svg viewBox="0 0 280 185" role="img" aria-labelledby="rank-infinite-title">
+      <title id="rank-infinite-title">Пунктир — 2x + 2y = 6. Прямые совпадают, видны штрихи поверх сплошной линии.</title>
+      <defs><clipPath id="rank-infinite-clip"><rect x="22" y="20" width="246" height="154"/></clipPath></defs>
+      <g stroke="#d5dfec" stroke-width="1"><path d="M42 20v154"/><path d="M84 20v154"/><path d="M126 20v154"/><path d="M168 20v154"/><path d="M210 20v154"/><path d="M252 20v154"/><path d="M22 154h246"/><path d="M22 124h246"/><path d="M22 94h246"/><path d="M22 64h246"/><path d="M22 34h246"/></g>
+      <path d="M22 154H268 M42 174V18" stroke="#465972" fill="none"/>
+      <g fill="#465972" font-size="12"><text x="84" y="170" text-anchor="middle">1</text><text x="126" y="170" text-anchor="middle">2</text><text x="168" y="170" text-anchor="middle">3</text><text x="210" y="170" text-anchor="middle">4</text><text x="252" y="170" text-anchor="middle">5</text><text x="34" y="128" text-anchor="end">1</text><text x="34" y="98" text-anchor="end">2</text><text x="34" y="68" text-anchor="end">3</text><text x="34" y="38" text-anchor="end">4</text><text x="269" y="151">x</text><text x="49" y="21">y</text></g>
+      <g clip-path="url(#rank-infinite-clip)"><line x1="42" y1="64" x2="252" y2="214" stroke="#205bb3" stroke-width="3" /><line x1="42" y1="64" x2="252" y2="214" stroke="#087861" stroke-width="3" stroke-dasharray="6 4"/></g>
+    </svg>
+  <p>Пунктир — 2x + 2y = 6. Прямые совпадают, видны штрихи поверх сплошной линии.</p><p><strong>r = r′ = 1 &lt; n</strong></p></div><div><h3>Решений нет</h3>
+  <svg viewBox="0 0 280 185" role="img" aria-labelledby="rank-empty-title">
+      <title id="rank-empty-title">Пунктир — 2x + 2y = 8. Две параллельные прямые имеют разные пересечения с осью y.</title>
+      <defs><clipPath id="rank-empty-clip"><rect x="22" y="20" width="246" height="154"/></clipPath></defs>
+      <g stroke="#d5dfec" stroke-width="1"><path d="M42 20v154"/><path d="M84 20v154"/><path d="M126 20v154"/><path d="M168 20v154"/><path d="M210 20v154"/><path d="M252 20v154"/><path d="M22 154h246"/><path d="M22 124h246"/><path d="M22 94h246"/><path d="M22 64h246"/><path d="M22 34h246"/></g>
+      <path d="M22 154H268 M42 174V18" stroke="#465972" fill="none"/>
+      <g fill="#465972" font-size="12"><text x="84" y="170" text-anchor="middle">1</text><text x="126" y="170" text-anchor="middle">2</text><text x="168" y="170" text-anchor="middle">3</text><text x="210" y="170" text-anchor="middle">4</text><text x="252" y="170" text-anchor="middle">5</text><text x="34" y="128" text-anchor="end">1</text><text x="34" y="98" text-anchor="end">2</text><text x="34" y="68" text-anchor="end">3</text><text x="34" y="38" text-anchor="end">4</text><text x="269" y="151">x</text><text x="49" y="21">y</text></g>
+      <g clip-path="url(#rank-empty-clip)"><line x1="42" y1="64" x2="252" y2="214" stroke="#205bb3" stroke-width="3" /><line x1="42" y1="34" x2="252" y2="184" stroke="#087861" stroke-width="3" stroke-dasharray="6 4"/></g>
+    </svg>
+  <p>Пунктир — 2x + 2y = 8. Две параллельные прямые имеют разные пересечения с осью y.</p><p><strong>r = 1 &lt; r′ = 2</strong></p></div></div>
+    <figcaption>Пересечение — одно решение. Совпадение — целая прямая решений. Две разные параллельные прямые дают несовместную систему.</figcaption>
+  </figure>
+</section>
+<section id="parameter">
+  <h2>Сначала убираем повторяющееся условие</h2>
+  <p>Пусть система задаётся расширенной матрицей <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 1, 0, |, 3; 2, 2, 0, |, s; 0, 0, t, |, u"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo stretchy="false">│</mo></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo stretchy="false">│</mo></mtd><mtd><mi>s</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mi>t</mi></mtd><mtd><mo stretchy="false">│</mo></mtd><mtd><mi>u</mi></mtd></mtr></mtable></math></span>. Неизвестные — <i>x</i>, <i>y</i>, <i>z</i>. Числа <i>s</i>, <i>t</i>, <i>u</i> — параметры. Вычтем из второго уравнения удвоенное первое. В нём получится 0 = <i>s</i> − 6. Для совместности обязательно <i>s</i> = 6. Тогда остаются условия <i>x</i> + <i>y</i> = 3 и <i>tz</i> = <i>u</i>.</p>
+  <ol class="steps">
+    <li>При <i>t</i> ≠ 0 и <i>s</i> = 6 общий ранг равен 2. Выбираем <i>y</i> = <i>q</i>, получаем (3 − <i>q</i>, <i>q</i>, <i>u</i>/<i>t</i>) с одним свободным параметром <i>q</i>.</li>
+    <li>При <i>t</i> = 0 и <i>s</i> = 6 последнее условие становится 0 = <i>u</i>. Если <i>u</i> ≠ 0, ранги равны 1 и 2, решений нет. Если <i>u</i> = 0, общий ранг равен 1 и решения имеют вид (3 − <i>q</i>, <i>q</i>, <i>p</i>) с двумя свободными параметрами <i>q</i>, <i>p</i>.</li>
+  </ol>
+  <p class="note">Когда есть параметры, выделяй случаи, в которых ведущий коэффициент может оказаться нулём, до деления на него. Ранг сравнивай с числом неизвестных, когда уже установлена совместность.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Найди ранг <span class="matrix " role="img" aria-label="Матрица. Строки: 0, 0, 0; 0, 0, 0"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></math></span> и укажи максимально возможный ранг для её размера.</li>
+    <li>Найди ранг <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 2, 3; 2, 4, 6"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>6</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Докажи минором, что ранг <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 0, 2; 0, 1, 3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> равен 2.</li>
+    <li>Найди ранг <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 2, 0; 2, 4, 0; 1, 0, 3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> при помощи минора на строках 1 и 3 и столбцах 1 и 2.</li>
+    <li>Найди ранг <span class="matrix " role="img" aria-label="Матрица. Строки: 0, 1, 2; 0, 2, 4; 1, 0, 1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span> методом Гаусса.</li>
+    <li>Для <i>x</i> + <i>y</i> = 4, 2<i>x</i> + 2<i>y</i> = 9 найди оба ранга и число решений.</li>
+    <li>В предыдущей задаче замени 9 на 8. Найди ранги и опиши решения.</li>
+    <li>Для <i>x</i> + <i>y</i> = 4, <i>x</i> − <i>y</i> = 2 найди оба ранга и решение.</li>
+    <li>Есть пять неизвестных. Найди число свободных переменных, если оба ранга равны 3.</li>
+    <li>При каких <i>t</i> у <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 1; 2, t"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mi>t</mi></mtd></mtr></mtable></math></span> ранг 1? Чему равен ранг в остальных случаях?</li>
+    <li>Для <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 1, |, 3; 2, t, |, 6"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo stretchy="false">│</mo></mtd><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mi>t</mi></mtd><mtd><mo stretchy="false">│</mo></mtd><mtd><mn>6</mn></mtd></mtr></mtable></math></span> разбери совместность и число решений в зависимости от <i>t</i>.</li>
+    <li>Может ли у матрицы коэффициентов ранг быть 2, а у расширенной 4? Объясни.</li>
+  </ol>
+  <details><summary>Подсказки по номерам</summary><ol class="steps">
+    <li>В ней нет ни одного ненулевого минора.</li>
+    <li>Проверь миноры 2 × 2, затем один элемент.</li>
+    <li>Возьми первые два столбца.</li>
+    <li>Также проверь определитель порядка 3.</li>
+    <li>Поставь третью строку первой или сразу устрани пропорциональность первых двух.</li>
+    <li>Вычти удвоенную первую строку из второй.</li>
+    <li>Правая часть тоже обнулится.</li>
+    <li>Вычисли определитель матрицы коэффициентов.</li>
+    <li>Вычти общий ранг из числа неизвестных.</li>
+    <li>Начни с определителя.</li>
+    <li>После вычитания удвоенной первой строки останется (<i>t</i> − 2)<i>y</i> = 0.</li>
+    <li>Сколько столбцов добавили и сколько ведущих позиций они могут дать?</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>0, максимум 2.</li>
+    <li>1, поскольку строки пропорциональны и есть ненулевой элемент.</li>
+    <li>Минор по первому и второму столбцам равен 1, больших миноров нет.</li>
+    <li>Минор −2, определитель порядка 3 равен 0, ранг 2.</li>
+    <li>2. Первая и вторая строки пропорциональны, третья даёт отдельную ведущую позицию.</li>
+    <li><i>r</i> = 1, <i>r′</i> = 2, решений нет.</li>
+    <li><i>r</i> = <i>r′</i> = 1. Решения (4 − <i>q</i>, <i>q</i>).</li>
+    <li><i>r</i> = <i>r′</i> = 2. Единственное решение (3, 1).</li>
+    <li>Две свободные переменные, решений бесконечно много.</li>
+    <li>При <i>t</i> = 2 ранг 1, при <i>t</i> ≠ 2 ранг 2.</li>
+    <li>При <i>t</i> ≠ 2 общий ранг 2 и решение (3, 0). При <i>t</i> = 2 общий ранг 1 и решения (3 − <i>q</i>, <i>q</i>).</li>
+    <li>Нет. Один дополнительный столбец добавляет максимум одну ведущую позицию, поэтому возможны лишь ранги 2 и 3.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>
+    <li>Дай определение ранга через миноры. Почему число ведущих элементов равно рангу?</li>
+    <li>Сформулируй и докажи теорему Кронекера–Капелли через ступенчатый вид. Как определить число свободных переменных?</li>
+  </ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 12.</p>
+    <p class="lesson-nav">
+      <a href="11-metod-gaussa.html">Вопрос 11. Метод Гаусса</a>
+    </p>
+  </main>
+</div>
+</body>
+</html>

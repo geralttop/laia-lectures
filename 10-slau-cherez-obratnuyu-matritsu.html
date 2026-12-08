@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Как из матричного уравнения получить решение и зачем одна обратная полезна для нескольких правых частей.">
+<title>Решение СЛАУ через обратную матрицу · Вопрос 10 ЛАиАГ</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 17px/1.65 system-ui, sans-serif;
+    color: #16253b;
+    background: #f3f6fb;
+    --navy: #10243f;
+    --blue: #205bb3;
+    --mint: #aef6df;
+    --dim: #465972;
+    --line: #d5dfec;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; overflow-wrap: break-word; }
+  a { color: #174a96; text-underline-offset: .2em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .wrap { width: min(69rem, 100% - 2.4rem); margin-inline: auto; }
+  .hero { color: white; background: var(--navy); padding: 1.2rem 0 2.8rem; }
+  .hero a { color: #dbeaff; }
+  .hero a:focus-visible { outline-color: var(--mint); }
+  .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 2rem; align-items: end; margin-top: 2rem; }
+  .eyebrow { color: var(--mint); font-size: .88rem; font-weight: 700; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; }
+  h1 { font-size: clamp(1.85rem, 5.3vw, 3.6rem); margin: .55rem 0 .85rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 .55rem; line-height: 1.35; }
+  p, ul, ol { margin: .7rem 0; }
+  .intro { color: #dce8f7; max-width: 37rem; }
+  .opening { display: grid; gap: .3rem; border-left: 2px solid var(--mint); padding: .45rem 0 .45rem 1.15rem; }
+  .opening strong { font: 2rem/1.25 Georgia, serif; }
+  .opening span { font-size: .93rem; color: #dce8f7; }
+  .layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); padding-block: 2rem 3rem; }
+  nav { align-self: start; position: sticky; top: 1rem; font-size: .93rem; }
+  nav ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  nav a { display: inline-block; padding-block: .12rem; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: .9rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1.2rem; }
+  section > :last-child { margin-bottom: 0; }
+  .formula { padding: .6rem .85rem; background: #edf3fb; border-radius: .4rem; overflow-x: auto; }
+  math { font-size: 1.18em; }
+  math[display="block"] { margin: .2rem 0; }
+  .note { border-left: .2rem solid #00856e; padding: .35rem .8rem; background: #eaf8f3; }
+  button { font: inherit; font-size: .9rem; justify-self: start; background: #edf3fb; color: #174a96; padding: .3rem .65rem; border: 1px solid #9eb2cc; border-radius: .35rem; cursor: pointer; }
+  .steps { padding-left: 1.45rem; }
+  .steps li + li { margin-top: .9rem; }
+  .steps li::marker { color: #174a96; font-weight: 700; }
+  details { border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .85rem; margin-top: .7rem; }
+  summary { color: #174a96; font-weight: 650; cursor: pointer; }
+  .source { margin-inline: .2rem; color: var(--dim); font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid { gap: 1rem; }
+    nav { position: static; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+  }
+  @media print {
+    :root { font-size: 11pt; background: #fff; }
+    .wrap { width: 100%; }
+    .hero, section { background: #fff; color: #000; }
+    .hero { padding: 0 0 .5rem; }
+    .hero-grid { display: block; margin: 0; }
+    .hero a, nav, .skip-print { display: none !important; }
+    .hero span, .hero .intro { color: #000; }
+    .layout { display: block; padding: 0; }
+    section { padding: .5rem 0; border: none; }
+    h2, h3 { break-after: avoid; }
+    .formula, figure { break-inside: avoid; }
+  }
+
+  math { vertical-align: middle; margin: .14rem .08rem; }
+  .matrix { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .matrix::before, .matrix::after { content: ""; width: .35em; align-self: stretch; border-radius: 50%; }
+  .matrix::before { border-left: .08em solid currentColor; }
+  .matrix::after { border-right: .08em solid currentColor; }
+  .matrix math { margin-inline: 0; }
+  .determinant::before, .determinant::after { border-radius: 0; width: .28em; }
+  .formula .sep { padding-inline: .55rem; }
+  .lesson-nav { margin: 1.25rem .2rem; }
+  @media (max-width: 37rem) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+
+  h1, h2 { overflow-wrap: anywhere; hyphens: auto; }
+  .lesson-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .diagram { margin: 1rem 0; padding: .8rem; border: 1px solid var(--line); border-radius: .65rem; background: #f4f8fd; }
+  .diagram figcaption { margin-top: .65rem; color: var(--dim); font-size: .95rem; }
+  .diagram svg { width: min(100%, 25rem); height: auto; display: block; }
+  main { min-width: 0; }
+
+  .diagram svg { margin-inline: auto; }
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .7rem; }
+  .cases > div { padding: .3rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
+  .cases h3 { margin-top: .6rem; }
+  .matrix-mark { background-color: #d8ecff; color: #174a96; }
+  .system { display: inline-grid; padding: .1rem .55rem; border-left: .12rem solid #174a96; vertical-align: middle; }
+  .diagram .formula { margin-block: .5rem; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+  .flow span { padding: .3rem .5rem; border: 1px solid var(--line); border-radius: .3rem; background: #fff; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html">Все лекции по ЛАиАГ</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Вопрос 10 · ЛАиАГ</span>
+        <h1>Решение СЛАУ через обратную матрицу</h1>
+        <p class="intro">Как из матричного уравнения получить решение и зачем одна обратная полезна для нескольких правых частей.</p>
+      </div>
+      <div class="opening"><strong><b>x</b> = <i>A</i><sup>−1</sup><b>b</b></strong><span>Как отменить действие матрицы слева от столбца неизвестных?</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout wrap">
+  <nav aria-label="Оглавление">
+    <strong>В этой лекции</strong>
+    <ul>
+      <li><a href="#undo">Почему умножаем слева</a></li>
+      <li><a href="#worked">Типовая задача</a></li>
+      <li><a href="#batch">Несколько правых частей</a></li>
+      <li><a href="#practice">Задачи для тетради</a></li>
+    </ul>
+  </nav>
+  <main>
+<section id="undo">
+  <h2>Как вернуть неизвестный столбец?</h2>
+  <p>Возьмём систему из вопроса 9. Матрица <i>A</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 2, 1; 1, -1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span> переводит неизвестный столбец <b>x</b> из двух чисел в известный столбец <b>b</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: 7; 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span>. Когда det <i>A</i> ≠ 0, обратная матрица отменяет это действие.</p>
+  <figure class="diagram">
+    <div class="flow" aria-label="Прямое действие и обратный ход">
+      <span><b>x</b> = (3, 1)<sup>T</sup></span> <b>→ <i>A</i> →</b> <span><b>b</b> = (7, 2)<sup>T</sup></span>
+      <b>→ <i>A</i><sup>−1</sup> →</b> <span><b>x</b> = (3, 1)<sup>T</sup></span>
+    </div>
+    <figcaption>Стрелка обозначает умножение столбца на указанную над ним матрицу слева. Значок <sup>T</sup> превращает записанную пару в столбец.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Запиши <i>A</i><b>x</b> = <b>b</b>. Здесь <i>A</i> — матрица <i>n</i> × <i>n</i>, а <b>x</b> и <b>b</b> — столбцы <i>n</i> × 1.</li>
+    <li>Умножь обе части <strong>слева</strong> на <i>A</i><sup>−1</sup>. Так размеры согласованы и <i>A</i><sup>−1</sup> стоит рядом с <i>A</i>. Произведение <b>b</b><i>A</i><sup>−1</sup> при <i>n</i> &gt; 1 не определено: внутренние размеры 1 и <i>n</i> различны.</li>
+    <li>Переставь скобки по ассоциативности: <i>A</i><sup>−1</sup>(<i>A</i><b>x</b>) = (<i>A</i><sup>−1</sup><i>A</i>)<b>x</b> = <i>E</i><sub><i>n</i></sub><b>x</b> = <b>x</b>. Получается <b>x</b> = <i>A</i><sup>−1</sup><b>b</b>.</li>
+  </ol>
+  <p>Эта формула даёт решение, поскольку <i>A</i>(<i>A</i><sup>−1</sup><b>b</b>) = <b>b</b>. Оно единственное, поскольку любое решение после того же умножения обязано равняться <i>A</i><sup>−1</sup><b>b</b>.</p>
+</section>
+<section id="worked">
+  <h2>Решение от определителя до подстановки</h2>
+  <ol class="steps">
+    <li>Вычисли det <i>A</i> = 2 · (−1) − 1 · 1 = −3. Обратная существует.</li>
+    <li>Для 2 × 2 меняем местами диагональные элементы, меняем знаки у внедиагональных и делим всё на −3. Получаем <i>A</i><sup>−1</sup> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1/3, 1/3; 1/3, -2/3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mo>−</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr></mtable></math></span>.</li>
+    <li>Первая координата <b>x</b> равна (7 + 2)/3 = 3. Вторая равна (7 − 2 · 2)/3 = 1.</li>
+    <li>Подставь в исходные уравнения: 2 · 3 + 1 = 7 и 3 − 1 = 2.</li>
+  </ol>
+  <div class="formula"><b>x</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1/3, 1/3; 1/3, -2/3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mo>−</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr></mtable></math></span> <span class="matrix " role="img" aria-label="Матрица. Строки: 7; 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span> = <span class="matrix " role="img" aria-label="Матрица. Строки: 3; 1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable></math></span></div>
+  <p>Если det <i>A</i> = 0, обратной нет и метод неприменим. Для прямоугольной <i>A</i> такой двусторонней обратной тоже нет. В обоих случаях можно перейти к методу Гаусса.</p>
+</section>
+<section id="batch">
+  <h2>Что меняется, если числа справа другие?</h2>
+  <p>Пусть <i>A</i> остаётся той же, а <b>b</b> меняется. Скажи заранее, что придётся пересчитать. Затем раскрой подстановку.</p>
+  <figure class="diagram">
+    <details><summary>Правая часть (4, −1)<sup>T</sup></summary><div class="formula"><span class="matrix " role="img" aria-label="Матрица. Строки: 1/3, 1/3; 1/3, -2/3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mo>−</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr></mtable></math></span> <span class="matrix " role="img" aria-label="Матрица. Строки: 4; -1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1; 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span></div><p>Проверка даёт 2 · 1 + 2 = 4 и 1 − 2 = −1.</p></details>
+    <details><summary>Правая часть (0, 3)<sup>T</sup></summary><div class="formula"><span class="matrix " role="img" aria-label="Матрица. Строки: 1/3, 1/3; 1/3, -2/3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mo>−</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr></mtable></math></span> <span class="matrix " role="img" aria-label="Матрица. Строки: 0; 3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable></math></span> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1; -2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span></div><p>Проверка даёт 2 · 1 − 2 = 0 и 1 − (−2) = 3.</p></details>
+    <figcaption>Обратная зависит только от коэффициентов. При новом правом столбце меняется только результат умножения.</figcaption>
+  </figure>
+  <p>Можно положить оба столбца правых частей рядом в матрицу <i>B</i>. В равенстве <i>AX</i> = <i>B</i> столбцы <i>X</i> обозначают решения отдельных систем, каждое умножается на <i>A</i> независимо. Поэтому <i>X</i> = <i>A</i><sup>−1</sup><i>B</i>.</p>
+  <div class="formula"><i>X</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1/3, 1/3; 1/3, -2/3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd></mtr><mtr><mtd><mfrac><mn>1</mn><mn>3</mn></mfrac></mtd><mtd><mo>−</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mtd></mtr></mtable></math></span> <span class="matrix " role="img" aria-label="Матрица. Строки: 4, 0; -1, 3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>4</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable></math></span> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 1; 2, -2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable></math></span></div>
+  <p class="note">Применяй формулу, когда матрица квадратная и её определитель ненулевой. Если обратная уже известна, остаётся умножить её на правую часть слева и проверить подстановкой.</p>
+</section>
+<section id="practice">
+  <h2>Задачи для тетради</h2>
+  <ol class="steps">
+    <li>Для системы из трёх уравнений с тремя неизвестными укажи размеры <i>A</i>, <b>b</b>, <i>A</i><sup>−1</sup><b>b</b>.</li>
+    <li>Для <i>A</i> размера 2 × 2 и <b>b</b> размера 2 × 1 объясни, почему в формуле нельзя переставить множители.</li>
+    <li>Реши через обратную матрицу <i>x</i> + 2<i>y</i> = 5, 3<i>x</i> + <i>y</i> = 5.</li>
+    <li>Реши тем же методом 2<i>x</i> − <i>y</i> = 3, <i>x</i> + <i>y</i> = 3.</li>
+    <li>Для матрицы <i>A</i> из лекции найди решение при <b>b</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1; 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Для той же матрицы реши однородную систему.</li>
+    <li>Реши <i>A</i><b>x</b> = <b>b</b> для <i>A</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 2, 0; 0, -3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>3</mn></mtd></mtr></mtable></math></span>, <b>b</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: 8; 9"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>8</mn></mtd></mtr><mtr><mtd><mn>9</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Проверь применимость метода к уравнениям <i>x</i> − <i>y</i> = 1, 2<i>x</i> − 2<i>y</i> = 2. Опиши решения.</li>
+    <li>Найди решение через обратную для <i>A</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1, 1, 0; 0, 1, 1; 0, 0, 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span> и <b>b</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: 3; 3; 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>Для <i>A</i> из лекции найди <i>X</i>, если <i>AX</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 7, 1; 2, 2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>7</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>При каких <i>t</i> применима формула к <i>A</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: t, 1; 1, 1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mi>t</mi></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></span>? Реши при <i>t</i> = 3 и <b>b</b> = <span class="matrix " role="img" aria-label="Матрица. Строки: 7; 3"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>7</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>У двух систем одна обратимая матрица <i>A</i>. Правые части равны <b>b</b> и 3<b>b</b>. Как связаны решения?</li>
+  </ol>
+  <details><summary>Подсказки по номерам</summary><ol class="steps">
+    <li>Считай строки и столбцы.</li>
+    <li>Сравни внутренние размеры.</li>
+    <li>Определитель равен −5.</li>
+    <li>В определителе минус перед произведением с −1.</li>
+    <li>Используй уже вычисленную обратную.</li>
+    <li>Умножь обратную на нулевой столбец.</li>
+    <li>Обратная к диагональной получается обращением ненулевых элементов диагонали.</li>
+    <li>Второе уравнение может повторять первое.</li>
+    <li>Последняя координата решения пригодится для проверки.</li>
+    <li>Каждый столбец правой части задаёт свою систему.</li>
+    <li>Проверь условие det <i>A</i> ≠ 0.</li>
+    <li>Вынеси скаляр из матричного произведения.</li>
+  </ol></details>
+  <details><summary>Ответы для сверки</summary><ol class="steps">
+    <li>3 × 3, 3 × 1 и 3 × 1, если <i>A</i> обратима.</li>
+    <li>У <i>A</i><sup>−1</sup><b>b</b> внутренние размеры 2 и 2. У <b>b</b><i>A</i><sup>−1</sup> это 1 и 2, поэтому такое произведение не определено.</li>
+    <li>(1, 2).</li>
+    <li>(2, 1).</li>
+    <li>(1, −1).</li>
+    <li>Только (0, 0).</li>
+    <li>(4, −3).</li>
+    <li>det <i>A</i> = 0. Решения (<i>t</i> + 1, <i>t</i>) при любом вещественном <i>t</i>.</li>
+    <li><i>A</i><sup>−1</sup> = <span class="matrix " role="img" aria-label="Матрица. Строки: 1, -1, 1/2; 0, 1, -1/2; 0, 0, 1/2"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></span>, решение (1, 2, 1).</li>
+    <li><i>X</i> = <span class="matrix " role="img" aria-label="Матрица. Строки: 3, 1; 1, -1"><math aria-hidden="true"><mtable columnspacing=".54em" rowspacing=".22em"><mtr><mtd><mn>3</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable></math></span>.</li>
+    <li>При <i>t</i> ≠ 1. Для <i>t</i> = 3 решение (2, 1).</li>
+    <li>Второе решение равно утроенному первому: <i>A</i><sup>−1</sup>(3<b>b</b>) = 3<i>A</i><sup>−1</sup><b>b</b>.</li>
+  </ol></details>
+  <h3>Устная проверка</h3>
+  <ul>
+    <li>Выведи формулу <b>x</b> = <i>A</i><sup>−1</sup><b>b</b> и объясни требование умножения слева.</li>
+    <li>Объясни, почему одной обратной матрицы достаточно при нескольких правых частях и почему полученное решение единственное.</li>
+  </ul>
+</section>
+    <p class="source">По списку экзаменационных вопросов БГУИР по ЛАиАГ, вопрос № 10.</p>
+    <p class="lesson-nav">
+      <a href="09-formuly-kramera.html">Вопрос 9. Системы линейных уравнений. Формулы Крамера</a>
+      <a href="11-metod-gaussa.html">Вопрос 11. Метод Гаусса</a>
+    </p>
+  </main>
+</div>
+</body>
+</html>
